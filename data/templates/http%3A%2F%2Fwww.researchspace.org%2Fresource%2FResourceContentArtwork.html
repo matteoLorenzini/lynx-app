@@ -4,7 +4,7 @@
     <bs-tab title='Artwork Description' event-key='artwork-description' mount-on-enter=true class="rawdata-tab">
       <mp-field-visualization
         subject='[[this]]'
-        fields='[[fieldDefinitions inventory_number="http://www.lynx-platform.com/field/artwork_inventory_number" oa_number="http://www.lynx-platform.com/field/artwork_oa_number" list="http://www.lynx-platform.com/field/artwork_list" title="http://www.lynx-platform.com/field/artwork_title" author="http://www.lynx-platform.com/field/artwork_author" technique="http://www.lynx-platform.com/field/artwork_technique" period="http://www.lynx-platform.com/field/artwork_period" height="http://www.lynx-platform.com/field/artwork_height" length="http://www.lynx-platform.com/field/artwork_length" height_with_frame="http://www.lynx-platform.com/field/artwork_height_with_frame" length_with_frame="http://www.lynx-platform.com/field/artwork_length_with_frame" collocation="http://www.lynx-platform.com/field/artwork_collocation" rack_or_shelf="http://www.lynx-platform.com/field/artwork_rack_or_shelf" inscriptions="http://www.lynx-platform.com/field/artwork_inscriptions" exhibition="http://www.lynx-platform.com/field/artwork_exhibition" other_notes="http://www.lynx-platform.com/field/artwork_other_notes" inventories="http://www.lynx-platform.com/field/artwork_inventories" bibliography="http://www.lynx-platform.com/field/artwork_bibliography" conservation="http://www.lynx-platform.com/field/artwork_conservation" image="http://www.lynx-platform.com/field/artwork_image" ]]'
+        fields='[[fieldDefinitions inventory_number="http://www.lynx-platform.com/field/artwork_inventory_number" oa_number="http://www.lynx-platform.com/field/artwork_oa_number" list="http://www.lynx-platform.com/field/artwork_list" title="http://www.lynx-platform.com/field/artwork_title" author="http://www.lynx-platform.com/field/artwork_author" technique="http://www.lynx-platform.com/field/artwork_technique" period="http://www.lynx-platform.com/field/artwork_period" dating_begin="http://www.lynx-platform.com/field/artwork_dating_begin" dating_end="http://www.lynx-platform.com/field/artwork_dating_end" height="http://www.lynx-platform.com/field/artwork_height" length="http://www.lynx-platform.com/field/artwork_length" height_with_frame="http://www.lynx-platform.com/field/artwork_height_with_frame" length_with_frame="http://www.lynx-platform.com/field/artwork_length_with_frame" measurement_unit="http://www.lynx-platform.com/field/artwork_measurement_unit" collocation="http://www.lynx-platform.com/field/artwork_collocation" rack_or_shelf="http://www.lynx-platform.com/field/artwork_rack_or_shelf" inscriptions="http://www.lynx-platform.com/field/artwork_inscriptions" exhibition="http://www.lynx-platform.com/field/artwork_exhibition" other_notes="http://www.lynx-platform.com/field/artwork_other_notes" inventories="http://www.lynx-platform.com/field/artwork_inventories" bibliography="http://www.lynx-platform.com/field/artwork_bibliography" conservation="http://www.lynx-platform.com/field/artwork_conservation" image="http://www.lynx-platform.com/field/artwork_image" image_file="http://www.lynx-platform.com/field/artwork_image_file" ]]'
         template='{{> template}}'>
         <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
       </mp-field-visualization>
@@ -146,7 +146,7 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
               <div class="rs-resource-tab-container">
                 <mp-field-visualization
                     subject='[[this]]'
-                    fields='[[fieldDefinitions artwork_author="http://www.lynx-platform.com/field/artwork_author" artwork_technique="http://www.lynx-platform.com/field/artwork_technique" artwork_period="http://www.lynx-platform.com/field/artwork_period" ]]'
+                    fields='[[fieldDefinitions artwork_author="http://www.lynx-platform.com/field/artwork_author" artwork_technique="http://www.lynx-platform.com/field/artwork_technique" artwork_period="http://www.lynx-platform.com/field/artwork_period" artwork_dating_begin="http://www.lynx-platform.com/field/artwork_dating_begin" artwork_dating_end="http://www.lynx-platform.com/field/artwork_dating_end" ]]'
                     template='{{> template}}'>
                     <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
                   </mp-field-visualization>
@@ -156,7 +156,7 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
               <div class="rs-resource-tab-container">
                 <mp-field-visualization
                     subject='[[this]]'
-                    fields='[[fieldDefinitions artwork_height="http://www.lynx-platform.com/field/artwork_height" artwork_length="http://www.lynx-platform.com/field/artwork_length" artwork_height_with_frame="http://www.lynx-platform.com/field/artwork_height_with_frame" artwork_length_with_frame="http://www.lynx-platform.com/field/artwork_length_with_frame" ]]'
+                    fields='[[fieldDefinitions artwork_height="http://www.lynx-platform.com/field/artwork_height" artwork_length="http://www.lynx-platform.com/field/artwork_length" artwork_height_with_frame="http://www.lynx-platform.com/field/artwork_height_with_frame" artwork_length_with_frame="http://www.lynx-platform.com/field/artwork_length_with_frame" artwork_measurement_unit="http://www.lynx-platform.com/field/artwork_measurement_unit" ]]'
                     template='{{> template}}'>
                     <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
                   </mp-field-visualization>
@@ -186,7 +186,7 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
               <div class="rs-resource-tab-container">
                 <mp-field-visualization
                     subject='[[this]]'
-                    fields='[[fieldDefinitions artwork_image="http://www.lynx-platform.com/field/artwork_image" ]]'
+                    fields='[[fieldDefinitions artwork_image="http://www.lynx-platform.com/field/artwork_image" artwork_image_file="http://www.lynx-platform.com/field/artwork_image_file" ]]'
                     template='{{> template}}'>
                     <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
                   </mp-field-visualization>

@@ -214,7 +214,7 @@
                  ?r a crm:E22_Human-Made_Object ;
                     crm:P2_has_type lynx:artwork .
                  BIND(1 AS ?ord)
-                 BIND("Opere d'arte" AS ?name)
+                 BIND("Opere d’arte" AS ?name)
                  BIND("Autore, tecnica, datazione e collocazione" AS ?desc)
                  BIND(<http://www.lynx.com/resource/structured-search-artwork> AS ?link)
                }
@@ -223,7 +223,7 @@
         template='<div class="cl-filters">{{#each bindings}}<div class="cl-filter"><semantic-link iri="{{link.value}}"><span class="cl-f-num">{{num.value}}</span><span class="cl-f-name">{{name.value}}</span><span class="cl-f-desc">{{desc.value}}</span></semantic-link></div>{{/each}}</div>'
       ></semantic-query>
       <div class="cl-filters">
-<span class="cl-f-desc">In arrivo</span></div>
+        <div class="cl-filter cl-soon"><span class="cl-f-name">Dipinti</span><span class="cl-f-desc">In arrivo</span></div>
         <div class="cl-filter cl-soon"><span class="cl-f-name">Sculture</span><span class="cl-f-desc">In arrivo</span></div>
         <div class="cl-filter cl-soon"><span class="cl-f-name">Documenti</span><span class="cl-f-desc">In arrivo</span></div>
         <div class="cl-filter cl-soon"><span class="cl-f-name">Artisti</span><span class="cl-f-desc">In arrivo</span></div>

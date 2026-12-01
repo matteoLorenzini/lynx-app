@@ -1,0 +1,45 @@
+[[#if (urlParam "frame")]]
+<style>
+  .rs-application .page.page-local-overwrite {
+    padding-top: 0;
+  }
+</style>
+<div class="page page-local-overwrite">
+    [[> rsp:ResourceContentArtwork]]
+</div>
+
+[[else]]
+[[!-- Breadcrumb: Home > Artwork > title --]]
+<ol class="page-breadcrumb">
+    <li>
+        <mp-link title="Home" url="/">Home</mp-link>
+    </li>
+
+   [[#block "activeBreadcrumb"]]
+  <semantic-query query='
+                  PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+                  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+                  PREFIX lynx: <http://www.lynx.com/resource/>
+
+                  SELECT ?title WHERE {
+                    <[[this]]> crm:P1_is_identified_by ?appellation .
+                    ?appellation crm:P2_has_type lynx:title ;
+                                 skos:prefLabel ?title .
+                  }
+                  LIMIT 1'
+    template='{{> titleCrumb}}'
+    no-result-template='<li class="active"><mp-label iri="[[this]]"></mp-label></li>'>
+    <template id='titleCrumb'>
+      {{#each bindings}}
+        <li class="active">{{title.value}}</li>
+      {{/each}}
+    </template>
+  </semantic-query>
+   [[/block]]
+</ol>
+
+[[!-- Resource Page --]]
+<div class="page">
+  [[> rsp:ResourceContentArtwork]]
+</div>
+[[/if]]

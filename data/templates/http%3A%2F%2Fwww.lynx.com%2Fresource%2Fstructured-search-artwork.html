@@ -59,23 +59,47 @@
   relations='{
     "<http://www.lynx.com/resource/field/artwork_author>": [{
       "kind": "resource",
-      "queryPattern": "?__value__ a crm:E21_Person . $subject crm:P108i_was_produced_by/crm:P14_carried_out_by ?__value__ ."
+      "queryPattern": "{$subject crm:P108i_was_produced_by/crm:P14_carried_out_by ?__value__ . ?__value__ a crm:E21_Person .}"
     }],
     "<http://www.lynx.com/resource/field/artwork_technique>": [{
       "kind": "resource",
-      "queryPattern": "$subject crm:P108i_was_produced_by/crm:P32_used_general_technique ?__value__ ."
+      "queryPattern": "{$subject crm:P108i_was_produced_by/crm:P32_used_general_technique ?__value__ . ?__value__ a crm:E55_Type .}"
     }],
     "<http://www.lynx.com/resource/field/artwork_period>": [{
       "kind": "resource",
-      "queryPattern": "$subject crm:P108i_was_produced_by/crm:P10_falls_within ?__value__ ."
+      "queryPattern": "{$subject crm:P108i_was_produced_by/crm:P10_falls_within ?__value__ . ?__value__ a crm:E4_Period .}"
     }],
     "<http://www.lynx.com/resource/field/artwork_collocation>": [{
       "kind": "resource",
-      "queryPattern": "$subject crm:P53_has_former_or_current_location ?__value__ . ?__value__ crm:P2_has_type <http://www.lynx.com/resource/collocation> ."
+      "queryPattern": "{$subject crm:P53_has_former_or_current_location ?__value__ . ?__value__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/collocation> .}"
     }]
   }'
   >
-  <semantic-search-query-constant query='
+  <semantic-search-query-keyword domain='<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>' query='
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+    PREFIX lynx: <http://www.lynx.com/resource/>
+    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+    SELECT DISTINCT ?subject
+    WHERE {
+      ?subject a crm:E22_Human-Made_Object ;
+               crm:P2_has_type lynx:artwork .
+      {
+        ?subject crm:P1_is_identified_by ?appellation .
+        ?appellation skos:prefLabel ?label .
+      }
+      UNION
+      {
+        ?subject crm:P1_is_identified_by/rdfs:label ?label .
+      }
+      UNION
+      {
+        ?subject crm:P108i_was_produced_by/crm:P14_carried_out_by/rdfs:label ?label .
+      }
+      FILTER REGEX(STR(?label), ?__token__, "i")
+    }
+  ' default-query='
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     PREFIX lynx: <http://www.lynx.com/resource/>
 
@@ -84,7 +108,7 @@
       ?subject a crm:E22_Human-Made_Object ;
                crm:P2_has_type lynx:artwork .
     }
-  '></semantic-search-query-constant>
+  ' debounce=500></semantic-search-query-keyword>
 
   <div data-flex-layout="row stretch-stretch">
     <div data-flex-self="size-1of4" style="flex: 0 0 260px; max-height: 80vh; overflow-y: auto;">

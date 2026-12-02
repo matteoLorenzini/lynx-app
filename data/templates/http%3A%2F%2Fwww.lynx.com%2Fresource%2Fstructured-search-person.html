@@ -449,7 +449,7 @@
                 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
                 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-                SELECT DISTINCT ?wkt ?label ?subject WHERE {
+                SELECT ?subject ?wkt (MIN(?label) AS ?label) WHERE {
                   ?subject a crm:E21_Person .
                   { ?subject crm:P98i_was_born/crm:P7_took_place_at ?place . }
                   UNION { ?subject crm:P11i_took_part_in/crm:P7_took_place_at ?place . }
@@ -457,9 +457,11 @@
                   ?place a crm:E53_Place ;
                          crm:P168_place_is_defined_by ?wkt .
                   OPTIONAL { ?subject crm:P1_is_identified_by/skos:prefLabel ?personName }
-                  OPTIONAL { ?place rdfs:label ?placeName }
-                  BIND(CONCAT(COALESCE(?personName, STR(?subject)), " — ", COALESCE(?placeName, STR(?place))) AS ?label)
+                  OPTIONAL { ?place crm:P1_is_identified_by/skos:prefLabel ?placeName }
+                  OPTIONAL { ?place crm:P1_is_identified_by/rdfs:label ?placeRdfsName }
+                  BIND(CONCAT(COALESCE(?personName, STR(?subject)), " — ", COALESCE(?placeName, ?placeRdfsName, STR(?place))) AS ?label)
                 }
+                GROUP BY ?subject ?wkt
                 ' tuple-template='{{> template }}'>
                 <template id='template'>
                   <semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link>

@@ -256,8 +256,11 @@
                             OPTIONAL { ?birth crm:P4_has_time-span/rdfs:label ?birthDate_ . }
                             OPTIONAL {
                               ?birth crm:P7_took_place_at ?bp .
+                              # name of the place in the places file (appellations), Italian first
+                              OPTIONAL { ?bp crm:P1_is_identified_by/skos:prefLabel ?bpIt . FILTER(LANGMATCHES(LANG(?bpIt), "it")) }
+                              OPTIONAL { ?bp crm:P1_is_identified_by/skos:prefLabel ?bpName . }
                               OPTIONAL { ?bp rdfs:label ?bpLabel . }
-                              BIND(COALESCE(?bpLabel,
+                              BIND(COALESCE(?bpIt, ?bpName, ?bpLabel,
                                 REPLACE(REPLACE(REPLACE(STRAFTER(STR(?bp), "/place/"), "%20", " "), "%28", "("), "%29", ")")) AS ?birthPlace_)
                             }
                           }
@@ -409,8 +412,10 @@
                       OPTIONAL { ?birth crm:P4_has_time-span/rdfs:label ?birthDate_ . }
                       OPTIONAL {
                         ?birth crm:P7_took_place_at ?bp .
+                        OPTIONAL { ?bp crm:P1_is_identified_by/skos:prefLabel ?bpIt . FILTER(LANGMATCHES(LANG(?bpIt), 'it')) }
+                        OPTIONAL { ?bp crm:P1_is_identified_by/skos:prefLabel ?bpName . }
                         OPTIONAL { ?bp rdfs:label ?bpLabel . }
-                        BIND(COALESCE(?bpLabel,
+                        BIND(COALESCE(?bpIt, ?bpName, ?bpLabel,
                           REPLACE(REPLACE(REPLACE(STRAFTER(STR(?bp), '/place/'), '%20', ' '), '%28', '('), '%29', ')')) AS ?birthPlace_)
                       }
                     }
@@ -452,14 +457,16 @@
                 SELECT ?subject ?wkt (MIN(?label) AS ?label) WHERE {
                   ?subject a crm:E21_Person .
                   { ?subject crm:P98i_was_born/crm:P7_took_place_at ?place . }
+                  UNION { ?subject crm:P100i_died_in/crm:P7_took_place_at ?place . }
                   UNION { ?subject crm:P11i_took_part_in/crm:P7_took_place_at ?place . }
                   UNION { ?subject crm:P14i_performed/crm:P7_took_place_at ?place . }
                   ?place a crm:E53_Place ;
                          crm:P168_place_is_defined_by ?wkt .
                   OPTIONAL { ?subject crm:P1_is_identified_by/skos:prefLabel ?personName }
+                  OPTIONAL { ?place crm:P1_is_identified_by/skos:prefLabel ?placeIt . FILTER(LANGMATCHES(LANG(?placeIt), "it")) }
                   OPTIONAL { ?place crm:P1_is_identified_by/skos:prefLabel ?placeName }
-                  OPTIONAL { ?place crm:P1_is_identified_by/rdfs:label ?placeRdfsName }
-                  BIND(CONCAT(COALESCE(?personName, STR(?subject)), " — ", COALESCE(?placeName, ?placeRdfsName, STR(?place))) AS ?label)
+                  OPTIONAL { ?place rdfs:label ?placeRdfsName }
+                  BIND(CONCAT(COALESCE(?personName, STR(?subject)), " — ", COALESCE(?placeIt, ?placeName, ?placeRdfsName, STR(?place))) AS ?label)
                 }
                 GROUP BY ?subject ?wkt
                 ' tuple-template='{{> template }}'>

@@ -86,13 +86,15 @@ PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-SELECT ?authorLabel ?periodLabel ?placeLabel WHERE {
+SELECT ?authorLabel ?periodLabel ?beginYear ?endYear ?placeLabel WHERE {
   BIND(<[[this]]> AS ?subject)
   OPTIONAL {
     ?subject crm:P108i_was_produced_by/crm:P14_carried_out_by ?author .
     { ?author rdfs:label ?authorLabel } UNION { ?author crm:P1_is_identified_by/skos:prefLabel ?authorLabel }
   }
   OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/rdfs:label ?periodLabel . }
+  OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/crm:P4_has_time-span/crm:P82a_begin_of_the_begin ?begin . BIND(YEAR(?begin) AS ?beginYear) }
+  OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/crm:P4_has_time-span/crm:P82b_end_of_the_end ?end . BIND(YEAR(?end) AS ?endYear) }
   OPTIONAL {
     ?subject crm:P53_has_former_or_current_location ?place .
     ?place crm:P2_has_type <http://www.lynx.com/resource/collocation> ;
@@ -104,7 +106,7 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
                 {{#with bindings.[0]}}
                   <div style="margin-top:8px; font-size:0.9rem;">
                     {{#if authorLabel.value}}<div><strong>Author:</strong> {{authorLabel.value}}</div>{{/if}}
-                    {{#if periodLabel.value}}<div><strong>Dating:</strong> {{periodLabel.value}}</div>{{/if}}
+                    {{#if periodLabel.value}}<div><strong>Dating:</strong> {{periodLabel.value}}{{#if beginYear.value}} ({{beginYear.value}}{{#if endYear.value}}–{{endYear.value}}{{/if}}){{/if}}</div>{{/if}}
                     {{#if placeLabel.value}}<div><strong>Collocation:</strong> {{placeLabel.value}}</div>{{/if}}
                   </div>
                 {{/with}}

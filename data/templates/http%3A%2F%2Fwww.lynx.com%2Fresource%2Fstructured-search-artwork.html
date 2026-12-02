@@ -131,11 +131,12 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX lynx: <http://www.lynx.com/resource/>
-SELECT ?subject ?label ?inventory ?author ?period WHERE {
+SELECT ?subject ?label ?inventory ?author ?period ?begin ?end WHERE {
   {
     SELECT ?subject (SAMPLE(?titleLabel) AS ?label) (SAMPLE(?inventoryLabel) AS ?inventory)
            (GROUP_CONCAT(DISTINCT ?authorLabel; separator=", ") AS ?author)
-           (GROUP_CONCAT(DISTINCT ?periodLabel; separator=", ") AS ?period) WHERE {
+           (GROUP_CONCAT(DISTINCT ?periodLabel; separator=", ") AS ?period)
+           (MIN(YEAR(?datingBegin)) AS ?begin) (MAX(YEAR(?datingEnd)) AS ?end) WHERE {
       ?subject a crm:E22_Human-Made_Object ;
                crm:P2_has_type lynx:artwork .
       OPTIONAL {
@@ -153,6 +154,8 @@ SELECT ?subject ?label ?inventory ?author ?period WHERE {
         { ?author_ rdfs:label ?authorLabel } UNION { ?author_ crm:P1_is_identified_by/skos:prefLabel ?authorLabel }
       }
       OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/rdfs:label ?periodLabel . }
+      OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/crm:P4_has_time-span/crm:P82a_begin_of_the_begin ?datingBegin . }
+      OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/crm:P4_has_time-span/crm:P82b_end_of_the_end ?datingEnd . }
     }
     GROUP BY ?subject
   }
@@ -170,7 +173,7 @@ ORDER BY ?label
                           </div>
                           <h4 style="margin: 0 0 10px 0;"><semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link></h4>
                           {{#if author.value}}<p style="margin: 5px 0;"><strong>Author:</strong> {{author.value}}</p>{{/if}}
-                          {{#if period.value}}<p style="margin: 5px 0;"><strong>Dating:</strong> {{period.value}}</p>{{/if}}
+                          {{#if period.value}}<p style="margin: 5px 0;"><strong>Dating:</strong> {{period.value}}{{#if begin.value}} ({{begin.value}}{{#if end.value}}–{{end.value}}{{/if}}){{/if}}</p>{{/if}}
                           {{#if inventory.value}}<p style="margin: 5px 0;"><span class="label label-default">{{inventory.value}}</span></p>{{/if}}
                         </div>
                       </div>
@@ -188,11 +191,12 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX lynx: <http://www.lynx.com/resource/>
-SELECT ?subject ?label ?inventory ?author ?period WHERE {
+SELECT ?subject ?label ?inventory ?author ?period ?begin ?end WHERE {
   {
     SELECT ?subject (SAMPLE(?titleLabel) AS ?label) (SAMPLE(?inventoryLabel) AS ?inventory)
            (GROUP_CONCAT(DISTINCT ?authorLabel; separator=", ") AS ?author)
-           (GROUP_CONCAT(DISTINCT ?periodLabel; separator=", ") AS ?period) WHERE {
+           (GROUP_CONCAT(DISTINCT ?periodLabel; separator=", ") AS ?period)
+           (MIN(YEAR(?datingBegin)) AS ?begin) (MAX(YEAR(?datingEnd)) AS ?end) WHERE {
       ?subject a crm:E22_Human-Made_Object ;
                crm:P2_has_type lynx:artwork .
       OPTIONAL {
@@ -210,6 +214,8 @@ SELECT ?subject ?label ?inventory ?author ?period WHERE {
         { ?author_ rdfs:label ?authorLabel } UNION { ?author_ crm:P1_is_identified_by/skos:prefLabel ?authorLabel }
       }
       OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/rdfs:label ?periodLabel . }
+      OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/crm:P4_has_time-span/crm:P82a_begin_of_the_begin ?datingBegin . }
+      OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/crm:P4_has_time-span/crm:P82b_end_of_the_end ?datingEnd . }
     }
     GROUP BY ?subject
   }
@@ -221,7 +227,9 @@ ORDER BY ?label
                   {"variableName":"subject","displayName":"Artwork","cellTemplate":"<semantic-link iri=&#39;{{subject.value}}&#39;></semantic-link>"},
                   {"variableName":"inventory","displayName":"Inventory number"},
                   {"variableName":"author","displayName":"Author"},
-                  {"variableName":"period","displayName":"Dating"}
+                  {"variableName":"period","displayName":"Dating"},
+                  {"variableName":"begin","displayName":"Dating from (year)"},
+                  {"variableName":"end","displayName":"Dating to (year)"}
                 ]'
                 options='{"showFilter":false}'>
               </semantic-table>

@@ -19,11 +19,6 @@
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
-        "iri": "<http://www.cidoc-crm.org/cidoc-crm/E4_Period>",
-        "label": "Period",
-        "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
-      },
-      {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
         "label": "Place",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
@@ -43,10 +38,10 @@
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
       },
       {
-        "iri": "<http://www.lynx.com/resource/field/artwork_period>",
-        "label": "Dating",
+        "iri": "<http://www.lynx.com/resource/field/artwork_dating_begin>",
+        "label": "Dating (Year)",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E4_Period>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#decimal>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/artwork_collocation>",
@@ -65,9 +60,21 @@
       "kind": "resource",
       "queryPattern": "{$subject crm:P108i_was_produced_by/crm:P32_used_general_technique ?__value__ . ?__value__ a crm:E55_Type .}"
     }],
-    "<http://www.lynx.com/resource/field/artwork_period>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject crm:P108i_was_produced_by/crm:P10_falls_within ?__value__ . ?__value__ a crm:E4_Period .}"
+    "<http://www.lynx.com/resource/field/artwork_dating_begin>": [{
+      "kind": "numeric-range",
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "queryPattern": "{
+        $subject a crm:E22_Human-Made_Object ;
+                 crm:P108i_was_produced_by ?production .
+        ?production crm:P10_falls_within ?period .
+        ?period crm:P4_has_time-span ?span .
+        ?span crm:P82a_begin_of_the_begin ?begin ;
+              crm:P82b_end_of_the_end ?end .
+        BIND(<http://www.w3.org/2001/XMLSchema#decimal>(SUBSTR(STR(?begin), 1, 4)) AS ?beginYear)
+        BIND(<http://www.w3.org/2001/XMLSchema#decimal>(SUBSTR(STR(?end), 1, 4)) AS ?score)
+        FILTER(?beginYear <= ?__numericRangeEndValue__) .
+        FILTER(?score >= ?__numericRangeBeginValue__) .
+      }"
     }],
     "<http://www.lynx.com/resource/field/artwork_collocation>": [{
       "kind": "resource",

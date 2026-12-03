@@ -143,12 +143,15 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX lynx: <http://www.lynx.com/resource/>
-SELECT ?subject ?label ?inventory ?author ?period ?begin ?end WHERE {
+PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
+PREFIX rs: <http://www.researchspace.org/ontology/>
+SELECT ?subject ?label ?inventory ?author ?period ?begin ?end ?image WHERE {
   {
     SELECT ?subject (SAMPLE(?titleLabel) AS ?label) (SAMPLE(?inventoryLabel) AS ?inventory)
            (GROUP_CONCAT(DISTINCT ?authorLabel; separator=", ") AS ?author)
            (GROUP_CONCAT(DISTINCT ?periodLabel; separator=", ") AS ?period)
-           (MIN(YEAR(?datingBegin)) AS ?begin) (MAX(YEAR(?datingEnd)) AS ?end) WHERE {
+           (MIN(YEAR(?datingBegin)) AS ?begin) (MAX(YEAR(?datingEnd)) AS ?end)
+           (MIN(?imageFile) AS ?image) WHERE {
       ?subject a crm:E22_Human-Made_Object ;
                crm:P2_has_type lynx:artwork .
       OPTIONAL {
@@ -168,6 +171,7 @@ SELECT ?subject ?label ?inventory ?author ?period ?begin ?end WHERE {
       OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/rdfs:label ?periodLabel . }
       OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/crm:P4_has_time-span/crm:P82a_begin_of_the_begin ?datingBegin . }
       OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/crm:P4_has_time-span/crm:P82b_end_of_the_end ?datingEnd . }
+      OPTIONAL { ?subject crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?imageFile . }
     }
     GROUP BY ?subject
   }
@@ -180,8 +184,15 @@ ORDER BY ?label
                     <bs-col sm="4" style="margin-bottom: 20px;">
                       <div class="panel panel-default" style="box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                         <div class="panel-body">
-                          <div style="text-align:center; margin-bottom:10px;">
-                            <img src="../assets/images/icons/rs-icons/concept.svg" alt="Artwork" style="width: 64px; height: 64px;" />
+                          <div style="text-align:center; margin-bottom:10px; height:160px; display:flex; align-items:center; justify-content:center;">
+                            {{#if image.value}}
+                              <semantic-link iri="{{subject.value}}">
+                                <img src="/proxy/IIIF/2/{{image.value}}/full/!300,160/0/default.jpg" alt="{{label.value}}"
+                                     style="max-width:100%; max-height:160px; object-fit:contain;" />
+                              </semantic-link>
+                            {{else}}
+                              <img src="../assets/images/icons/rs-icons/concept.svg" alt="Artwork" style="width: 64px; height: 64px;" />
+                            {{/if}}
                           </div>
                           <h4 style="margin: 0 0 10px 0;"><semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link></h4>
                           {{#if author.value}}<p style="margin: 5px 0;"><strong>Author:</strong> {{author.value}}</p>{{/if}}
@@ -203,12 +214,15 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX lynx: <http://www.lynx.com/resource/>
-SELECT ?subject ?label ?inventory ?author ?period ?begin ?end WHERE {
+PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
+PREFIX rs: <http://www.researchspace.org/ontology/>
+SELECT ?subject ?label ?inventory ?author ?period ?begin ?end ?image WHERE {
   {
     SELECT ?subject (SAMPLE(?titleLabel) AS ?label) (SAMPLE(?inventoryLabel) AS ?inventory)
            (GROUP_CONCAT(DISTINCT ?authorLabel; separator=", ") AS ?author)
            (GROUP_CONCAT(DISTINCT ?periodLabel; separator=", ") AS ?period)
-           (MIN(YEAR(?datingBegin)) AS ?begin) (MAX(YEAR(?datingEnd)) AS ?end) WHERE {
+           (MIN(YEAR(?datingBegin)) AS ?begin) (MAX(YEAR(?datingEnd)) AS ?end)
+           (MIN(?imageFile) AS ?image) WHERE {
       ?subject a crm:E22_Human-Made_Object ;
                crm:P2_has_type lynx:artwork .
       OPTIONAL {
@@ -228,6 +242,7 @@ SELECT ?subject ?label ?inventory ?author ?period ?begin ?end WHERE {
       OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/rdfs:label ?periodLabel . }
       OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/crm:P4_has_time-span/crm:P82a_begin_of_the_begin ?datingBegin . }
       OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P10_falls_within/crm:P4_has_time-span/crm:P82b_end_of_the_end ?datingEnd . }
+      OPTIONAL { ?subject crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?imageFile . }
     }
     GROUP BY ?subject
   }
@@ -236,6 +251,7 @@ ORDER BY ?label
               ' number-of-displayed-rows="25"
                 no-result-template='<bs-panel class="info">No matches found</bs-panel>'
                 column-configuration='[
+                  {"variableName":"image","displayName":"","cellTemplate":"{{#if image.value}}<img src=&#39;/proxy/IIIF/2/{{image.value}}/full/!80,60/0/default.jpg&#39; style=&#39;max-height:60px;&#39;/>{{/if}}"},
                   {"variableName":"subject","displayName":"Artwork","cellTemplate":"<semantic-link iri=&#39;{{subject.value}}&#39;></semantic-link>"},
                   {"variableName":"inventory","displayName":"Inventory number"},
                   {"variableName":"author","displayName":"Author"},

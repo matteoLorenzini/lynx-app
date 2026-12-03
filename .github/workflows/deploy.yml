@@ -3,7 +3,26 @@ name: Deploy ResearchSpace
 on:
   push:
     branches: [ main ]
+    # only what is deployed (README, fields/ ... do not trigger a deploy)
+    paths:
+      - plugin.properties
+      - assets/**
+      - config/**
+      - data/**
+      - images/**
+      - lib/**
+      - .github/workflows/deploy.yml
   workflow_dispatch:
+    inputs:
+      restart:
+        description: Restart ResearchSpace even if only templates or assets changed
+        type: boolean
+        default: false
+
+# one deploy at a time; a newer push waits for the running one
+concurrency:
+  group: deploy-researchspace
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -46,6 +65,9 @@ jobs:
           # --checksum: copy only files whose content changed. A fresh checkout gives
           #             every file a new timestamp, so comparing dates would copy everything.
           # no --delete: files in the runtime that are not in the repo are left alone.
+          # files that need a restart (config/, lib/, plugin.properties); templates (data/),
+          # assets and images are hot-reloaded by ResearchSpace
+          updated_log="$(mktemp)"
           sync() {
             local src="$1" dst="$2"
             if [[ ! -e "$src" ]]; then
@@ -59,10 +81,10 @@ jobs:
             # --chown keeps that owner, --mkpath creates missing parent folders.
             if [[ -d "$src" ]]; then
               sudo -n rsync -r --checksum --mkpath --chown="$RUNTIME_OWNER" \
-                --out-format='  Updated: %n' "$src"/ "$dst"/
+                --out-format="  Updated: $src/%n" "$src"/ "$dst"/ | tee -a "$updated_log"
             else
               sudo -n rsync --checksum --mkpath --chown="$RUNTIME_OWNER" \
-                --out-format='  Updated: %n' "$src" "$dst"
+                --out-format="  Updated: $src" "$src" "$dst" | tee -a "$updated_log"
             fi
           }
 
@@ -72,14 +94,26 @@ jobs:
             sync "$dir" "$target/$dir"
           done
 
+          restart=false
+          if grep -Eq '^  Updated: (plugin\.properties|config/.*[^/]|lib/.*[^/])$' "$updated_log"; then
+            restart=true
+          fi
+          if [[ "${{ github.event_name }}" == workflow_dispatch && "${{ inputs.restart }}" == true ]]; then
+            restart=true
+          fi
+          echo "RESTART=$restart" >> "$GITHUB_ENV"
+
           echo
           echo '========================================'
           echo 'Sync complete'
           echo 'Only changed files were updated.'
           echo 'No files were deleted from the runtime.'
+          echo "Restart needed: $restart"
           echo '========================================'
 
       - name: Restart ResearchSpace
+        # only when config/, lib/ or plugin.properties changed (or asked from Run workflow)
+        if: env.RESTART == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -101,7 +135,11 @@ jobs:
 
             if [[ "$code" =~ ^[0-9]+$ ]] && (( code >= 100 && code < 500 )); then
               echo "Service is responding (HTTP $code)"
-              echo 'Deployment successful - ResearchSpace was restarted'
+              if [[ "$RESTART" == true ]]; then
+                echo 'Deployment successful - ResearchSpace was restarted'
+              else
+                echo 'Deployment successful - templates/assets updated without a restart'
+              fi
               exit 0
             fi
 

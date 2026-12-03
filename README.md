@@ -40,8 +40,13 @@ the Field Definitions page on a new installation. Older exports are in the git h
 On every push to `main` (or from **Run workflow**), [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
 runs on a self-hosted Linux runner and syncs this app into the ResearchSpace runtime data
 directory. It updates changed files in `plugin.properties`, `assets/`, `config/`, `data/`,
-`images/`, and `lib/`. It does not delete files from the runtime. After syncing, it restarts
-the `researchspace` Docker Compose service and waits for it to respond.
+`images/`, and `lib/`. It does not delete files from the runtime.
+
+ResearchSpace restarts only when `config/`, `lib/` or `plugin.properties` changed: templates
+(`data/`), `assets/` and `images/` are hot-reloaded, so a template change is live as soon as it is
+synced, without downtime. To force a restart, use **Run workflow** with *restart* checked.
+The workflow then waits for the service to respond. Pushes that touch only other files
+(README, `fields/`) do not deploy, and deploys run one at a time.
 
 ### Runner configuration
 
@@ -55,13 +60,15 @@ The deployment target is derived from that directory:
 /path/to/compose-root/researchspace/runtime-data
 ```
 
-The runner user must have write access to the target directory. Override the workflow's
+Override the workflow's
 default path with `RESEARCHSPACE_COMPOSE_ROOT` rather than editing the workflow for a
 runner-specific location.
 
 ### Runner requirements 
 
-- `rsync` must be installed on the runner.
+- `rsync` must be installed on the runner, and the runner user must be able to run
+  `sudo -n rsync` without a password (runtime-data belongs to the container user), e.g.
+  `/etc/sudoers.d/github-runner-rsync`: `runner ALL=(root) NOPASSWD: /usr/bin/rsync`.
 - Docker Compose must be available to the runner user. They need permission to
   restart the `researchspace` service.
 - The service must respond at `http://localhost:10214/` for the verification step to pass.

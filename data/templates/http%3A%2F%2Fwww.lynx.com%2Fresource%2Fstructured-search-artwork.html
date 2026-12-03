@@ -145,13 +145,13 @@ PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX lynx: <http://www.lynx.com/resource/>
 PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
 PREFIX rs: <http://www.researchspace.org/ontology/>
-SELECT ?subject ?label ?inventory ?author ?period ?begin ?end ?image WHERE {
+SELECT ?subject ?label ?inventory ?author ?period ?begin ?end (ENCODE_FOR_URI(STR(?imageName)) AS ?image) WHERE {
   {
     SELECT ?subject (SAMPLE(?titleLabel) AS ?label) (SAMPLE(?inventoryLabel) AS ?inventory)
            (GROUP_CONCAT(DISTINCT ?authorLabel; separator=", ") AS ?author)
            (GROUP_CONCAT(DISTINCT ?periodLabel; separator=", ") AS ?period)
            (MIN(YEAR(?datingBegin)) AS ?begin) (MAX(YEAR(?datingEnd)) AS ?end)
-           (MIN(?imageFile) AS ?image) WHERE {
+           (MIN(?imageFile) AS ?imageName) WHERE {
       ?subject a crm:E22_Human-Made_Object ;
                crm:P2_has_type lynx:artwork .
       OPTIONAL {
@@ -216,13 +216,13 @@ PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX lynx: <http://www.lynx.com/resource/>
 PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
 PREFIX rs: <http://www.researchspace.org/ontology/>
-SELECT ?subject ?label ?inventory ?author ?period ?begin ?end ?image WHERE {
+SELECT ?subject ?label ?inventory ?author ?period ?begin ?end (ENCODE_FOR_URI(STR(?imageName)) AS ?image) WHERE {
   {
     SELECT ?subject (SAMPLE(?titleLabel) AS ?label) (SAMPLE(?inventoryLabel) AS ?inventory)
            (GROUP_CONCAT(DISTINCT ?authorLabel; separator=", ") AS ?author)
            (GROUP_CONCAT(DISTINCT ?periodLabel; separator=", ") AS ?period)
            (MIN(YEAR(?datingBegin)) AS ?begin) (MAX(YEAR(?datingEnd)) AS ?end)
-           (MIN(?imageFile) AS ?image) WHERE {
+           (MIN(?imageFile) AS ?imageName) WHERE {
       ?subject a crm:E22_Human-Made_Object ;
                crm:P2_has_type lynx:artwork .
       OPTIONAL {

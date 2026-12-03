@@ -162,7 +162,7 @@
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
     
-    SELECT ?subject 
+    SELECT DISTINCT ?subject
     WHERE {
       ?subject a crm:E18_Physical_Thing ; 
            crm:P1_is_identified_by ?name_identifier . 
@@ -175,8 +175,8 @@
     PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     
-    SELECT DISTINCT ?subject ?label 
-    WHERE { 
+    SELECT DISTINCT ?subject
+    WHERE {
       ?subject a crm:E18_Physical_Thing
     }
   ' debounce=500></semantic-search-query-keyword>
@@ -216,8 +216,7 @@
                              (SAMPLE(?label_type_) AS ?label_type)
                              (SAMPLE(?note_) AS ?note)
                              (SAMPLE(?preview_) AS ?preview)
-                             (MIN(?previewFile_) AS ?previewFile)
-                             (SAMPLE(?rand_) AS ?rand_) WHERE {
+                             (MIN(?previewFile_) AS ?previewFile) WHERE {
                             ?subject a crm:E18_Physical_Thing ;
                                crm:P1_is_identified_by ?identifier .
                             ?identifier a crm:E42_Identifier ;
@@ -248,8 +247,6 @@
                               ) AS ?previewFile_
                             )
                           }
-                          BIND(DAY(NOW()) AS ?day)
-                          BIND(SHA512(CONCAT(STR(?day), STR(?subject))) AS ?rand_)
                         }
                         GROUP BY ?subject ?value
                       }

@@ -16,24 +16,22 @@
     </li>
 
    [[#block "activeBreadcrumb"]]
-  <semantic-query query='PREFIX rso: <http://www.researchspace.org/ontology/>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX base: <http://www.cidoc-crm.org/cidoc-crm/>
-PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+  <semantic-query query='PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-  <[[this]]> a crm:E53_Place ;
-          crm:P1_is_identified_by ?appellation .
-  ?appellation a crm:E41_Appellation ;
-          rdfs:label ?value_appellation .
-}'
-    template='{{> breadcrumbTmpl}}'>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?label WHERE {
+  OPTIONAL { <[[this]]> crm:P1_is_identified_by/(rdfs:label|skos:prefLabel) ?name }
+  OPTIONAL { <[[this]]> rdfs:label ?own }
+  BIND(COALESCE(?name, ?own) AS ?label)
+  FILTER(BOUND(?label))
+}
+LIMIT 1'
+    template='{{> breadcrumbTmpl}}'
+    no-result-template='<li class="active"><mp-label iri="[[this]]"></mp-label></li>'>
     <template id='breadcrumbTmpl'>
-      <li class="active">
-        {{#each bindings}}
-          Site: {{value_appellation.value}}{{#if @last}}{{else}}; {{/if}}
-        {{/each}}
-      </li>
+      {{#each bindings}}
+        <li class="active">Site: {{label.value}}</li>
+      {{/each}}
     </template>
    </semantic-query>
    [[/block]]

@@ -44,7 +44,7 @@ PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
 PREFIX rs: <http://www.researchspace.org/ontology/>
 
-SELECT ?file WHERE {
+SELECT ?file (ENCODE_FOR_URI(STR(?file)) AS ?path) WHERE {
   <[[this]]> crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?file .
 }
 ORDER BY ?file LIMIT 1' template='{{> headerPreview}}'
@@ -52,8 +52,8 @@ ORDER BY ?file LIMIT 1' template='{{> headerPreview}}'
               <template id="headerPreview">
                 {{#with bindings.[0]}}
                   <div class="detail-thumb" style="margin-bottom:8px;">
-                    <a href="/proxy/IIIF/2/{{file.value}}/full/full/0/default.jpg" target="_blank" rel="noopener">
-                      <img src="/proxy/IIIF/2/{{file.value}}/full/!400,280/0/default.jpg" alt="{{file.value}}"
+                    <a href="/proxy/IIIF/2/{{path.value}}/full/full/0/default.jpg" target="_blank" rel="noopener">
+                      <img src="/proxy/IIIF/2/{{path.value}}/full/!400,280/0/default.jpg" alt="{{file.value}}"
                            style="max-width:240px; max-height:160px; display:block; object-fit:contain;" />
                     </a>
                   </div>
@@ -193,7 +193,7 @@ PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
 PREFIX rs: <http://www.researchspace.org/ontology/>
 
-SELECT DISTINCT ?file WHERE {
+SELECT DISTINCT ?file (ENCODE_FOR_URI(STR(?file)) AS ?path) WHERE {
   <[[this]]> crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?file .
 }
 ORDER BY ?file' template='{{> gallery}}' no-result-template='<p>No images.</p>'>
@@ -201,8 +201,8 @@ ORDER BY ?file' template='{{> gallery}}' no-result-template='<p>No images.</p>'>
                     <div style="display:flex; flex-wrap:wrap; gap:12px;">
                       {{#each bindings}}
                         <figure style="margin:0; text-align:center;">
-                          <a href="/proxy/IIIF/2/{{file.value}}/full/full/0/default.jpg" target="_blank" rel="noopener">
-                            <img src="/proxy/IIIF/2/{{file.value}}/full/!400,280/0/default.jpg" alt="{{file.value}}"
+                          <a href="/proxy/IIIF/2/{{path.value}}/full/full/0/default.jpg" target="_blank" rel="noopener">
+                            <img src="/proxy/IIIF/2/{{path.value}}/full/!400,280/0/default.jpg" alt="{{file.value}}"
                                  style="max-height:280px; display:block;" />
                           </a>
                           <figcaption style="font-size:0.8rem;">{{file.value}}</figcaption>

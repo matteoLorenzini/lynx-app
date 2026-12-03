@@ -1,3 +1,10 @@
 .DS_Store
 *.log
 deploy.yaml
+
+# editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

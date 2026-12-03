@@ -16,7 +16,22 @@ lynx-app/
   assets/                      # static assets, hot-reloaded (no restart needed)
   images/                      # app images (server?)
   lib/                          # custom *.jar artefacts (custom services, JDBC drivers, etc.)
+  fields/                      # field definitions exported from ResearchSpace (not deployed)
 ```
+
+## Field definitions
+
+`fields/` keeps the field definitions used by the templates (`http://www.lynx-platform.com/field/...`),
+as exported from ResearchSpace (Field Definitions page, export as TriG):
+
+| File | Fields |
+|------|--------|
+| `fields/e18_us_fields.trig` | objects (E18) and stratigraphic units (`us_*`) |
+| `fields/artwork_fields.trig` | artworks (`artwork_*`, E22) |
+
+They are not copied by the deploy workflow: field definitions live in the platform database, so
+after changing them in ResearchSpace export them again over these files, and import them from
+the Field Definitions page on a new installation. Older exports are in the git history.
 
 `plugin.id` must equal the folder/app name (`lynx-app`) once deployed under the platform's `/apps` directory.
 

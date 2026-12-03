@@ -38,22 +38,23 @@
         <!-- Header content: entity icon + primary information -->
         <div class="rs-resource-header-content-container">
           <div class="rs-resource-header--image-container">
-            <!-- Artwork preview: first E36 visual representation (IIIF thumbnail when available) -->
+            <!-- Artwork preview: first E36 representation, served by digilib (IIIF) from its file name -->
             <semantic-query query='
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
+PREFIX rs: <http://www.researchspace.org/ontology/>
 
-SELECT DISTINCT ?preview WHERE {
-  BIND(<[[this]]> AS ?subject)
-  ?subject crm:P138i_has_representation ?image .
-  ?image pico:preview ?preview .
+SELECT ?file WHERE {
+  <[[this]]> crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?file .
 }
-ORDER BY ?preview LIMIT 1' template='{{> headerPreview}}'>
+ORDER BY ?file LIMIT 1' template='{{> headerPreview}}'
+              no-result-template='<img src="../assets/images/icons/rs-icons/concept.svg" alt="Artwork" style="width:96px; height:96px;" />'>
               <template id="headerPreview">
                 {{#with bindings.[0]}}
                   <div class="detail-thumb" style="margin-bottom:8px;">
-                    <a href="{{preview.value}}" target="_blank" rel="noopener">
-                      <mp-resource-thumbnail iri='{{preview.value}}' no-image-uri='../assets/images/icons/rs-icons/concept.svg' style="max-width:240px; max-height:160px; display:block;" />
+                    <a href="/proxy/IIIF/2/{{file.value}}/full/full/0/default.jpg" target="_blank" rel="noopener">
+                      <img src="/proxy/IIIF/2/{{file.value}}/full/!400,280/0/default.jpg" alt="{{file.value}}"
+                           style="max-width:240px; max-height:160px; display:block; object-fit:contain;" />
                     </a>
                   </div>
                 {{/with}}
@@ -186,12 +187,30 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
             </bs-tab-pane>
             <bs-tab-pane event-key="images">
               <div class="rs-resource-tab-container">
-                <mp-field-visualization
-                    subject='[[this]]'
-                    fields='[[fieldDefinitions artwork_image="http://www.lynx-platform.com/field/artwork_image" artwork_image_file="http://www.lynx-platform.com/field/artwork_image_file" ]]'
-                    template='{{> template}}'>
-                    <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
-                  </mp-field-visualization>
+                <!-- all E36 representations, served by digilib (IIIF); click opens the full size -->
+                <semantic-query query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
+PREFIX rs: <http://www.researchspace.org/ontology/>
+
+SELECT DISTINCT ?file WHERE {
+  <[[this]]> crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?file .
+}
+ORDER BY ?file' template='{{> gallery}}' no-result-template='<p>No images.</p>'>
+                  <template id="gallery">
+                    <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                      {{#each bindings}}
+                        <figure style="margin:0; text-align:center;">
+                          <a href="/proxy/IIIF/2/{{file.value}}/full/full/0/default.jpg" target="_blank" rel="noopener">
+                            <img src="/proxy/IIIF/2/{{file.value}}/full/!400,280/0/default.jpg" alt="{{file.value}}"
+                                 style="max-height:280px; display:block;" />
+                          </a>
+                          <figcaption style="font-size:0.8rem;">{{file.value}}</figcaption>
+                        </figure>
+                      {{/each}}
+                    </div>
+                  </template>
+                </semantic-query>
               </div>
             </bs-tab-pane>
           </bs-tab-content>

@@ -28,6 +28,7 @@ as exported from ResearchSpace (Field Definitions page, export as TriG):
 |------|--------|
 | `fields/e18_us_fields.trig` | objects (E18) and stratigraphic units (`us_*`) |
 | `fields/artwork_fields.trig` | artworks (`artwork_*`, E22) |
+| `fields/archival_unit_fields.trig` | archival units and sub-units (`archival_unit_*`, E78, SARI archival unit) |
 
 They are not copied by the deploy workflow: field definitions live in the platform database, so
 after changing them in ResearchSpace export them again over these files, and import them from

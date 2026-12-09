@@ -26,25 +26,25 @@
     ],
     "relations": [
       {
-        "iri": "<http://www.lynx.com/resource/field/archival_unit_paper_mill>",
+        "iri": "<http://www.lynx.com/resource/field/paper_mill>",
         "label": "Paper mill",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E78_Curated_Holding>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
       },
       {
-        "iri": "<http://www.lynx.com/resource/field/archival_unit_archival_level>",
+        "iri": "<http://www.lynx.com/resource/field/archival_level>",
         "label": "Archival level",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E78_Curated_Holding>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
       },
       {
-        "iri": "<http://www.lynx.com/resource/field/archival_unit_dating>",
+        "iri": "<http://www.lynx.com/resource/field/dating>",
         "label": "Dating (Year)",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E78_Curated_Holding>",
         "hasRange": "<http://www.w3.org/2001/XMLSchema#decimal>"
       },
       {
-        "iri": "<http://www.lynx.com/resource/field/archival_unit_part_of>",
+        "iri": "<http://www.lynx.com/resource/field/part_of>",
         "label": "Part of",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E78_Curated_Holding>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E78_Curated_Holding>"
@@ -52,15 +52,15 @@
     ]
   }'
   relations='{
-    "<http://www.lynx.com/resource/field/archival_unit_paper_mill>": [{
+    "<http://www.lynx.com/resource/field/paper_mill>": [{
       "kind": "resource",
       "queryPattern": "{$subject crm:P108i_was_produced_by/crm:P7_took_place_at ?__value__ . ?__value__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/paper-mill> .}"
     }],
-    "<http://www.lynx.com/resource/field/archival_unit_archival_level>": [{
+    "<http://www.lynx.com/resource/field/archival_level>": [{
       "kind": "resource",
       "queryPattern": "{$subject crm:P128_carries/crm:P2_has_type ?__value__ . ?__value__ a crm:E55_Type .}"
     }],
-    "<http://www.lynx.com/resource/field/archival_unit_dating>": [{
+    "<http://www.lynx.com/resource/field/dating>": [{
       "kind": "numeric-range",
       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
       "queryPattern": "{
@@ -73,7 +73,7 @@
         FILTER(?score >= ?__numericRangeBeginValue__) .
       }"
     }],
-    "<http://www.lynx.com/resource/field/archival_unit_part_of>": [{
+    "<http://www.lynx.com/resource/field/part_of>": [{
       "kind": "resource",
       "queryPattern": "{$subject crm:P46i_forms_part_of ?__value__ . ?__value__ a crm:E78_Curated_Holding .}"
     }]

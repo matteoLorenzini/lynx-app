@@ -5,8 +5,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_signature/context> {
-  <http://www.lynx-platform.com/field/archival_unit_signature> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/signature/context> {
+  <http://www.lynx-platform.com/field/signature> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Signature"@en;
     rdfs:comment "SARI archival unit_1/2 (nuova segnatura)"@en;
@@ -39,7 +39,7 @@
     crm:P190_has_symbolic_content ?value
 }""" .
 
-  _:archival00c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_signature> .
+  _:archival00c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/signature> .
 }
 
 {
@@ -53,8 +53,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_old_signature/context> {
-  <http://www.lynx-platform.com/field/archival_unit_old_signature> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/old_signature/context> {
+  <http://www.lynx-platform.com/field/old_signature> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Old Signature"@en;
     rdfs:comment "SARI archival unit_1/2 (vecchia segnatura)"@en;
@@ -87,7 +87,7 @@
     crm:P190_has_symbolic_content ?value
 }""" .
 
-  _:archival01c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_old_signature> .
+  _:archival01c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/old_signature> .
 }
 
 {
@@ -101,8 +101,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_order_number/context> {
-  <http://www.lynx-platform.com/field/archival_unit_order_number> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/order_number/context> {
+  <http://www.lynx-platform.com/field/order_number> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Order Number"@en;
     rdfs:comment "SARI archival unit_1/2 (N° ordine)"@en;
@@ -135,7 +135,7 @@
     crm:P190_has_symbolic_content ?value
 }""" .
 
-  _:archival02c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_order_number> .
+  _:archival02c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/order_number> .
 }
 
 {
@@ -149,8 +149,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_subunit_signature/context> {
-  <http://www.lynx-platform.com/field/archival_unit_subunit_signature> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/subunit_signature/context> {
+  <http://www.lynx-platform.com/field/subunit_signature> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Sub-unit Signature"@en;
     rdfs:comment "SARI archival unit_1/2 (segnatura sottounità)"@en;
@@ -183,7 +183,7 @@
     crm:P190_has_symbolic_content ?value
 }""" .
 
-  _:archival03c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_subunit_signature> .
+  _:archival03c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/subunit_signature> .
 }
 
 {
@@ -197,8 +197,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_archival_level/context> {
-  <http://www.lynx-platform.com/field/archival_unit_archival_level> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/archival_level/context> {
+  <http://www.lynx-platform.com/field/archival_level> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Archival Level"@en;
     rdfs:comment "SARI archival unit_273"@en;
@@ -229,7 +229,7 @@
   FILTER(STRSTARTS(STR(?value), "http://www.lynx.com/resource/archival-unit/level/"))
 }""" .
 
-  _:archival04c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_archival_level> .
+  _:archival04c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_level> .
 }
 
 {
@@ -243,8 +243,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_description/context> {
-  <http://www.lynx-platform.com/field/archival_unit_description> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/description/context> {
+  <http://www.lynx-platform.com/field/description> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Description"@en;
     rdfs:comment "SARI archival unit_188/190 (descrizione fisica)"@en;
@@ -276,7 +276,7 @@
     crm:P190_has_symbolic_content ?value
 }""" .
 
-  _:archival05c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_description> .
+  _:archival05c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/description> .
 }
 
 {
@@ -290,8 +290,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_sample_data/context> {
-  <http://www.lynx-platform.com/field/archival_unit_sample_data> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/sample_data/context> {
+  <http://www.lynx-platform.com/field/sample_data> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Sample Data"@en;
     rdfs:comment "SARI archival unit_188/190 (dati campione)"@en;
@@ -323,7 +323,7 @@
     crm:P190_has_symbolic_content ?value
 }""" .
 
-  _:archival06c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_sample_data> .
+  _:archival06c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/sample_data> .
 }
 
 {
@@ -337,8 +337,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_watermark/context> {
-  <http://www.lynx-platform.com/field/archival_unit_watermark> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/watermark/context> {
+  <http://www.lynx-platform.com/field/watermark> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Watermark Description"@en;
     rdfs:comment "SARI archival unit_188/190 (descrizione - motivo filigrana)"@en;
@@ -370,7 +370,7 @@
     crm:P190_has_symbolic_content ?value
 }""" .
 
-  _:archival07c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_watermark> .
+  _:archival07c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/watermark> .
 }
 
 {
@@ -384,8 +384,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_note/context> {
-  <http://www.lynx-platform.com/field/archival_unit_note> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/note/context> {
+  <http://www.lynx-platform.com/field/note> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Note"@en;
     rdfs:comment "SARI archival unit_188/190 (note)"@en;
@@ -417,7 +417,7 @@
     crm:P190_has_symbolic_content ?value
 }""" .
 
-  _:archival08c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_note> .
+  _:archival08c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/note> .
 }
 
 {
@@ -431,8 +431,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_dating/context> {
-  <http://www.lynx-platform.com/field/archival_unit_dating> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/dating/context> {
+  <http://www.lynx-platform.com/field/dating> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Dating"@en;
     rdfs:comment "SARI archival unit_58/59 (cronologia)"@en;
@@ -464,7 +464,7 @@
   ?timeSpan rdfs:label ?value
 }""" .
 
-  _:archival09c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_dating> .
+  _:archival09c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/dating> .
 }
 
 {
@@ -478,8 +478,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_production_date_earliest/context> {
-  <http://www.lynx-platform.com/field/archival_unit_production_date_earliest> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/production_date_earliest/context> {
+  <http://www.lynx-platform.com/field/production_date_earliest> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Production Date - Earliest"@en;
     rdfs:comment "SARI archival unit_58"@en;
@@ -511,7 +511,7 @@
   ?timeSpan crm:P82a_begin_of_the_begin ?value
 }""" .
 
-  _:archival10c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_production_date_earliest> .
+  _:archival10c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/production_date_earliest> .
 }
 
 {
@@ -525,8 +525,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_production_date_latest/context> {
-  <http://www.lynx-platform.com/field/archival_unit_production_date_latest> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/production_date_latest/context> {
+  <http://www.lynx-platform.com/field/production_date_latest> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Production Date - Latest"@en;
     rdfs:comment "SARI archival unit_59"@en;
@@ -558,7 +558,7 @@
   ?timeSpan crm:P82b_end_of_the_end ?value
 }""" .
 
-  _:archival11c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_production_date_latest> .
+  _:archival11c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/production_date_latest> .
 }
 
 {
@@ -572,8 +572,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_paper_mill/context> {
-  <http://www.lynx-platform.com/field/archival_unit_paper_mill> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/paper_mill/context> {
+  <http://www.lynx-platform.com/field/paper_mill> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Paper Mill (Production Location)"@en;
     rdfs:comment "SARI archival unit_60"@en;
@@ -603,7 +603,7 @@
     crm:P2_has_type <http://www.lynx.com/resource/paper-mill>
 }""" .
 
-  _:archival12c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_paper_mill> .
+  _:archival12c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/paper_mill> .
 }
 
 {
@@ -617,8 +617,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_part_of/context> {
-  <http://www.lynx-platform.com/field/archival_unit_part_of> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/part_of/context> {
+  <http://www.lynx-platform.com/field/part_of> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Part of Archival Unit"@en;
     rdfs:comment "SARI archival unit_287"@en;
@@ -627,7 +627,6 @@
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
     <http://www.researchspace.org/resource/system/fields/range> crm:E78_Curated_Holding;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
-    <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/physical_thing>;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:archival13i;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:archival13s .
 
@@ -644,7 +643,7 @@
   ?value a crm:E78_Curated_Holding
 }""" .
 
-  _:archival13c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_part_of> .
+  _:archival13c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/part_of> .
 }
 
 {
@@ -658,8 +657,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_has_part/context> {
-  <http://www.lynx-platform.com/field/archival_unit_has_part> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/has_part/context> {
+  <http://www.lynx-platform.com/field/has_part> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Has Part"@en;
     rdfs:comment "SARI archival unit_25 (sottounità, E78)"@en;
@@ -668,7 +667,6 @@
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
     <http://www.researchspace.org/resource/system/fields/range> crm:E78_Curated_Holding;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
-    <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/physical_thing>;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:archival14i;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:archival14s .
 
@@ -685,7 +683,7 @@
   ?value a crm:E78_Curated_Holding
 }""" .
 
-  _:archival14c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_has_part> .
+  _:archival14c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/has_part> .
 }
 
 {
@@ -699,8 +697,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_current_keeper/context> {
-  <http://www.lynx-platform.com/field/archival_unit_current_keeper> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/current_keeper/context> {
+  <http://www.lynx-platform.com/field/current_keeper> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Current Holder"@en;
     rdfs:comment "SARI archival unit_138"@en;
@@ -724,7 +722,7 @@
     crm:P50_has_current_keeper ?value
 }""" .
 
-  _:archival15c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_current_keeper> .
+  _:archival15c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/current_keeper> .
 }
 
 {
@@ -738,8 +736,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_image/context> {
-  <http://www.lynx-platform.com/field/archival_unit_image> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/image/context> {
+  <http://www.lynx-platform.com/field/image> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Image"@en;
     rdfs:comment "SARI archival unit_195"@en;
@@ -764,7 +762,7 @@
   ?value a crm:E36_Visual_Item
 }""" .
 
-  _:archival16c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_image> .
+  _:archival16c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/image> .
 }
 
 {
@@ -778,8 +776,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix User: <http://www.researchspace.org/resource/user/> .
 @prefix sp: <http://spinrdf.org/sp#> .
-<http://www.lynx-platform.com/field/archival_unit_image_file/context> {
-  <http://www.lynx-platform.com/field/archival_unit_image_file> a <http://www.researchspace.org/resource/system/fields/Field>,
+<http://www.lynx-platform.com/field/image_file/context> {
+  <http://www.lynx-platform.com/field/image_file> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Image File"@en;
     rdfs:comment "SARI archival unit_195 (file)"@en;
@@ -813,7 +811,7 @@
   ?file <http://www.researchspace.org/ontology/PX_has_file_name> ?value
 }""" .
 
-  _:archival17c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/archival_unit_image_file> .
+  _:archival17c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/image_file> .
 }
 
 {

@@ -8,8 +8,8 @@
 <http://www.lynx-platform.com/field/signature/context> {
   <http://www.lynx-platform.com/field/signature> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Signature"@en;
-    rdfs:comment "SARI archival unit_1/2 (nuova segnatura)"@en;
+    rdfs:label "Segnatura"@it;
+    rdfs:comment "Campo SARI archival unit_1/2 (nuova segnatura)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
@@ -56,8 +56,8 @@
 <http://www.lynx-platform.com/field/old_signature/context> {
   <http://www.lynx-platform.com/field/old_signature> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Old Signature"@en;
-    rdfs:comment "SARI archival unit_1/2 (vecchia segnatura)"@en;
+    rdfs:label "Vecchia segnatura"@it;
+    rdfs:comment "Campo SARI archival unit_1/2 (vecchia segnatura)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
@@ -104,8 +104,8 @@
 <http://www.lynx-platform.com/field/order_number/context> {
   <http://www.lynx-platform.com/field/order_number> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Order Number"@en;
-    rdfs:comment "SARI archival unit_1/2 (N° ordine)"@en;
+    rdfs:label "Numero d'ordine"@it;
+    rdfs:comment "Campo SARI archival unit_1/2 (N° ordine)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -152,8 +152,8 @@
 <http://www.lynx-platform.com/field/subunit_signature/context> {
   <http://www.lynx-platform.com/field/subunit_signature> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Sub-unit Signature"@en;
-    rdfs:comment "SARI archival unit_1/2 (segnatura sottounità)"@en;
+    rdfs:label "Segnatura sottounità"@it;
+    rdfs:comment "Campo SARI archival unit_1/2 (segnatura sottounità)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -200,8 +200,8 @@
 <http://www.lynx-platform.com/field/archival_level/context> {
   <http://www.lynx-platform.com/field/archival_level> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Archival Level"@en;
-    rdfs:comment "SARI archival unit_273"@en;
+    rdfs:label "Livello archivistico"@it;
+    rdfs:comment "Campo SARI archival unit_273"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
@@ -246,8 +246,8 @@
 <http://www.lynx-platform.com/field/description/context> {
   <http://www.lynx-platform.com/field/description> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Description"@en;
-    rdfs:comment "SARI archival unit_188/190 (descrizione fisica)"@en;
+    rdfs:label "Descrizione fisica"@it;
+    rdfs:comment "Campo SARI archival unit_188/190 (descrizione fisica)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
@@ -293,8 +293,8 @@
 <http://www.lynx-platform.com/field/sample_data/context> {
   <http://www.lynx-platform.com/field/sample_data> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Sample Data"@en;
-    rdfs:comment "SARI archival unit_188/190 (dati campione)"@en;
+    rdfs:label "Dati campione"@it;
+    rdfs:comment "Campo SARI archival unit_188/190 (dati campione)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -340,8 +340,8 @@
 <http://www.lynx-platform.com/field/watermark/context> {
   <http://www.lynx-platform.com/field/watermark> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Watermark Description"@en;
-    rdfs:comment "SARI archival unit_188/190 (descrizione - motivo filigrana)"@en;
+    rdfs:label "Descrizione - motivo filigrana"@it;
+    rdfs:comment "Campo SARI archival unit_188/190 (descrizione - motivo filigrana)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -387,8 +387,8 @@
 <http://www.lynx-platform.com/field/note/context> {
   <http://www.lynx-platform.com/field/note> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Note"@en;
-    rdfs:comment "SARI archival unit_188/190 (note)"@en;
+    rdfs:label "Note"@it;
+    rdfs:comment "Campo SARI archival unit_188/190 (note)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -434,8 +434,8 @@
 <http://www.lynx-platform.com/field/dating/context> {
   <http://www.lynx-platform.com/field/dating> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Dating"@en;
-    rdfs:comment "SARI archival unit_58/59 (cronologia)"@en;
+    rdfs:label "Cronologia"@it;
+    rdfs:comment "Campo SARI archival unit_58/59 (cronologia)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
@@ -481,8 +481,8 @@
 <http://www.lynx-platform.com/field/production_date_earliest/context> {
   <http://www.lynx-platform.com/field/production_date_earliest> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Production Date - Earliest"@en;
-    rdfs:comment "SARI archival unit_58"@en;
+    rdfs:label "Cronologia - data iniziale"@it;
+    rdfs:comment "Campo SARI archival unit_58"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
@@ -528,8 +528,8 @@
 <http://www.lynx-platform.com/field/production_date_latest/context> {
   <http://www.lynx-platform.com/field/production_date_latest> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Production Date - Latest"@en;
-    rdfs:comment "SARI archival unit_59"@en;
+    rdfs:label "Cronologia - data finale"@it;
+    rdfs:comment "Campo SARI archival unit_59"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
@@ -575,8 +575,8 @@
 <http://www.lynx-platform.com/field/paper_mill/context> {
   <http://www.lynx-platform.com/field/paper_mill> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Paper Mill (Production Location)"@en;
-    rdfs:comment "SARI archival unit_60"@en;
+    rdfs:label "Cartiera"@it;
+    rdfs:comment "Campo SARI archival unit_60"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -620,8 +620,8 @@
 <http://www.lynx-platform.com/field/part_of/context> {
   <http://www.lynx-platform.com/field/part_of> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Part of Archival Unit"@en;
-    rdfs:comment "SARI archival unit_25 (inverse: the unit of the component)"@en;
+    rdfs:label "Fa parte dell'unità archivistica"@it;
+    rdfs:comment "Campo SARI archival unit_25 (inverse: the unit of the component)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -660,8 +660,8 @@
 <http://www.lynx-platform.com/field/has_part/context> {
   <http://www.lynx-platform.com/field/has_part> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Has Part"@en;
-    rdfs:comment "SARI archival unit_25 (components, 1:n)"@en;
+    rdfs:label "Componenti"@it;
+    rdfs:comment "Campo SARI archival unit_25 (components, 1:n)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
@@ -700,8 +700,8 @@
 <http://www.lynx-platform.com/field/part_count/context> {
   <http://www.lynx-platform.com/field/part_count> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Part Count"@en;
-    rdfs:comment "SARI archival unit_27"@en;
+    rdfs:label "Numero di componenti"@it;
+    rdfs:comment "Campo SARI archival unit_27"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
@@ -738,8 +738,8 @@
 <http://www.lynx-platform.com/field/component_type/context> {
   <http://www.lynx-platform.com/field/component_type> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Component Type"@en;
-    rdfs:comment "SARI archival unit_26"@en;
+    rdfs:label "Tipo di componente"@it;
+    rdfs:comment "Campo SARI archival unit_26"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -778,8 +778,8 @@
 <http://www.lynx-platform.com/field/current_keeper/context> {
   <http://www.lynx-platform.com/field/current_keeper> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Current Holder"@en;
-    rdfs:comment "SARI archival unit_138"@en;
+    rdfs:label "Soggetto conservatore"@it;
+    rdfs:comment "Campo SARI archival unit_138"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
@@ -817,8 +817,8 @@
 <http://www.lynx-platform.com/field/image/context> {
   <http://www.lynx-platform.com/field/image> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Image"@en;
-    rdfs:comment "SARI archival unit_195"@en;
+    rdfs:label "Immagine"@it;
+    rdfs:comment "Campo SARI archival unit_195"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -857,8 +857,8 @@
 <http://www.lynx-platform.com/field/image_file/context> {
   <http://www.lynx-platform.com/field/image_file> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Image File"@en;
-    rdfs:comment "SARI archival unit_195 (file)"@en;
+    rdfs:label "File immagine"@it;
+    rdfs:comment "Campo SARI archival unit_195 (file)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;

@@ -104,7 +104,7 @@
 <http://www.lynx-platform.com/field/order_number/context> {
   <http://www.lynx-platform.com/field/order_number> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Numero d'ordine"@it;
+    rdfs:label "Numero d’ordine"@it;
     rdfs:comment "Campo SARI archival unit_1/2 (N° ordine)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
@@ -620,7 +620,7 @@
 <http://www.lynx-platform.com/field/part_of/context> {
   <http://www.lynx-platform.com/field/part_of> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Fa parte dell'unità archivistica"@it;
+    rdfs:label "Fa parte dell’unità archivistica"@it;
     rdfs:comment "Campo SARI archival unit_25 (inverse: the unit of the component)"@it;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;

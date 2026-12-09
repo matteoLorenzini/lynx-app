@@ -1,6 +1,6 @@
 [[!--
-  Archival units and sub-units (E78_Curated_Holding), Archivio Storico Magnani: same structure as
-  ResourceContentArtwork. Data: mappings/e78_archival_unit.yaml (source-data-transformer), SARI
+  Archival units (E78_Curated_Holding), Archivio Storico Magnani, with their 1:n components
+  (E22, ResourceContentArchivalComponent): same structure as ResourceContentArtwork. Data: mappings/e78_archival_unit.yaml (source-data-transformer), SARI
   archival unit model; fields: fields/archival_unit_fields.trig (http://www.lynx-platform.com/field/...).
 --]]
 [[#if (urlParam "details")]]
@@ -9,7 +9,7 @@
     <bs-tab title='Archival Unit Description' event-key='archival-description' mount-on-enter=true class="rawdata-tab">
       <mp-field-visualization
         subject='[[this]]'
-        fields='[[fieldDefinitions signature="http://www.lynx-platform.com/field/signature" old_signature="http://www.lynx-platform.com/field/old_signature" order_number="http://www.lynx-platform.com/field/order_number" subunit_signature="http://www.lynx-platform.com/field/subunit_signature" archival_level="http://www.lynx-platform.com/field/archival_level" current_keeper="http://www.lynx-platform.com/field/current_keeper" description="http://www.lynx-platform.com/field/description" sample_data="http://www.lynx-platform.com/field/sample_data" watermark="http://www.lynx-platform.com/field/watermark" note="http://www.lynx-platform.com/field/note" dating="http://www.lynx-platform.com/field/dating" production_date_earliest="http://www.lynx-platform.com/field/production_date_earliest" production_date_latest="http://www.lynx-platform.com/field/production_date_latest" paper_mill="http://www.lynx-platform.com/field/paper_mill" part_of="http://www.lynx-platform.com/field/part_of" has_part="http://www.lynx-platform.com/field/has_part" image="http://www.lynx-platform.com/field/image" image_file="http://www.lynx-platform.com/field/image_file" ]]'
+        fields='[[fieldDefinitions signature="http://www.lynx-platform.com/field/signature" old_signature="http://www.lynx-platform.com/field/old_signature" archival_level="http://www.lynx-platform.com/field/archival_level" current_keeper="http://www.lynx-platform.com/field/current_keeper" description="http://www.lynx-platform.com/field/description" dating="http://www.lynx-platform.com/field/dating" production_date_earliest="http://www.lynx-platform.com/field/production_date_earliest" production_date_latest="http://www.lynx-platform.com/field/production_date_latest" has_part="http://www.lynx-platform.com/field/has_part" part_count="http://www.lynx-platform.com/field/part_count" ]]'
         template='{{> template}}'>
         <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
       </mp-field-visualization>
@@ -43,7 +43,7 @@
         <!-- Header content: entity icon + primary information -->
         <div class="rs-resource-header-content-container">
           <div class="rs-resource-header--image-container">
-            <!-- Preview: first E36 representation of the unit, or of its sub-units, served by digilib (IIIF) -->
+            <!-- Preview: first photograph of the unit, or of its components, served by digilib (IIIF) -->
             <semantic-query query='
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
@@ -88,17 +88,16 @@ ORDER BY ?own ?file LIMIT 1' template='{{> headerPreview}}'
           </div>
           <div style="padding: 1.8% 1.5% 1.5% 5%;">
             [[> resourceHeaderData image=true]]
-            <!-- Header summary: level, dating, part of, holder -->
+            <!-- Header summary: level, dating, number of components, holder -->
             <semantic-query query='
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?levelLabel ?dating ?parent ?parentLabel ?millLabel ?keeperLabel WHERE {
+SELECT ?levelLabel ?dating ?parts ?keeperLabel WHERE {
   BIND(<[[this]]> AS ?subject)
   OPTIONAL { ?subject crm:P128_carries/crm:P2_has_type/rdfs:label ?levelLabel . }
   OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P4_has_time-span/rdfs:label ?dating . }
-  OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P7_took_place_at/rdfs:label ?millLabel . }
-  OPTIONAL { ?subject crm:P46i_forms_part_of ?parent . OPTIONAL { ?parent rdfs:label ?parentLabel } }
+  OPTIONAL { ?subject crm:P57_has_number_of_parts ?parts . }
   OPTIONAL { ?subject crm:P50_has_current_keeper/rdfs:label ?keeperLabel . }
 }
 LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
@@ -106,9 +105,8 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
                 {{#with bindings.[0]}}
                   <div style="margin-top:8px; font-size:0.9rem;">
                     {{#if levelLabel.value}}<div><strong>Level:</strong> {{levelLabel.value}}</div>{{/if}}
-                    {{#if parent.value}}<div><strong>Part of:</strong> <semantic-link iri="{{parent.value}}">{{#if parentLabel.value}}{{parentLabel.value}}{{else}}{{parent.value}}{{/if}}</semantic-link></div>{{/if}}
                     {{#if dating.value}}<div><strong>Dating:</strong> {{dating.value}}</div>{{/if}}
-                    {{#if millLabel.value}}<div><strong>Paper mill:</strong> {{millLabel.value}}</div>{{/if}}
+                    {{#if parts.value}}<div><strong>Components:</strong> {{parts.value}}</div>{{/if}}
                     {{#if keeperLabel.value}}<div><strong>Held by:</strong> {{keeperLabel.value}}</div>{{/if}}
                   </div>
                 {{/with}}
@@ -118,14 +116,14 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
         </div>
       </div>
       [[/block]]
-      <!-- Tabs: Identification, Description, Production, Structure, Images -->
+      <!-- Tabs: Archival Unit Identification, Description, Production, Components, Images -->
       <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="identification">
         <div>
           <bs-nav bs-style="tabs">
             <bs-nav-item event-key="identification">Identification</bs-nav-item>
             <bs-nav-item event-key="description">Description</bs-nav-item>
             <bs-nav-item event-key="production">Production</bs-nav-item>
-            <bs-nav-item event-key="structure">Structure</bs-nav-item>
+            <bs-nav-item event-key="components">Components</bs-nav-item>
             <bs-nav-item event-key="images">Images</bs-nav-item>
           </bs-nav>
           <bs-tab-content animation="true">
@@ -138,7 +136,7 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
                 <div class="rs-resource-data-table">
                   <mp-field-visualization
                       subject='[[this]]'
-                      fields='[[fieldDefinitions signature="http://www.lynx-platform.com/field/signature" old_signature="http://www.lynx-platform.com/field/old_signature" order_number="http://www.lynx-platform.com/field/order_number" subunit_signature="http://www.lynx-platform.com/field/subunit_signature" archival_level="http://www.lynx-platform.com/field/archival_level" current_keeper="http://www.lynx-platform.com/field/current_keeper" ]]'
+                      fields='[[fieldDefinitions signature="http://www.lynx-platform.com/field/signature" old_signature="http://www.lynx-platform.com/field/old_signature" archival_level="http://www.lynx-platform.com/field/archival_level" current_keeper="http://www.lynx-platform.com/field/current_keeper" ]]'
                       template='{{> template}}'>
                       <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
                     </mp-field-visualization>
@@ -149,7 +147,7 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
               <div class="rs-resource-tab-container">
                 <mp-field-visualization
                     subject='[[this]]'
-                    fields='[[fieldDefinitions description="http://www.lynx-platform.com/field/description" sample_data="http://www.lynx-platform.com/field/sample_data" watermark="http://www.lynx-platform.com/field/watermark" note="http://www.lynx-platform.com/field/note" ]]'
+                    fields='[[fieldDefinitions description="http://www.lynx-platform.com/field/description" ]]'
                     template='{{> template}}'>
                     <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
                   </mp-field-visualization>
@@ -159,17 +157,17 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
               <div class="rs-resource-tab-container">
                 <mp-field-visualization
                     subject='[[this]]'
-                    fields='[[fieldDefinitions dating="http://www.lynx-platform.com/field/dating" production_date_earliest="http://www.lynx-platform.com/field/production_date_earliest" production_date_latest="http://www.lynx-platform.com/field/production_date_latest" paper_mill="http://www.lynx-platform.com/field/paper_mill" ]]'
+                    fields='[[fieldDefinitions dating="http://www.lynx-platform.com/field/dating" production_date_earliest="http://www.lynx-platform.com/field/production_date_earliest" production_date_latest="http://www.lynx-platform.com/field/production_date_latest" ]]'
                     template='{{> template}}'>
                     <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
                   </mp-field-visualization>
               </div>
             </bs-tab-pane>
-            <bs-tab-pane event-key="structure">
+            <bs-tab-pane event-key="components">
               <div class="rs-resource-tab-container">
                 <mp-field-visualization
                     subject='[[this]]'
-                    fields='[[fieldDefinitions part_of="http://www.lynx-platform.com/field/part_of" has_part="http://www.lynx-platform.com/field/has_part" ]]'
+                    fields='[[fieldDefinitions has_part="http://www.lynx-platform.com/field/has_part" part_count="http://www.lynx-platform.com/field/part_count" ]]'
                     template='{{> template}}'>
                     <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
                   </mp-field-visualization>
@@ -177,7 +175,7 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
             </bs-tab-pane>
             <bs-tab-pane event-key="images">
               <div class="rs-resource-tab-container">
-                <!-- E36 representations of the unit and of its sub-units, served by digilib (IIIF); click opens the full size -->
+                <!-- photographs of the unit and of its components, served by digilib (IIIF); click opens the full size -->
                 <semantic-query query='
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX pico: <http://data.cochrane.org/ontologies/pico/>

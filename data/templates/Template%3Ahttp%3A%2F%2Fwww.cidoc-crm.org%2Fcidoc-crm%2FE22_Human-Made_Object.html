@@ -1,1 +1,6 @@
+[[!-- E22: components of the archival units (lynx:archival-component) or artworks --]]
+[[#if (ask "ASK { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/archival-component> }")]]
+[[> rsp:ResourceTemplateArchivalComponent]]
+[[else]]
 [[> rsp:ResourceTemplateArtwork]]
+[[/if]]

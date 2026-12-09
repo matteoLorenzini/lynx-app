@@ -108,7 +108,7 @@
     rdfs:comment "SARI archival unit_1/2 (N° ordine)"@en;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
-    <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
+    <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
     <http://www.researchspace.org/resource/system/fields/range> crm:E42_Identifier;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/identifier>;
@@ -128,7 +128,7 @@
 
   _:archival02s a sp:Query;
     sp:text """SELECT ?value WHERE {
-  $subject a crm:E78_Curated_Holding;
+  $subject a crm:E22_Human-Made_Object;
     crm:P1_is_identified_by ?identifier.
   ?identifier a crm:E42_Identifier;
     crm:P2_has_type <http://www.lynx.com/resource/archival-unit/identifier/order-number>;
@@ -156,7 +156,7 @@
     rdfs:comment "SARI archival unit_1/2 (segnatura sottounità)"@en;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
-    <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
+    <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
     <http://www.researchspace.org/resource/system/fields/range> crm:E42_Identifier;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/identifier>;
@@ -176,7 +176,7 @@
 
   _:archival03s a sp:Query;
     sp:text """SELECT ?value WHERE {
-  $subject a crm:E78_Curated_Holding;
+  $subject a crm:E22_Human-Made_Object;
     crm:P1_is_identified_by ?identifier.
   ?identifier a crm:E42_Identifier;
     crm:P2_has_type <http://www.lynx.com/resource/archival-unit/identifier/subunit-signature>;
@@ -297,7 +297,7 @@
     rdfs:comment "SARI archival unit_188/190 (dati campione)"@en;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
-    <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
+    <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
     <http://www.researchspace.org/resource/system/fields/range> crm:E33_Linguistic_Object;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/linguistic_object>;
@@ -316,7 +316,7 @@
 
   _:archival06s a sp:Query;
     sp:text """SELECT ?value WHERE {
-  $subject a crm:E78_Curated_Holding;
+  $subject a crm:E22_Human-Made_Object;
     crm:P129i_is_subject_of ?description.
   ?description a crm:E33_Linguistic_Object;
     crm:P2_has_type <http://www.lynx.com/resource/archival-unit/description/sample-data>;
@@ -344,7 +344,7 @@
     rdfs:comment "SARI archival unit_188/190 (descrizione - motivo filigrana)"@en;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
-    <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
+    <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
     <http://www.researchspace.org/resource/system/fields/range> crm:E33_Linguistic_Object;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/linguistic_object>;
@@ -363,7 +363,7 @@
 
   _:archival07s a sp:Query;
     sp:text """SELECT ?value WHERE {
-  $subject a crm:E78_Curated_Holding;
+  $subject a crm:E22_Human-Made_Object;
     crm:P129i_is_subject_of ?description.
   ?description a crm:E33_Linguistic_Object;
     crm:P2_has_type <http://www.lynx.com/resource/archival-unit/description/watermark>;
@@ -391,7 +391,7 @@
     rdfs:comment "SARI archival unit_188/190 (note)"@en;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
-    <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
+    <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
     <http://www.researchspace.org/resource/system/fields/range> crm:E33_Linguistic_Object;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/linguistic_object>;
@@ -410,7 +410,7 @@
 
   _:archival08s a sp:Query;
     sp:text """SELECT ?value WHERE {
-  $subject a crm:E78_Curated_Holding;
+  $subject a crm:E22_Human-Made_Object;
     crm:P129i_is_subject_of ?description.
   ?description a crm:E33_Linguistic_Object;
     crm:P2_has_type <http://www.lynx.com/resource/archival-unit/description/note>;
@@ -579,7 +579,7 @@
     rdfs:comment "SARI archival unit_60"@en;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
-    <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
+    <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
     <http://www.researchspace.org/resource/system/fields/range> crm:E53_Place;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/place>;
@@ -597,7 +597,7 @@
 
   _:archival12s a sp:Query;
     sp:text """SELECT ?value WHERE {
-  $subject a crm:E78_Curated_Holding;
+  $subject a crm:E22_Human-Made_Object;
     crm:P108i_was_produced_by/crm:P7_took_place_at ?value.
   ?value a crm:E53_Place;
     crm:P2_has_type <http://www.lynx.com/resource/paper-mill>
@@ -621,10 +621,10 @@
   <http://www.lynx-platform.com/field/part_of> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Part of Archival Unit"@en;
-    rdfs:comment "SARI archival unit_287"@en;
+    rdfs:comment "SARI archival unit_25 (inverse: the unit of the component)"@en;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
-    <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
+    <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
     <http://www.researchspace.org/resource/system/fields/range> crm:E78_Curated_Holding;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:archival13i;
@@ -638,7 +638,7 @@
 
   _:archival13s a sp:Query;
     sp:text """SELECT ?value WHERE {
-  $subject a crm:E78_Curated_Holding;
+  $subject a crm:E22_Human-Made_Object;
     crm:P46i_forms_part_of ?value.
   ?value a crm:E78_Curated_Holding
 }""" .
@@ -661,11 +661,11 @@
   <http://www.lynx-platform.com/field/has_part> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     rdfs:label "Has Part"@en;
-    rdfs:comment "SARI archival unit_25 (sottounità, E78)"@en;
+    rdfs:comment "SARI archival unit_25 (components, 1:n)"@en;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
-    <http://www.researchspace.org/resource/system/fields/range> crm:E78_Curated_Holding;
+    <http://www.researchspace.org/resource/system/fields/range> crm:E22_Human-Made_Object;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:archival14i;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:archival14s .
@@ -680,7 +680,7 @@
     sp:text """SELECT ?value WHERE {
   $subject a crm:E78_Curated_Holding;
     crm:P46_is_composed_of ?value.
-  ?value a crm:E78_Curated_Holding
+  ?value a crm:E22_Human-Made_Object
 }""" .
 
   _:archival14c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/has_part> .
@@ -688,6 +688,84 @@
 
 {
   _:archival14c a <http://www.w3.org/ns/ldp#Container>, <http://www.w3.org/ns/ldp#Resource>,
+      prov:Entity .
+}
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix User: <http://www.researchspace.org/resource/user/> .
+@prefix sp: <http://spinrdf.org/sp#> .
+<http://www.lynx-platform.com/field/part_count/context> {
+  <http://www.lynx-platform.com/field/part_count> a <http://www.researchspace.org/resource/system/fields/Field>,
+      <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
+    rdfs:label "Part Count"@en;
+    rdfs:comment "SARI archival unit_27"@en;
+    prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
+    prov:wasAttributedTo User:admin;
+    <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
+    <http://www.researchspace.org/resource/system/fields/range> rdfs:Literal;
+    <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:integer;
+    <http://www.researchspace.org/resource/system/fields/insertPattern> _:archival15i;
+    <http://www.researchspace.org/resource/system/fields/selectPattern> _:archival15s .
+
+  _:archival15i a sp:Query;
+    sp:text """INSERT {
+  $subject crm:P57_has_number_of_parts $value.
+} WHERE {}""" .
+
+  _:archival15s a sp:Query;
+    sp:text """SELECT ?value WHERE {
+  $subject a crm:E78_Curated_Holding;
+    crm:P57_has_number_of_parts ?value
+}""" .
+
+  _:archival15c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/part_count> .
+}
+
+{
+  _:archival15c a <http://www.w3.org/ns/ldp#Container>, <http://www.w3.org/ns/ldp#Resource>,
+      prov:Entity .
+}
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix User: <http://www.researchspace.org/resource/user/> .
+@prefix sp: <http://spinrdf.org/sp#> .
+<http://www.lynx-platform.com/field/component_type/context> {
+  <http://www.lynx-platform.com/field/component_type> a <http://www.researchspace.org/resource/system/fields/Field>,
+      <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
+    rdfs:label "Component Type"@en;
+    rdfs:comment "SARI archival unit_26"@en;
+    prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
+    prov:wasAttributedTo User:admin;
+    <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
+    <http://www.researchspace.org/resource/system/fields/range> crm:E55_Type;
+    <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
+    <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/type>;
+    <http://www.researchspace.org/resource/system/fields/insertPattern> _:archival16i;
+    <http://www.researchspace.org/resource/system/fields/selectPattern> _:archival16s .
+
+  _:archival16i a sp:Query;
+    sp:text """INSERT {
+  $subject crm:P2_has_type $value.
+} WHERE {}""" .
+
+  _:archival16s a sp:Query;
+    sp:text """SELECT ?value WHERE {
+  $subject a crm:E22_Human-Made_Object;
+    crm:P2_has_type ?value.
+  FILTER(STRSTARTS(STR(?value), "http://www.lynx.com/resource/archival-unit/component-type/"))
+}""" .
+
+  _:archival16c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/component_type> .
+}
+
+{
+  _:archival16c a <http://www.w3.org/ns/ldp#Container>, <http://www.w3.org/ns/ldp#Resource>,
       prov:Entity .
 }
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -708,25 +786,25 @@
     <http://www.researchspace.org/resource/system/fields/range> crm:E39_Actor;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/actor>;
-    <http://www.researchspace.org/resource/system/fields/insertPattern> _:archival15i;
-    <http://www.researchspace.org/resource/system/fields/selectPattern> _:archival15s .
+    <http://www.researchspace.org/resource/system/fields/insertPattern> _:archival17i;
+    <http://www.researchspace.org/resource/system/fields/selectPattern> _:archival17s .
 
-  _:archival15i a sp:Query;
+  _:archival17i a sp:Query;
     sp:text """INSERT {
   $subject crm:P50_has_current_keeper $value.
 } WHERE {}""" .
 
-  _:archival15s a sp:Query;
+  _:archival17s a sp:Query;
     sp:text """SELECT ?value WHERE {
   $subject a crm:E78_Curated_Holding;
     crm:P50_has_current_keeper ?value
 }""" .
 
-  _:archival15c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/current_keeper> .
+  _:archival17c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/current_keeper> .
 }
 
 {
-  _:archival15c a <http://www.w3.org/ns/ldp#Container>, <http://www.w3.org/ns/ldp#Resource>,
+  _:archival17c a <http://www.w3.org/ns/ldp#Container>, <http://www.w3.org/ns/ldp#Resource>,
       prov:Entity .
 }
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -743,30 +821,30 @@
     rdfs:comment "SARI archival unit_195"@en;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
-    <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
+    <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
     <http://www.researchspace.org/resource/system/fields/range> crm:E36_Visual_Item;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/visual_item>;
-    <http://www.researchspace.org/resource/system/fields/insertPattern> _:archival16i;
-    <http://www.researchspace.org/resource/system/fields/selectPattern> _:archival16s .
+    <http://www.researchspace.org/resource/system/fields/insertPattern> _:archival18i;
+    <http://www.researchspace.org/resource/system/fields/selectPattern> _:archival18s .
 
-  _:archival16i a sp:Query;
+  _:archival18i a sp:Query;
     sp:text """INSERT {
   $subject crm:P138i_has_representation $value.
 } WHERE {}""" .
 
-  _:archival16s a sp:Query;
+  _:archival18s a sp:Query;
     sp:text """SELECT ?value WHERE {
-  $subject a crm:E78_Curated_Holding;
+  $subject a crm:E22_Human-Made_Object;
     crm:P138i_has_representation ?value.
   ?value a crm:E36_Visual_Item
 }""" .
 
-  _:archival16c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/image> .
+  _:archival18c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/image> .
 }
 
 {
-  _:archival16c a <http://www.w3.org/ns/ldp#Container>, <http://www.w3.org/ns/ldp#Resource>,
+  _:archival18c a <http://www.w3.org/ns/ldp#Container>, <http://www.w3.org/ns/ldp#Resource>,
       prov:Entity .
 }
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -783,14 +861,14 @@
     rdfs:comment "SARI archival unit_195 (file)"@en;
     prov:generatedAtTime "2026-12-09T11:30:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
-    <http://www.researchspace.org/resource/system/fields/domain> crm:E78_Curated_Holding;
+    <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
     <http://www.researchspace.org/resource/system/fields/range> <http://www.researchspace.org/ontology/EX_File>;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/visual_item>;
-    <http://www.researchspace.org/resource/system/fields/insertPattern> _:archival17i;
-    <http://www.researchspace.org/resource/system/fields/selectPattern> _:archival17s .
+    <http://www.researchspace.org/resource/system/fields/insertPattern> _:archival19i;
+    <http://www.researchspace.org/resource/system/fields/selectPattern> _:archival19s .
 
-  _:archival17i a sp:Query;
+  _:archival19i a sp:Query;
     sp:text """INSERT {
   $subject crm:P138i_has_representation ?visualItem.
   ?visualItem a crm:E36_Visual_Item;
@@ -802,19 +880,19 @@
   BIND(IRI(CONCAT("http://www.researchspace.org/resource/EX_File/", ENCODE_FOR_URI(STR($value)))) AS ?file)
 }""" .
 
-  _:archival17s a sp:Query;
+  _:archival19s a sp:Query;
     sp:text """SELECT ?value WHERE {
-  $subject a crm:E78_Curated_Holding;
+  $subject a crm:E22_Human-Made_Object;
     crm:P138i_has_representation ?visualItem.
   ?visualItem a crm:E36_Visual_Item;
     <http://data.cochrane.org/ontologies/pico/preview> ?file.
   ?file <http://www.researchspace.org/ontology/PX_has_file_name> ?value
 }""" .
 
-  _:archival17c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/image_file> .
+  _:archival19c <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/image_file> .
 }
 
 {
-  _:archival17c a <http://www.w3.org/ns/ldp#Container>, <http://www.w3.org/ns/ldp#Resource>,
+  _:archival19c a <http://www.w3.org/ns/ldp#Container>, <http://www.w3.org/ns/ldp#Resource>,
       prov:Entity .
 }

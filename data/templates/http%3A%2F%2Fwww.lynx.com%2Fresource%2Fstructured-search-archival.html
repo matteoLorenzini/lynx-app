@@ -1,4 +1,4 @@
-<!-- Archival Units Search & Explorer (Archivio Storico Magnani, E78_Curated_Holding) -->
+<!-- Archival Units Search & Explorer (Archivio Storico Magnani): units (E78) and their components (E22) -->
 
 <semantic-search
   search-profile='{
@@ -9,13 +9,18 @@
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
+        "iri": "<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>",
+        "label": "Component",
+        "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
+      },
+      {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
         "label": "Paper mill",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
       },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>",
-        "label": "Level",
+        "label": "Record type",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
@@ -28,12 +33,12 @@
       {
         "iri": "<http://www.lynx.com/resource/field/paper_mill>",
         "label": "Paper mill",
-        "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E78_Curated_Holding>",
+        "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
       },
       {
-        "iri": "<http://www.lynx.com/resource/field/archival_level>",
-        "label": "Archival level",
+        "iri": "<http://www.lynx.com/resource/field/record_type>",
+        "label": "Record type",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E78_Curated_Holding>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
       },
@@ -46,7 +51,7 @@
       {
         "iri": "<http://www.lynx.com/resource/field/part_of>",
         "label": "Part of",
-        "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E78_Curated_Holding>",
+        "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E78_Curated_Holding>"
       }
     ]
@@ -56,15 +61,15 @@
       "kind": "resource",
       "queryPattern": "{$subject crm:P108i_was_produced_by/crm:P7_took_place_at ?__value__ . ?__value__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/paper-mill> .}"
     }],
-    "<http://www.lynx.com/resource/field/archival_level>": [{
+    "<http://www.lynx.com/resource/field/record_type>": [{
       "kind": "resource",
-      "queryPattern": "{$subject crm:P128_carries/crm:P2_has_type ?__value__ . ?__value__ a crm:E55_Type .}"
+      "queryPattern": "{$subject crm:P2_has_type ?__value__ . VALUES ?__value__ { <http://www.lynx.com/resource/archival-unit> <http://www.lynx.com/resource/archival-component> }}"
     }],
     "<http://www.lynx.com/resource/field/dating>": [{
       "kind": "numeric-range",
       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
       "queryPattern": "{
-        $subject crm:P108i_was_produced_by/crm:P4_has_time-span ?span .
+        $subject crm:P46i_forms_part_of?/crm:P108i_was_produced_by/crm:P4_has_time-span ?span .
         ?span crm:P82a_begin_of_the_begin ?begin ;
               crm:P82b_end_of_the_end ?end .
         BIND(<http://www.w3.org/2001/XMLSchema#decimal>(SUBSTR(STR(?begin), 1, 4)) AS ?beginYear)
@@ -79,15 +84,15 @@
     }]
   }'
   >
-  <semantic-search-query-keyword domain='<http://www.cidoc-crm.org/cidoc-crm/E78_Curated_Holding>' query='
+  <semantic-search-query-keyword query='
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     PREFIX lynx: <http://www.lynx.com/resource/>
 
     SELECT DISTINCT ?subject
     WHERE {
-      ?subject a crm:E78_Curated_Holding ;
-               crm:P2_has_type lynx:archival-unit .
+      ?subject crm:P2_has_type ?kind .
+      VALUES ?kind { lynx:archival-unit lynx:archival-component }
       {
         ?subject rdfs:label ?text .
       }
@@ -111,8 +116,8 @@
 
     SELECT DISTINCT ?subject
     WHERE {
-      ?subject a crm:E78_Curated_Holding ;
-               crm:P2_has_type lynx:archival-unit .
+      ?subject crm:P2_has_type ?kind .
+      VALUES ?kind { lynx:archival-unit lynx:archival-component }
     }
   ' debounce=500></semantic-search-query-keyword>
 
@@ -142,10 +147,12 @@ SELECT ?subject ?label ?level ?dating ?mill ?parentLabel (ENCODE_FOR_URI(STR(?im
     SELECT ?subject (SAMPLE(?label_) AS ?label) (SAMPLE(?level_) AS ?level) (SAMPLE(?dating_) AS ?dating)
            (GROUP_CONCAT(DISTINCT ?mill_; separator=", ") AS ?mill) (SAMPLE(?parentLabel_) AS ?parentLabel)
            (MIN(?imageFile) AS ?imageName) WHERE {
-      ?subject a crm:E78_Curated_Holding .
+      ?subject crm:P2_has_type ?kind .
+      VALUES (?kind ?kindLabel) { (<http://www.lynx.com/resource/archival-unit> "unità archivistica")
+                                  (<http://www.lynx.com/resource/archival-component> "componente") }
       OPTIONAL { ?subject rdfs:label ?label_ }
-      OPTIONAL { ?subject crm:P128_carries/crm:P2_has_type/rdfs:label ?level_ }
-      OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P4_has_time-span/rdfs:label ?dating_ }
+      BIND(?kindLabel AS ?level_)
+      OPTIONAL { ?subject crm:P46i_forms_part_of?/crm:P108i_was_produced_by/crm:P4_has_time-span/rdfs:label ?dating_ }
       OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P7_took_place_at/rdfs:label ?mill_ }
       OPTIONAL { ?subject crm:P46i_forms_part_of/rdfs:label ?parentLabel_ }
       OPTIONAL {
@@ -201,13 +208,19 @@ SELECT ?subject ?label ?level ?dating ?mill ?parentLabel (ENCODE_FOR_URI(STR(?im
     SELECT ?subject (SAMPLE(?label_) AS ?label) (SAMPLE(?level_) AS ?level) (SAMPLE(?dating_) AS ?dating)
            (GROUP_CONCAT(DISTINCT ?mill_; separator=", ") AS ?mill) (SAMPLE(?parentLabel_) AS ?parentLabel)
            (MIN(?imageFile) AS ?imageName) WHERE {
-      ?subject a crm:E78_Curated_Holding .
+      ?subject crm:P2_has_type ?kind .
+      VALUES (?kind ?kindLabel) { (<http://www.lynx.com/resource/archival-unit> "unità archivistica")
+                                  (<http://www.lynx.com/resource/archival-component> "componente") }
       OPTIONAL { ?subject rdfs:label ?label_ }
-      OPTIONAL { ?subject crm:P128_carries/crm:P2_has_type/rdfs:label ?level_ }
-      OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P4_has_time-span/rdfs:label ?dating_ }
+      BIND(?kindLabel AS ?level_)
+      OPTIONAL { ?subject crm:P46i_forms_part_of?/crm:P108i_was_produced_by/crm:P4_has_time-span/rdfs:label ?dating_ }
       OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P7_took_place_at/rdfs:label ?mill_ }
       OPTIONAL { ?subject crm:P46i_forms_part_of/rdfs:label ?parentLabel_ }
-      OPTIONAL { ?subject crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?imageFile . }
+      OPTIONAL {
+        { ?subject crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?imageFile . }
+        UNION
+        { ?subject crm:P46_is_composed_of/crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?imageFile . }
+      }
     }
     GROUP BY ?subject
   }
@@ -218,7 +231,7 @@ ORDER BY ?label
                 column-configuration='[
                   {"variableName":"image","displayName":"","cellTemplate":"{{#if image.value}}<img src=&#39;/proxy/IIIF/2/{{image.value}}/full/!80,60/0/default.jpg&#39; style=&#39;max-height:60px;&#39;/>{{/if}}"},
                   {"variableName":"subject","displayName":"Archival unit","cellTemplate":"<semantic-link iri=&#39;{{subject.value}}&#39;>{{label.value}}</semantic-link>"},
-                  {"variableName":"level","displayName":"Level"},
+                  {"variableName":"level","displayName":"Type"},
                   {"variableName":"parentLabel","displayName":"Part of"},
                   {"variableName":"dating","displayName":"Dating"},
                   {"variableName":"mill","displayName":"Paper mill"}

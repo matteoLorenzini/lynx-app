@@ -1,0 +1,52 @@
+[[#if (urlParam "frame")]]
+<style>
+  .rs-application .page.page-local-overwrite {
+    padding-top: 0;
+  }
+</style>
+<div class="page page-local-overwrite">
+    [[> rsp:ResourceContentArchivalComponent]]
+</div>
+
+[[else]]
+[[!-- Breadcrumb: Home > Archival units > unit > "<signature> n. <N° ORDINE>" --]]
+<ol class="page-breadcrumb">
+    <li>
+        <mp-link title="Home" url="/">Home</mp-link>
+    </li>
+    <li>
+        <semantic-link iri="http://www.lynx.com/resource/structured-search-archival">Archival units</semantic-link>
+    </li>
+
+   [[#block "activeBreadcrumb"]]
+  <semantic-query query='
+                  PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+                  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+                  SELECT ?parent ?parentLabel ?label WHERE {
+                    OPTIONAL { <[[this]]> rdfs:label ?label }
+                    OPTIONAL {
+                      <[[this]]> crm:P46i_forms_part_of ?parent .
+                      OPTIONAL { ?parent rdfs:label ?parentLabel }
+                    }
+                  }
+                  LIMIT 1'
+    template='{{> crumb}}'
+    no-result-template='<li class="active"><mp-label iri="[[this]]"></mp-label></li>'>
+    <template id='crumb'>
+      {{#each bindings}}
+        {{#if parent.value}}
+          <li><semantic-link iri="{{parent.value}}">{{#if parentLabel.value}}{{parentLabel.value}}{{else}}{{parent.value}}{{/if}}</semantic-link></li>
+        {{/if}}
+        <li class="active">{{#if label.value}}{{label.value}}{{else}}<mp-label iri="[[this]]"></mp-label>{{/if}}</li>
+      {{/each}}
+    </template>
+  </semantic-query>
+   [[/block]]
+</ol>
+
+[[!-- Resource Page --]]
+<div class="page">
+  [[> rsp:ResourceContentArchivalComponent]]
+</div>
+[[/if]]

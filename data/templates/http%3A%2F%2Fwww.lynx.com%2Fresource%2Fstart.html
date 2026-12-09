@@ -151,7 +151,7 @@
     </label>
     <label class="cl-box" for="t-arc">
       <span class="cl-box-title">Archivi</span>
-      <span class="cl-box-desc">Unità archivistiche e sottounità.</span>
+      <span class="cl-box-desc">Unità archivistiche e loro componenti.</span>
     </label>
     <label class="cl-box" for="t-foto">
       <span class="cl-box-title">Fotografia</span>
@@ -253,7 +253,7 @@
                     crm:P2_has_type lynx:archival-unit .
                  BIND(1 AS ?ord)
                  BIND("Archivio Storico Magnani" AS ?name)
-                 BIND("Unità archivistiche e sottounità: campioni, cartiere, filigrane" AS ?desc)
+                 BIND("Unità archivistiche e loro componenti: campioni, cartiere, filigrane" AS ?desc)
                  BIND(<http://www.lynx.com/resource/structured-search-archival> AS ?link)
                }
                GROUP BY ?ord ?name ?desc ?link

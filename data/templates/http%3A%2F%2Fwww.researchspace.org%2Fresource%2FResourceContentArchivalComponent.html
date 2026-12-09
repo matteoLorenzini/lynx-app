@@ -1,0 +1,223 @@
+[[!--
+  Components of the archival units (E22_Human-Made_Object, lynx:archival-component/{ID}), one per
+  row N° ORDINE of the unit workbook; part of an E78 unit (ResourceContentArchival). Same structure
+  as ResourceContentArtwork. Data: mappings/e78_archival_unit.yaml (source-data-transformer), SARI
+  archival unit model; fields: fields/archival_unit_fields.trig (http://www.lynx-platform.com/field/...).
+--]]
+[[#if (urlParam "details")]]
+<div class="details-content">
+  <bs-tabs class="details-tabs">
+    <bs-tab title='Archival Component Description' event-key='archival-component-description' mount-on-enter=true class="rawdata-tab">
+      <mp-field-visualization
+        subject='[[this]]'
+        fields='[[fieldDefinitions order_number="http://www.lynx-platform.com/field/order_number" subunit_signature="http://www.lynx-platform.com/field/subunit_signature" component_type="http://www.lynx-platform.com/field/component_type" part_of="http://www.lynx-platform.com/field/part_of" sample_data="http://www.lynx-platform.com/field/sample_data" watermark="http://www.lynx-platform.com/field/watermark" note="http://www.lynx-platform.com/field/note" paper_mill="http://www.lynx-platform.com/field/paper_mill" image="http://www.lynx-platform.com/field/image" image_file="http://www.lynx-platform.com/field/image_file" ]]'
+        template='{{> template}}'>
+        <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
+      </mp-field-visualization>
+    </bs-tab>
+  </bs-tabs>
+</div>
+[[else]]
+<with-types fixed-key='resource-[[this]]' iri='[[this]]' template='{{> resource}}' [[> rsp:TypeMappings]]>
+  <template id='resource'>
+    <div class="rs-resource-container">
+      [[#block "resourceHeader"]]
+      <!-- Resource Header -->
+      <div class="rs-resource-header {{getValueByKey entityBgColor allTypes 'rs-entity-bg-thing'}}">
+        <!-- Header top -->
+        <div class="rs-resource-header-topContainer">
+          [[#block "resourceHeaderTop"]]
+          [[/block]]
+          <div class="rs-resource-header-topButtons">
+            <semantic-link-container uri='[[resolvePrefix "rsp:ThinkingFrames"]]' urlqueryparam-view='knowledge-map' urlqueryparam-resource='[[this]]'>
+              <button type="button" title="Author Resource in Knowledge Map">
+                <rs-icon icon-type="round" icon-name="account_tree"></rs-icon>
+              </button>
+            </semantic-link-container>
+            <mp-event-trigger id='details-view-trigger' type='Component.TemplateUpdate' data='{"iri": "{{iri}}"}' targets='["details-view", "open-details-sidebar"]'>
+              <button type="button" title="Resource Details">
+                <rs-icon icon-type="rounded" icon-name="info" symbol="true"></rs-icon>
+              </button>
+            </mp-event-trigger>
+          </div>
+        </div>
+        <!-- Header content: entity icon + primary information -->
+        <div class="rs-resource-header-content-container">
+          <div class="rs-resource-header--image-container">
+            <!-- Preview: first photograph of the component, served by digilib (IIIF) -->
+            <semantic-query query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
+PREFIX rs: <http://www.researchspace.org/ontology/>
+
+SELECT ?file (ENCODE_FOR_URI(STR(?file)) AS ?path) WHERE {
+  <[[this]]> crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?file .
+}
+ORDER BY ?file LIMIT 1' template='{{> headerPreview}}'
+              no-result-template='<img src="../assets/images/icons/rs-icons/concept.svg" alt="Archival component" style="width:96px; height:96px;" />'>
+              <template id="headerPreview">
+                {{#with bindings.[0]}}
+                  <div class="detail-thumb" style="margin-bottom:8px;">
+                    <a href="/proxy/IIIF/2/{{path.value}}/full/full/0/default.jpg" target="_blank" rel="noopener">
+                      <img src="/proxy/IIIF/2/{{path.value}}/full/!400,280/0/default.jpg" alt="{{file.value}}"
+                           style="max-width:240px; max-height:160px; display:block; object-fit:contain;" />
+                    </a>
+                  </div>
+                {{/with}}
+              </template>
+            </semantic-query>
+
+            <div class="rs-resource-img__btngroup">
+              <mp-overlay-dialog title="Resource Media" type="modal" class="modal-xlSize">
+                <mp-overlay-dialog-trigger>
+                  <button type="button" class="btn btn-icon" title="Explore Media">
+                    <rs-icon icon-type="rounded" icon-name="fullscreen" symbol="true"></rs-icon>
+                  </button>
+                </mp-overlay-dialog-trigger>
+                <mp-overlay-dialog-content>
+                  <mp-page-loader urlqueryparam-frame=true iri='http://www.researchspace.org/resource/ItemCardMedia' context='[[this]]'></mp-page-loader>
+                </mp-overlay-dialog-content>
+              </mp-overlay-dialog>
+              <semantic-link-container uri='[[resolvePrefix "rsp:ThinkingFrames"]]' urlqueryparam-view='iiif' urlqueryparam-resource='[[this]]'>
+                <button type="button" class="btn btn-icon" title="Explore Images in high resolution Viewer">
+                  <rs-icon icon-type="rounded" icon-name="image" symbol="true"></rs-icon>
+                </button>
+              </semantic-link-container>
+            </div>
+          </div>
+          <div style="padding: 1.8% 1.5% 1.5% 5%;">
+            [[> resourceHeaderData image=true]]
+            <!-- Header summary: unit, N° ORDINE, paper mill -->
+            <semantic-query query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?parent ?parentLabel ?order ?millLabel ?dating WHERE {
+  BIND(<[[this]]> AS ?subject)
+  OPTIONAL { ?subject crm:P46i_forms_part_of ?parent . OPTIONAL { ?parent rdfs:label ?parentLabel }
+             OPTIONAL { ?parent crm:P108i_was_produced_by/crm:P4_has_time-span/rdfs:label ?dating } }
+  OPTIONAL {
+    ?subject crm:P1_is_identified_by ?id .
+    ?id crm:P2_has_type <http://www.lynx.com/resource/archival-unit/identifier/order-number> ;
+        crm:P190_has_symbolic_content ?order .
+  }
+  OPTIONAL { ?subject crm:P108i_was_produced_by/crm:P7_took_place_at/rdfs:label ?millLabel . }
+}
+LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
+              <template id="summary">
+                {{#with bindings.[0]}}
+                  <div style="margin-top:8px; font-size:0.9rem;">
+                    {{#if parent.value}}<div><strong>Part of:</strong> <semantic-link iri="{{parent.value}}">{{#if parentLabel.value}}{{parentLabel.value}}{{else}}{{parent.value}}{{/if}}</semantic-link></div>{{/if}}
+                    {{#if order.value}}<div><strong>N° ordine:</strong> {{order.value}}</div>{{/if}}
+                    {{#if millLabel.value}}<div><strong>Paper mill:</strong> {{millLabel.value}}</div>{{/if}}
+                    {{#if dating.value}}<div><strong>Dating (unit):</strong> {{dating.value}}</div>{{/if}}
+                  </div>
+                {{/with}}
+              </template>
+            </semantic-query>
+          </div>
+        </div>
+      </div>
+      [[/block]]
+      <!-- Tabs: Component Identification, Description, Production, Images -->
+      <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="identification">
+        <div>
+          <bs-nav bs-style="tabs">
+            <bs-nav-item event-key="identification">Identification</bs-nav-item>
+            <bs-nav-item event-key="description">Description</bs-nav-item>
+            <bs-nav-item event-key="production">Production</bs-nav-item>
+            <bs-nav-item event-key="images">Images</bs-nav-item>
+          </bs-nav>
+          <bs-tab-content animation="true">
+            <bs-tab-pane event-key="identification">
+              <div class="rs-resource-tab-container">
+                <div>
+                  <hr class="rs-resource-section--headerLine">
+                  <span class="h1 rs-resource-section--header">Component Identification</span>
+                </div>
+                <div class="rs-resource-data-table">
+                  <mp-field-visualization
+                      subject='[[this]]'
+                      fields='[[fieldDefinitions order_number="http://www.lynx-platform.com/field/order_number" subunit_signature="http://www.lynx-platform.com/field/subunit_signature" component_type="http://www.lynx-platform.com/field/component_type" part_of="http://www.lynx-platform.com/field/part_of" ]]'
+                      template='{{> template}}'>
+                      <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
+                    </mp-field-visualization>
+                </div>
+              </div>
+            </bs-tab-pane>
+            <bs-tab-pane event-key="description">
+              <div class="rs-resource-tab-container">
+                <mp-field-visualization
+                    subject='[[this]]'
+                    fields='[[fieldDefinitions sample_data="http://www.lynx-platform.com/field/sample_data" watermark="http://www.lynx-platform.com/field/watermark" note="http://www.lynx-platform.com/field/note" ]]'
+                    template='{{> template}}'>
+                    <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
+                  </mp-field-visualization>
+              </div>
+            </bs-tab-pane>
+            <bs-tab-pane event-key="production">
+              <div class="rs-resource-tab-container">
+                <mp-field-visualization
+                    subject='[[this]]'
+                    fields='[[fieldDefinitions paper_mill="http://www.lynx-platform.com/field/paper_mill" ]]'
+                    template='{{> template}}'>
+                    <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
+                  </mp-field-visualization>
+              </div>
+            </bs-tab-pane>
+            <bs-tab-pane event-key="images">
+              <div class="rs-resource-tab-container">
+                <!-- photographs of the component, served by digilib (IIIF); click opens the full size -->
+                <semantic-query query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
+PREFIX rs: <http://www.researchspace.org/ontology/>
+
+SELECT DISTINCT ?file (ENCODE_FOR_URI(STR(?file)) AS ?path) WHERE {
+  <[[this]]> crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?file .
+}
+ORDER BY ?file' template='{{> gallery}}' no-result-template='<p>No images.</p>'>
+                  <template id="gallery">
+                    <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                      {{#each bindings}}
+                        <figure style="margin:0; text-align:center;">
+                          <a href="/proxy/IIIF/2/{{path.value}}/full/full/0/default.jpg" target="_blank" rel="noopener">
+                            <img src="/proxy/IIIF/2/{{path.value}}/full/!400,280/0/default.jpg" alt="{{file.value}}"
+                                 style="max-height:280px; display:block;" />
+                          </a>
+                          <figcaption style="font-size:0.8rem;">{{file.value}}</figcaption>
+                        </figure>
+                      {{/each}}
+                    </div>
+                  </template>
+                </semantic-query>
+              </div>
+            </bs-tab-pane>
+          </bs-tab-content>
+        </div>
+      </bs-tab-container>
+    </div>
+  </template>
+</with-types>
+[[/if]]
+
+[[#*inline "resourceHeaderData"]]
+  [[#block "headerData"]]
+  <!-- RESOURCE LABEL: "<unit signature> n. <N° ORDINE>" (rdfs:label, "D/119 n. 63") -->
+  <div class="rs-resource-header--singletitle">
+    <div class="rs-resource-header--title"><mp-label iri="[[this]]"></mp-label></div>
+    <div style="display: flex;">
+      <mp-copy-to-clipboard text='[[this]]'>
+        <div class="rs-copy-IRI">Copy IRI</div>
+      </mp-copy-to-clipboard>
+      <mp-sparql-download
+        query='CONSTRUCT { ?s ?p ?o } WHERE { BIND(<[[this]]> AS ?root) { ?root ?p ?o . BIND(?root AS ?s) } UNION { ?s ?p ?root . BIND(?root AS ?o) } UNION { ?n ?p1 ?root . ?n ?p ?o . BIND(?n AS ?s) } UNION { ?root ?p1 ?n . ?n ?p ?o . BIND(?n AS ?s) } }'
+        header='application/ld+json'
+        filename='resource-graph.jsonld'>
+        <button class="btn btn-default">Download JSON-LD</button>
+      </mp-sparql-download>
+      <div class="statements">Statements</div>
+    </div>
+  </div>
+  [[/block]]
+[[/inline]]

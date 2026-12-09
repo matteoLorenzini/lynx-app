@@ -31,7 +31,7 @@
 <http://www.lynx-platform.com/field/artwork_inventory_number/context> {
   <http://www.lynx-platform.com/field/artwork_inventory_number> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Inventory Number"@en;
+    rdfs:label "Numero di inventario"@it;
     prov:generatedAtTime "2026-12-01T13:45:00.000Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -93,7 +93,7 @@
 <http://www.lynx-platform.com/field/artwork_oa_number/context> {
   <http://www.lynx-platform.com/field/artwork_oa_number> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "OA Number"@en;
+    rdfs:label "Numero OA"@it;
     prov:generatedAtTime "2026-12-01T13:45:00.187Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -155,7 +155,7 @@
 <http://www.lynx-platform.com/field/artwork_list/context> {
   <http://www.lynx-platform.com/field/artwork_list> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "List"@en;
+    rdfs:label "Elenco"@it;
     prov:generatedAtTime "2026-12-01T13:45:00.374Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -217,7 +217,7 @@
 <http://www.lynx-platform.com/field/artwork_title/context> {
   <http://www.lynx-platform.com/field/artwork_title> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Title"@en;
+    rdfs:label "Titolo"@it;
     prov:generatedAtTime "2026-12-01T13:45:00.561Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -279,7 +279,7 @@
 <http://www.lynx-platform.com/field/artwork_author/context> {
   <http://www.lynx-platform.com/field/artwork_author> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Author"@en;
+    rdfs:label "Autore"@it;
     prov:generatedAtTime "2026-12-01T13:45:00.748Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -345,7 +345,7 @@
 <http://www.lynx-platform.com/field/artwork_technique/context> {
   <http://www.lynx-platform.com/field/artwork_technique> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Technique"@en;
+    rdfs:label "Tecnica"@it;
     prov:generatedAtTime "2026-12-01T13:45:00.935Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -408,7 +408,7 @@
 <http://www.lynx-platform.com/field/artwork_period/context> {
   <http://www.lynx-platform.com/field/artwork_period> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Dating"@en;
+    rdfs:label "Datazione"@it;
     prov:generatedAtTime "2026-12-01T13:45:01.122Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -471,7 +471,7 @@
 <http://www.lynx-platform.com/field/artwork_dating_begin/context> {
   <http://www.lynx-platform.com/field/artwork_dating_begin> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Dating: Earliest Date"@en;
+    rdfs:label "Datazione - data iniziale"@it;
     prov:generatedAtTime "2026-12-01T13:45:01.309Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -536,7 +536,7 @@
 <http://www.lynx-platform.com/field/artwork_dating_end/context> {
   <http://www.lynx-platform.com/field/artwork_dating_end> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Dating: Latest Date"@en;
+    rdfs:label "Datazione - data finale"@it;
     prov:generatedAtTime "2026-12-01T13:45:01.496Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -601,7 +601,7 @@
 <http://www.lynx-platform.com/field/artwork_height/context> {
   <http://www.lynx-platform.com/field/artwork_height> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Height"@en;
+    rdfs:label "Altezza"@it;
     prov:generatedAtTime "2026-12-01T13:45:01.683Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -665,7 +665,7 @@
 <http://www.lynx-platform.com/field/artwork_length/context> {
   <http://www.lynx-platform.com/field/artwork_length> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Length"@en;
+    rdfs:label "Lunghezza"@it;
     prov:generatedAtTime "2026-12-01T13:45:01.870Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -729,7 +729,7 @@
 <http://www.lynx-platform.com/field/artwork_height_with_frame/context> {
   <http://www.lynx-platform.com/field/artwork_height_with_frame> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Height with Frame"@en;
+    rdfs:label "Altezza con cornice"@it;
     prov:generatedAtTime "2026-12-01T13:45:02.057Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -793,7 +793,7 @@
 <http://www.lynx-platform.com/field/artwork_length_with_frame/context> {
   <http://www.lynx-platform.com/field/artwork_length_with_frame> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Length with Frame"@en;
+    rdfs:label "Lunghezza con cornice"@it;
     prov:generatedAtTime "2026-12-01T13:45:02.244Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -857,7 +857,7 @@
 <http://www.lynx-platform.com/field/artwork_measurement_unit/context> {
   <http://www.lynx-platform.com/field/artwork_measurement_unit> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Measurement Unit"@en;
+    rdfs:label "Unità di misura"@it;
     prov:generatedAtTime "2026-12-01T13:45:02.431Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -921,7 +921,7 @@
 <http://www.lynx-platform.com/field/artwork_collocation/context> {
   <http://www.lynx-platform.com/field/artwork_collocation> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Collocation"@en;
+    rdfs:label "Collocazione"@it;
     prov:generatedAtTime "2026-12-01T13:45:02.618Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -983,7 +983,7 @@
 <http://www.lynx-platform.com/field/artwork_rack_or_shelf/context> {
   <http://www.lynx-platform.com/field/artwork_rack_or_shelf> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Rack / Shelf"@en;
+    rdfs:label "Rastrelliera / scaffale"@it;
     prov:generatedAtTime "2026-12-01T13:45:02.805Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -1045,7 +1045,7 @@
 <http://www.lynx-platform.com/field/artwork_inscriptions/context> {
   <http://www.lynx-platform.com/field/artwork_inscriptions> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Inscriptions"@en;
+    rdfs:label "Iscrizioni"@it;
     prov:generatedAtTime "2026-12-01T13:45:02.992Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -1107,7 +1107,7 @@
 <http://www.lynx-platform.com/field/artwork_exhibition/context> {
   <http://www.lynx-platform.com/field/artwork_exhibition> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Exhibition"@en;
+    rdfs:label "Mostre"@it;
     prov:generatedAtTime "2026-12-01T13:45:03.179Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -1169,7 +1169,7 @@
 <http://www.lynx-platform.com/field/artwork_other_notes/context> {
   <http://www.lynx-platform.com/field/artwork_other_notes> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Other Notes"@en;
+    rdfs:label "Altre note"@it;
     prov:generatedAtTime "2026-12-01T13:45:03.366Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -1231,7 +1231,7 @@
 <http://www.lynx-platform.com/field/artwork_inventories/context> {
   <http://www.lynx-platform.com/field/artwork_inventories> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Inventories"@en;
+    rdfs:label "Inventari"@it;
     prov:generatedAtTime "2026-12-01T13:45:03.553Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -1293,7 +1293,7 @@
 <http://www.lynx-platform.com/field/artwork_bibliography/context> {
   <http://www.lynx-platform.com/field/artwork_bibliography> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Notes and Bibliography"@en;
+    rdfs:label "Note e bibliografia"@it;
     prov:generatedAtTime "2026-12-01T13:45:03.740Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -1355,7 +1355,7 @@
 <http://www.lynx-platform.com/field/artwork_conservation/context> {
   <http://www.lynx-platform.com/field/artwork_conservation> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Conservation"@en;
+    rdfs:label "Stato di conservazione"@it;
     prov:generatedAtTime "2026-12-01T13:45:03.927Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -1418,7 +1418,7 @@
 <http://www.lynx-platform.com/field/artwork_image/context> {
   <http://www.lynx-platform.com/field/artwork_image> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Image"@en;
+    rdfs:label "Immagine"@it;
     prov:generatedAtTime "2026-12-01T13:45:04.114Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;
@@ -1479,7 +1479,7 @@
 <http://www.lynx-platform.com/field/artwork_image_file/context> {
   <http://www.lynx-platform.com/field/artwork_image_file> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Image File"@en;
+    rdfs:label "File immagine"@it;
     prov:generatedAtTime "2026-12-01T13:45:04.301Z"^^xsd:dateTime;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E22_Human-Made_Object;

@@ -1,56 +1,56 @@
-<!-- Artwork Search & Explorer -->
+<!-- Ricerca opere d’arte -->
 
 <semantic-search
   search-profile='{
     "categories": [
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>",
-        "label": "Artwork",
+        "label": "Opera d’arte",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
-        "label": "Author",
+        "label": "Autore",
         "thumbnail": "../assets/images/icons/rs-icons/person.svg"
       },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>",
-        "label": "Type",
+        "label": "Tipo",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
-        "label": "Place",
+        "label": "Luogo",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
       },
       {
         "iri": "<http://www.w3.org/2001/XMLSchema#decimal>",
-        "label": "Year",
+        "label": "Anno",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       }
     ],
     "relations": [
       {
         "iri": "<http://www.lynx.com/resource/field/artwork_author>",
-        "label": "Author",
+        "label": "Autore",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E21_Person>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/artwork_technique>",
-        "label": "Technique",
+        "label": "Tecnica",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/artwork_dating_begin>",
-        "label": "Dating (Year)",
+        "label": "Datazione (anno)",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>",
         "hasRange": "<http://www.w3.org/2001/XMLSchema#decimal>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/artwork_collocation>",
-        "label": "Collocation",
+        "label": "Collocazione",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
       }
@@ -130,12 +130,12 @@
     <semantic-search-result-holder>
       <div data-flex-self="md-full">
         <semantic-search-result id='result-count'>
-          <mp-sparql-result-counts id='query-count' query="SELECT DISTINCT * {}" template='{{#if hasLimit}} <bs-alert bs-style="warning">Showing {{numberOfResults}} of {{totalNumberOfResults}} matches. <strong>Please, refine your search.</strong></bs-alert>{{else}}<span> found {{numberOfResults}} matches </span>{{/if}}'>
+          <mp-sparql-result-counts id='query-count' query="SELECT DISTINCT * {}" template='{{#if hasLimit}} <bs-alert bs-style="warning">Mostrati {{numberOfResults}} di {{totalNumberOfResults}} risultati. <strong>Restringi la ricerca.</strong></bs-alert>{{else}}<span> {{numberOfResults}} risultati </span>{{/if}}'>
           </mp-sparql-result-counts>
         </semantic-search-result>
 
         <bs-tabs unmount-on-exit=true id='search-results' animation=false>
-          <bs-tab event-key="1" title="Grid">
+          <bs-tab event-key="1" title="Griglia">
             <semantic-search-result id='grid-result'>
               <div class="card-container">
                 <semantic-table id="grid-table" prefetch-labels="false" query='
@@ -178,7 +178,7 @@ SELECT ?subject ?label ?inventory ?author ?period ?begin ?end (ENCODE_FOR_URI(ST
 }
 ORDER BY ?label
                 ' tuple-template="{{> cardTemplate}}" number-of-displayed-rows="12"
-                  no-result-template='<bs-panel class="info">No matches found</bs-panel>'
+                  no-result-template='<bs-panel class="info">Nessun risultato</bs-panel>'
                   options='{"showFilter":false,"pageSizeSelection":[6,12,24,48]}'>
                   <template id="cardTemplate">
                     <bs-col sm="4" style="margin-bottom: 20px;">
@@ -191,12 +191,12 @@ ORDER BY ?label
                                      style="max-width:100%; max-height:160px; object-fit:contain;" />
                               </semantic-link>
                             {{else}}
-                              <img src="../assets/images/icons/rs-icons/concept.svg" alt="Artwork" style="width: 64px; height: 64px;" />
+                              <img src="../assets/images/icons/rs-icons/concept.svg" alt="Opera d’arte" style="width: 64px; height: 64px;" />
                             {{/if}}
                           </div>
                           <h4 style="margin: 0 0 10px 0;"><semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link></h4>
-                          {{#if author.value}}<p style="margin: 5px 0;"><strong>Author:</strong> {{author.value}}</p>{{/if}}
-                          {{#if period.value}}<p style="margin: 5px 0;"><strong>Dating:</strong> {{period.value}}{{#if begin.value}} ({{begin.value}}{{#if end.value}}–{{end.value}}{{/if}}){{/if}}</p>{{/if}}
+                          {{#if author.value}}<p style="margin: 5px 0;"><strong>Autore:</strong> {{author.value}}</p>{{/if}}
+                          {{#if period.value}}<p style="margin: 5px 0;"><strong>Datazione:</strong> {{period.value}}{{#if begin.value}} ({{begin.value}}{{#if end.value}}–{{end.value}}{{/if}}){{/if}}</p>{{/if}}
                           {{#if inventory.value}}<p style="margin: 5px 0;"><span class="label label-default">{{inventory.value}}</span></p>{{/if}}
                         </div>
                       </div>
@@ -207,7 +207,7 @@ ORDER BY ?label
             </semantic-search-result>
           </bs-tab>
 
-          <bs-tab event-key="2" title="Table">
+          <bs-tab event-key="2" title="Tabella">
             <semantic-search-result id='table-result-wrapper'>
               <semantic-table id='table-result' query='
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -249,15 +249,15 @@ SELECT ?subject ?label ?inventory ?author ?period ?begin ?end (ENCODE_FOR_URI(ST
 }
 ORDER BY ?label
               ' number-of-displayed-rows="25"
-                no-result-template='<bs-panel class="info">No matches found</bs-panel>'
+                no-result-template='<bs-panel class="info">Nessun risultato</bs-panel>'
                 column-configuration='[
                   {"variableName":"image","displayName":"","cellTemplate":"{{#if image.value}}<img src=&#39;/proxy/IIIF/2/{{image.value}}/full/!80,60/0/default.jpg&#39; style=&#39;max-height:60px;&#39;/>{{/if}}"},
-                  {"variableName":"subject","displayName":"Artwork","cellTemplate":"<semantic-link iri=&#39;{{subject.value}}&#39;></semantic-link>"},
-                  {"variableName":"inventory","displayName":"Inventory number"},
-                  {"variableName":"author","displayName":"Author"},
-                  {"variableName":"period","displayName":"Dating"},
-                  {"variableName":"begin","displayName":"Dating from (year)"},
-                  {"variableName":"end","displayName":"Dating to (year)"}
+                  {"variableName":"subject","displayName":"Opera d’arte","cellTemplate":"<semantic-link iri=&#39;{{subject.value}}&#39;></semantic-link>"},
+                  {"variableName":"inventory","displayName":"Numero di inventario"},
+                  {"variableName":"author","displayName":"Autore"},
+                  {"variableName":"period","displayName":"Datazione"},
+                  {"variableName":"begin","displayName":"Datazione da (anno)"},
+                  {"variableName":"end","displayName":"Datazione a (anno)"}
                 ]'
                 options='{"showFilter":false}'>
               </semantic-table>

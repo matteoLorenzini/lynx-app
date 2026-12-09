@@ -1,7 +1,7 @@
 [[#if (urlParam "details")]]
 <div class="details-content">
   <bs-tabs class="details-tabs">
-    <bs-tab title='Artwork Description' event-key='artwork-description' mount-on-enter=true class="rawdata-tab">
+    <bs-tab title='Descrizione dell’opera' event-key='artwork-description' mount-on-enter=true class="rawdata-tab">
       <mp-field-visualization
         subject='[[this]]'
         fields='[[fieldDefinitions inventory_number="http://www.lynx-platform.com/field/artwork_inventory_number" oa_number="http://www.lynx-platform.com/field/artwork_oa_number" list="http://www.lynx-platform.com/field/artwork_list" title="http://www.lynx-platform.com/field/artwork_title" author="http://www.lynx-platform.com/field/artwork_author" technique="http://www.lynx-platform.com/field/artwork_technique" period="http://www.lynx-platform.com/field/artwork_period" dating_begin="http://www.lynx-platform.com/field/artwork_dating_begin" dating_end="http://www.lynx-platform.com/field/artwork_dating_end" height="http://www.lynx-platform.com/field/artwork_height" length="http://www.lynx-platform.com/field/artwork_length" height_with_frame="http://www.lynx-platform.com/field/artwork_height_with_frame" length_with_frame="http://www.lynx-platform.com/field/artwork_length_with_frame" measurement_unit="http://www.lynx-platform.com/field/artwork_measurement_unit" collocation="http://www.lynx-platform.com/field/artwork_collocation" rack_or_shelf="http://www.lynx-platform.com/field/artwork_rack_or_shelf" inscriptions="http://www.lynx-platform.com/field/artwork_inscriptions" exhibition="http://www.lynx-platform.com/field/artwork_exhibition" other_notes="http://www.lynx-platform.com/field/artwork_other_notes" inventories="http://www.lynx-platform.com/field/artwork_inventories" bibliography="http://www.lynx-platform.com/field/artwork_bibliography" conservation="http://www.lynx-platform.com/field/artwork_conservation" image="http://www.lynx-platform.com/field/artwork_image" image_file="http://www.lynx-platform.com/field/artwork_image_file" ]]'
@@ -24,12 +24,12 @@
           [[/block]]
           <div class="rs-resource-header-topButtons">
             <semantic-link-container uri='[[resolvePrefix "rsp:ThinkingFrames"]]' urlqueryparam-view='knowledge-map' urlqueryparam-resource='[[this]]'>
-              <button type="button" title="Author Resource in Knowledge Map">
+              <button type="button" title="Apri nella mappa della conoscenza">
                 <rs-icon icon-type="round" icon-name="account_tree"></rs-icon>
               </button>
             </semantic-link-container>
             <mp-event-trigger id='details-view-trigger' type='Component.TemplateUpdate' data='{"iri": "{{iri}}"}' targets='["details-view", "open-details-sidebar"]'>
-              <button type="button" title="Resource Details">
+              <button type="button" title="Dettagli della risorsa">
                 <rs-icon icon-type="rounded" icon-name="info" symbol="true"></rs-icon>
               </button>
             </mp-event-trigger>
@@ -48,7 +48,7 @@ SELECT ?file (ENCODE_FOR_URI(STR(?file)) AS ?path) WHERE {
   <[[this]]> crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?file .
 }
 ORDER BY ?file LIMIT 1' template='{{> headerPreview}}'
-              no-result-template='<img src="../assets/images/icons/rs-icons/concept.svg" alt="Artwork" style="width:96px; height:96px;" />'>
+              no-result-template='<img src="../assets/images/icons/rs-icons/concept.svg" alt="Opera d’arte" style="width:96px; height:96px;" />'>
               <template id="headerPreview">
                 {{#with bindings.[0]}}
                   <div class="detail-thumb" style="margin-bottom:8px;">
@@ -62,9 +62,9 @@ ORDER BY ?file LIMIT 1' template='{{> headerPreview}}'
             </semantic-query>
 
             <div class="rs-resource-img__btngroup">
-              <mp-overlay-dialog title="Resource Media" type="modal" class="modal-xlSize">
+              <mp-overlay-dialog title="Media della risorsa" type="modal" class="modal-xlSize">
                 <mp-overlay-dialog-trigger>
-                  <button type="button" class="btn btn-icon" title="Explore Media">
+                  <button type="button" class="btn btn-icon" title="Esplora i media">
                     <rs-icon icon-type="rounded" icon-name="fullscreen" symbol="true"></rs-icon>
                   </button>
                 </mp-overlay-dialog-trigger>
@@ -73,7 +73,7 @@ ORDER BY ?file LIMIT 1' template='{{> headerPreview}}'
                 </mp-overlay-dialog-content>
               </mp-overlay-dialog>
               <semantic-link-container uri='[[resolvePrefix "rsp:ThinkingFrames"]]' urlqueryparam-view='iiif' urlqueryparam-resource='[[this]]'>
-                <button type="button" class="btn btn-icon" title="Explore Images in high resolution Viewer">
+                <button type="button" class="btn btn-icon" title="Esplora le immagini nel visualizzatore ad alta risoluzione">
                   <rs-icon icon-type="rounded" icon-name="image" symbol="true"></rs-icon>
                 </button>
               </semantic-link-container>
@@ -106,9 +106,9 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
               <template id="summary">
                 {{#with bindings.[0]}}
                   <div style="margin-top:8px; font-size:0.9rem;">
-                    {{#if authorLabel.value}}<div><strong>Author:</strong> {{authorLabel.value}}</div>{{/if}}
-                    {{#if periodLabel.value}}<div><strong>Dating:</strong> {{periodLabel.value}}{{#if beginYear.value}} ({{beginYear.value}}{{#if endYear.value}}–{{endYear.value}}{{/if}}){{/if}}</div>{{/if}}
-                    {{#if placeLabel.value}}<div><strong>Collocation:</strong> {{placeLabel.value}}</div>{{/if}}
+                    {{#if authorLabel.value}}<div><strong>Autore:</strong> {{authorLabel.value}}</div>{{/if}}
+                    {{#if periodLabel.value}}<div><strong>Datazione:</strong> {{periodLabel.value}}{{#if beginYear.value}} ({{beginYear.value}}{{#if endYear.value}}–{{endYear.value}}{{/if}}){{/if}}</div>{{/if}}
+                    {{#if placeLabel.value}}<div><strong>Collocazione:</strong> {{placeLabel.value}}</div>{{/if}}
                   </div>
                 {{/with}}
               </template>
@@ -121,19 +121,19 @@ LIMIT 1' template='{{> summary}}' no-result-template='<span></span>'>
       <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="identification">
         <div>
           <bs-nav bs-style="tabs">
-            <bs-nav-item event-key="identification">Identification</bs-nav-item>
-            <bs-nav-item event-key="production">Production</bs-nav-item>
-            <bs-nav-item event-key="measurements">Measurements</bs-nav-item>
-            <bs-nav-item event-key="location">Location & Inscriptions</bs-nav-item>
-            <bs-nav-item event-key="notes">Notes & Bibliography</bs-nav-item>
-            <bs-nav-item event-key="images">Images</bs-nav-item>
+            <bs-nav-item event-key="identification">Identificazione</bs-nav-item>
+            <bs-nav-item event-key="production">Produzione</bs-nav-item>
+            <bs-nav-item event-key="measurements">Misure</bs-nav-item>
+            <bs-nav-item event-key="location">Collocazione e iscrizioni</bs-nav-item>
+            <bs-nav-item event-key="notes">Note e bibliografia</bs-nav-item>
+            <bs-nav-item event-key="images">Immagini</bs-nav-item>
           </bs-nav>
           <bs-tab-content animation="true">
             <bs-tab-pane event-key="identification">
               <div class="rs-resource-tab-container">
                 <div>
                   <hr class="rs-resource-section--headerLine">
-                  <span class="h1 rs-resource-section--header">Artwork Identification</span>
+                  <span class="h1 rs-resource-section--header">Identificazione dell’opera</span>
                 </div>
                 <div class="rs-resource-data-table">
                   <mp-field-visualization
@@ -196,7 +196,7 @@ PREFIX rs: <http://www.researchspace.org/ontology/>
 SELECT DISTINCT ?file (ENCODE_FOR_URI(STR(?file)) AS ?path) WHERE {
   <[[this]]> crm:P138i_has_representation/pico:preview/rs:PX_has_file_name ?file .
 }
-ORDER BY ?file' template='{{> gallery}}' no-result-template='<p>No images.</p>'>
+ORDER BY ?file' template='{{> gallery}}' no-result-template='<p>Nessuna immagine.</p>'>
                   <template id="gallery">
                     <div style="display:flex; flex-wrap:wrap; gap:12px;">
                       {{#each bindings}}
@@ -245,15 +245,15 @@ LIMIT 1' template='{{> titleTmpl}}' no-result-template='<div class="rs-resource-
     </semantic-query>
     <div style="display: flex;">
       <mp-copy-to-clipboard text='[[this]]'>
-        <div class="rs-copy-IRI">Copy IRI</div>
+        <div class="rs-copy-IRI">Copia IRI</div>
       </mp-copy-to-clipboard>
       <mp-sparql-download
         query='CONSTRUCT { ?s ?p ?o } WHERE { BIND(<[[this]]> AS ?root) { ?root ?p ?o . BIND(?root AS ?s) } UNION { ?s ?p ?root . BIND(?root AS ?o) } UNION { ?n ?p1 ?root . ?n ?p ?o . BIND(?n AS ?s) } UNION { ?root ?p1 ?n . ?n ?p ?o . BIND(?n AS ?s) } }'
         header='application/ld+json'
         filename='resource-graph.jsonld'>
-        <button class="btn btn-default">Download JSON-LD</button>
+        <button class="btn btn-default">Scarica JSON-LD</button>
       </mp-sparql-download>
-      <div class="statements">Statements</div>
+      <div class="statements">Asserzioni</div>
     </div>
   </div>
   [[/block]]

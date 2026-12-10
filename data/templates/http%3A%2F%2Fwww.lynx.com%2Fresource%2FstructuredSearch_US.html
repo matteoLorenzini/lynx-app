@@ -193,7 +193,7 @@
                     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
                     PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
 
-                    SELECT ?subject (SAMPLE(?value_) AS ?value) WHERE {
+                    SELECT ?subject (MIN(?value_) AS ?value) WHERE {
                       ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
                                crm:P1_is_identified_by <http://www.lynx.com/resource/us-number> ;
                                rdfs:label ?value_ .
@@ -219,7 +219,7 @@
                               PREFIX rs: <http://www.researchspace.org/ontology/>
 
                               SELECT ?subject
-                                (SAMPLE(?value_) AS ?value)
+                                (MIN(?value_) AS ?value)
                                 (SAMPLE(?label_type_) AS ?label_type)
                                 (SAMPLE(?note_) AS ?note)
                                 (SAMPLE(?condition_) AS ?condition)

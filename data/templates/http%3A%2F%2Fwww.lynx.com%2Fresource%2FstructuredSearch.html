@@ -212,16 +212,17 @@
 
                     SELECT ?subject ?value ?label_type ?note ?preview ?previewStr ?previewImageStr ?previewIiif WHERE {
                       {
-                           SELECT ?subject ?value
-                             (SAMPLE(?label_type_) AS ?label_type)
-                             (SAMPLE(?note_) AS ?note)
+                           SELECT ?subject
+                             (MIN(?value_) AS ?value)
+                             (MIN(?label_type_) AS ?label_type)
+                             (MIN(?note_) AS ?note)
                              (SAMPLE(?preview_) AS ?preview)
                              (MIN(?previewFile_) AS ?previewFile) WHERE {
                             ?subject a crm:E18_Physical_Thing ;
                                crm:P1_is_identified_by ?identifier .
                             ?identifier a crm:E42_Identifier ;
                                   crm:P2_has_type <http://www.lynx.com/resource/cultural-heritage-object/identifier/general-id> ;
-                                  rdfs:label ?value .
+                                  rdfs:label ?value_ .
                             OPTIONAL {
                               ?subject crm:P67i_is_referred_to_by ?description .
                               ?description a crm:E33_Linguistic_Object ;
@@ -248,7 +249,7 @@
                             )
                           }
                         }
-                        GROUP BY ?subject ?value
+                        GROUP BY ?subject
                       }
 
                       OPTIONAL { BIND(STRAFTER(STR(?preview), "") AS ?previewStr) }
@@ -341,26 +342,35 @@
               PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
               PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
               
-              SELECT DISTINCT ?subject ?value ?label_type ?note
-              WHERE { 
-                ?subject a crm:E18_Physical_Thing ;
-                         crm:P1_is_identified_by ?identifier .
-                ?identifier a crm:E42_Identifier ;
-                            crm:P2_has_type <http://www.lynx.com/resource/cultural-heritage-object/identifier/general-id> ;
-                            rdfs:label ?value .
-                
-                OPTIONAL {
-                  ?subject crm:P67i_is_referred_to_by ?description .
-                  ?description a crm:E33_Linguistic_Object ;
-                               crm:P2_has_type <http://www.lynx.com/resource/description-notes> ;
-                               rdfs:label ?note .
-                }
-                
-                OPTIONAL {
-                  ?subject crm:P2_has_type ?type .
-                  ?type a crm:E55_Type ;
-                        crm:P2_has_type <http://www.lynx.com/resource/classification> ;
-                        rdfs:label ?label_type .
+              SELECT ?subject ?value ?label_type ?note
+              WHERE {
+                {
+                  SELECT ?subject
+                         (MIN(?value_) AS ?value)
+                         (MIN(?label_type_) AS ?label_type)
+                         (MIN(?note_) AS ?note)
+                  WHERE {
+                    ?subject a crm:E18_Physical_Thing ;
+                             crm:P1_is_identified_by ?identifier .
+                    ?identifier a crm:E42_Identifier ;
+                                crm:P2_has_type <http://www.lynx.com/resource/cultural-heritage-object/identifier/general-id> ;
+                                rdfs:label ?value_ .
+
+                    OPTIONAL {
+                      ?subject crm:P67i_is_referred_to_by ?description .
+                      ?description a crm:E33_Linguistic_Object ;
+                                   crm:P2_has_type <http://www.lynx.com/resource/description-notes> ;
+                                   rdfs:label ?note_ .
+                    }
+
+                    OPTIONAL {
+                      ?subject crm:P2_has_type ?type .
+                      ?type a crm:E55_Type ;
+                            crm:P2_has_type <http://www.lynx.com/resource/classification> ;
+                            rdfs:label ?label_type_ .
+                    }
+                  }
+                  GROUP BY ?subject
                 }
               }
               ORDER BY ?value

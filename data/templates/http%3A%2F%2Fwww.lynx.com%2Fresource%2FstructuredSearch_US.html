@@ -192,113 +192,123 @@
                     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
                     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
                     PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
-                    PREFIX crmsci: <http://www.ics.forth.gr/isl/CRMsci/>
-                    PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
-                    PREFIX rs: <http://www.researchspace.org/ontology/>
 
-                    SELECT ?subject
-                          (SAMPLE(?value_) AS ?value)
-                          (SAMPLE(?label_type_) AS ?label_type)
-                          (SAMPLE(?note_) AS ?note)
-                          (SAMPLE(?condition_) AS ?condition)
-                          (SAMPLE(?consistency_) AS ?consistency)
-                          (SAMPLE(?color_) AS ?color)
-                          (COALESCE(?components_, "") AS ?components)
-                          (COALESCE(?places_, "") AS ?places)
-                          (IF(BOUND(?previewFile) && STRLEN(STR(?previewFile)) > 0,
-                             CONCAT("/proxy/IIIF/2/", ENCODE_FOR_URI(STR(?previewFile)), "/full/!400,240/0/default.jpg"),
-                             "") AS ?previewIiif)
-                        WHERE {
-                          ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
-                                   crm:P1_is_identified_by <http://www.lynx.com/resource/us-number> ;
-                                   rdfs:label ?value_ .
-
-                          OPTIONAL {
-                            {
-                              ?subject crm:P67i_is_referred_to_by ?description .
-                              FILTER(isLiteral(?description))
-                              BIND(STR(?description) AS ?note_)
-                            }
-                            UNION
-                            {
-                              ?subject crm:P67i_is_referred_to_by ?descriptionResource .
-                              ?descriptionResource a crm:E33_Linguistic_Object ;
-                                                   rdfs:label ?note_ .
-                            }
-                          }
-                          OPTIONAL {
-                            ?subject crm:P2_has_type ?type .
-                            ?type a crm:E55_Type ;
-                                  rdfs:label ?label_type_ .
-                          }
-                          OPTIONAL {
-                            ?subject crm:P44_has_condition ?conditionResource .
-                            ?conditionResource a crm:E3_Condition_State ;
-                                               rdfs:label ?condition_ .
-                          }
-                          OPTIONAL {
-                            ?subject crm:P130_shows_features_of ?consistencyResource .
-                            ?consistencyResource a crmsci:S9_Property_Type ;
-                                                  crm:P2_has_type <http://www.lynx.com/resource/consistenza> ;
-                                                  rdfs:label ?consistency_ .
-                          }
-                          OPTIONAL {
-                            ?subject crm:P130_shows_features_of ?colorResource .
-                            ?colorResource a crmsci:S9_Property_Type ;
-                                           crm:P2_has_type <http://www.lynx.com/resource/colore> ;
-                                           rdfs:label ?color_ .
-                          }
-                          OPTIONAL {
-                            SELECT ?subject (GROUP_CONCAT(DISTINCT ?component_; separator=", ") AS ?components_)
-                            WHERE {
-                              ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
-                                       crm:P1_is_identified_by <http://www.lynx.com/resource/us-number> ;
-                                       crmarchaeo:AP21_contains ?component .
-                              ?component rdfs:label ?component_ .
-                            }
-                            GROUP BY ?subject
-                          }
-                          OPTIONAL {
-                            SELECT ?subject (GROUP_CONCAT(DISTINCT ?place_; separator=", ") AS ?places_)
-                            WHERE {
-                              ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
-                                       crm:P1_is_identified_by <http://www.lynx.com/resource/us-number> ;
-                                       crmarchaeo:AP5i_was_partially_or_totally_removed_by/
-                                         crm:P7_took_place_at/crm:P89_falls_within ?placeResource .
-                              ?placeResource a crm:E53_Place ;
-                                             rdfs:label ?place_ .
-                            }
-                            GROUP BY ?subject
-                          }
-                          OPTIONAL {
-                            SELECT ?subject (MIN(?previewFile_) AS ?previewFile)
-                            WHERE {
-                              ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
-                                       crm:P1_is_identified_by <http://www.lynx.com/resource/us-number> ;
-                                       crm:P70i_is_documented_in ?imgDocument .
-                              ?imgDocument pico:preview ?imgPreview .
-                              OPTIONAL { ?imgPreview rs:PX_has_file_name ?imgFileName . }
-                              BIND(
-                                COALESCE(
-                                  STR(?imgFileName),
-                                  IF(REGEX(STR(?imgPreview), "/resource/EX_File/", "i"), REPLACE(STR(?imgPreview), "^.*/EX_File/", ""), "")
-                                ) AS ?previewFile_
-                              )
-                            }
-                            GROUP BY ?subject
-                          }
-                        }
-                        GROUP BY ?subject ?components_ ?places_ ?previewFile
-                    ORDER BY ?value
+                    SELECT ?subject (SAMPLE(?value_) AS ?value) WHERE {
+                      ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
+                               crm:P1_is_identified_by <http://www.lynx.com/resource/us-number> ;
+                               rdfs:label ?value_ .
+                    }
+                    GROUP BY ?subject
+                    ORDER BY ?value ?subject
                   '
                   tuple-template="{{> cardTemplate}}"
                   number-of-displayed-rows="12"
                   no-result-template='<bs-panel class="info">No matches found</bs-panel>'
                   options='{"showFilter":false,"pageSizeSelection":[6,12,24,48]}'>
                   <template id="cardTemplate">
-                    <bs-col sm="4" style="margin-bottom: 20px;">
+                    <bs-col key="{{subject.value}}" sm="4" style="margin-bottom: 20px;">
                       <div class="panel panel-default" style="height: 380px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; flex-direction: column;">
                         <div class="panel-body" style="flex: 1; display: flex; flex-direction: column; overflow: hidden; padding: 15px;">
+                          <semantic-query style="flex: 1; min-height: 0; display: flex; flex-direction: column;"
+                            query='
+                              PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+                              PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+                              PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
+                              PREFIX crmsci: <http://www.ics.forth.gr/isl/CRMsci/>
+                              PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
+                              PREFIX rs: <http://www.researchspace.org/ontology/>
+
+                              SELECT ?subject
+                                (SAMPLE(?value_) AS ?value)
+                                (SAMPLE(?label_type_) AS ?label_type)
+                                (SAMPLE(?note_) AS ?note)
+                                (SAMPLE(?condition_) AS ?condition)
+                                (SAMPLE(?consistency_) AS ?consistency)
+                                (SAMPLE(?color_) AS ?color)
+                                (COALESCE(?components_, "") AS ?components)
+                                (COALESCE(?places_, "") AS ?places)
+                                (IF(BOUND(?previewFile) && STRLEN(STR(?previewFile)) > 0,
+                                  CONCAT("/proxy/IIIF/2/", ENCODE_FOR_URI(STR(?previewFile)), "/full/!400,240/0/default.jpg"),
+                                  "") AS ?previewIiif)
+                              WHERE {
+                                VALUES ?subject { <{{subject.value}}> }
+                                ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
+                                         crm:P1_is_identified_by <http://www.lynx.com/resource/us-number> ;
+                                         rdfs:label ?value_ .
+                                OPTIONAL {
+                                  {
+                                    ?subject crm:P67i_is_referred_to_by ?description .
+                                    FILTER(isLiteral(?description))
+                                    BIND(STR(?description) AS ?note_)
+                                  }
+                                  UNION
+                                  {
+                                    ?subject crm:P67i_is_referred_to_by ?descriptionResource .
+                                    ?descriptionResource a crm:E33_Linguistic_Object ;
+                                                         rdfs:label ?note_ .
+                                  }
+                                }
+                                OPTIONAL {
+                                  ?subject crm:P2_has_type ?type .
+                                  ?type a crm:E55_Type ; rdfs:label ?label_type_ .
+                                }
+                                OPTIONAL {
+                                  ?subject crm:P44_has_condition ?conditionResource .
+                                  ?conditionResource a crm:E3_Condition_State ; rdfs:label ?condition_ .
+                                }
+                                OPTIONAL {
+                                  ?subject crm:P130_shows_features_of ?consistencyResource .
+                                  ?consistencyResource a crmsci:S9_Property_Type ;
+                                    crm:P2_has_type <http://www.lynx.com/resource/consistenza> ;
+                                    rdfs:label ?consistency_ .
+                                }
+                                OPTIONAL {
+                                  ?subject crm:P130_shows_features_of ?colorResource .
+                                  ?colorResource a crmsci:S9_Property_Type ;
+                                    crm:P2_has_type <http://www.lynx.com/resource/colore> ;
+                                    rdfs:label ?color_ .
+                                }
+                                OPTIONAL {
+                                  SELECT ?subject (GROUP_CONCAT(DISTINCT ?component_; separator=", ") AS ?components_)
+                                  WHERE {
+                                    VALUES ?subject { <{{subject.value}}> }
+                                    ?subject crmarchaeo:AP21_contains ?component .
+                                    ?component rdfs:label ?component_ .
+                                  }
+                                  GROUP BY ?subject
+                                }
+                                OPTIONAL {
+                                  SELECT ?subject (GROUP_CONCAT(DISTINCT ?place_; separator=", ") AS ?places_)
+                                  WHERE {
+                                    VALUES ?subject { <{{subject.value}}> }
+                                    ?subject crmarchaeo:AP5i_was_partially_or_totally_removed_by/
+                                      crm:P7_took_place_at/crm:P89_falls_within ?placeResource .
+                                    ?placeResource a crm:E53_Place ; rdfs:label ?place_ .
+                                  }
+                                  GROUP BY ?subject
+                                }
+                                OPTIONAL {
+                                  SELECT ?subject (MIN(?previewFile_) AS ?previewFile)
+                                  WHERE {
+                                    VALUES ?subject { <{{subject.value}}> }
+                                    ?subject crm:P70i_is_documented_in ?imgDocument .
+                                    ?imgDocument pico:preview ?imgPreview .
+                                    OPTIONAL { ?imgPreview rs:PX_has_file_name ?imgFileName . }
+                                    BIND(COALESCE(
+                                      STR(?imgFileName),
+                                      IF(REGEX(STR(?imgPreview), "/resource/EX_File/", "i"),
+                                        REPLACE(STR(?imgPreview), "^.*/EX_File/", ""), "")
+                                    ) AS ?previewFile_)
+                                  }
+                                  GROUP BY ?subject
+                                }
+                              }
+                              GROUP BY ?subject ?components_ ?places_ ?previewFile
+                            ' template='{{> cardDetails}}'
+                            no-result-template='<div class="alert alert-warning">Resource details are no longer available.</div>'>
+                            <template id="cardDetails">
+                              {{#with bindings.[0]}}
+                              <div style="display: flex; flex: 1; min-height: 0; flex-direction: column;">
                           <div style="height: 90px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
                             {{#if previewIiif.value}}
                               <img src="{{previewIiif.value}}" alt="Preview"
@@ -340,6 +350,10 @@
                               View Details
                             </semantic-link>
                           </div>
+                              </div>
+                              {{/with}}
+                            </template>
+                          </semantic-query>
                         </div>
                       </div>
                     </bs-col>

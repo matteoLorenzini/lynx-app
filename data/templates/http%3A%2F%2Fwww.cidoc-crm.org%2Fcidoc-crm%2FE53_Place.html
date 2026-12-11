@@ -79,8 +79,9 @@ SELECT (COUNT(DISTINCT ?unit) AS ?units) WHERE {
                   {{#with bindings.[0]}}
                   <div style="margin: 14px 0; padding: 14px 16px; border: 1px solid #b9c7d8; border-radius: 8px; background: #fff; max-width: 420px;">
                     <div style="font-weight: 600; font-size: 1.1rem;">WebGIS dello scavo</div>
-                    <div style="color: #555; margin: 2px 0 10px;">{{units.value}} unità stratigrafiche, con filtri, mappa ed elenco</div>
+                    <div style="color: #555; margin: 2px 0 10px;">{{units.value}} unità stratigrafiche: filtri, mappa ed elenco; sequenza nel Matrix</div>
                     <semantic-link iri="http://www.lynx.com/resource/webgis-scavo" urlqueryparam-site="[[this]]" class="btn btn-primary btn-sm">Apri il WebGIS</semantic-link>
+                    <semantic-link iri="http://www.lynx.com/resource/matrix-scavo" urlqueryparam-site="[[this]]" class="btn btn-default btn-sm">Matrix stratigrafico</semantic-link>
                   </div>
                   {{/with}}
                 </template>

@@ -120,11 +120,12 @@
             <bs-nav-item event-key="location">Excavation & Location</bs-nav-item>
             <bs-nav-item event-key="periodization">Chronology & Periodization</bs-nav-item>
             <bs-nav-item event-key="relations">Stratigraphic Relations</bs-nav-item>
+            <bs-nav-item event-key="matrix">Matrix</bs-nav-item>
             <bs-nav-item event-key="finds">Finds (Reperti)</bs-nav-item>
             <bs-nav-item event-key="documentation">Documentation & Responsibility</bs-nav-item>
           </bs-nav>
 
-          <bs-tab-content animation="true">
+          <bs-tab-content animation="true" mount-on-enter=true>
             <bs-tab-pane event-key="identification">
               <div class="rs-resource-tab-container">
                 <div class="rs-resource-data-table">
@@ -228,6 +229,12 @@
             </bs-tab-pane>
 
             <!-- NEW TAB: Artifacts connected to this Stratigraphic Unit -->
+            <bs-tab-pane event-key="matrix">
+              <div class="rs-resource-tab-container">
+                [[> rsp:StratigraphicMatrixUnit]]
+              </div>
+            </bs-tab-pane>
+
             <bs-tab-pane event-key="finds">
               <div class="rs-resource-tab-container">
                 <hr class="rs-resource-section--headerLine">

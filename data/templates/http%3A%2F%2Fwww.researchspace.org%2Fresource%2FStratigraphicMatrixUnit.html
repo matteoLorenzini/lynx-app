@@ -1,0 +1,30 @@
+[[!-- Harris Matrix around one stratigraphic unit ([[this]]): the sequence relations among the unit and the units
+     up to two steps above or below it, same model and layout as rsp:StratigraphicMatrix.
+     The unit itself is highlighted. --]]
+<div>
+  <p style="max-width: 980px; color: #444; margin: 6px 0 10px;">
+    La posizione di questa US nella sequenza stratigrafica: sopra le US più recenti, sotto quelle più antiche
+    (relazioni <em>posteriore a</em> / <em>anteriore a</em>, fino a due livelli). La US della scheda è evidenziata.
+  </p>
+  <semantic-graph height="60vh" user-zooming-enabled=true
+    query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+CONSTRUCT { ?later crm:P120i_occurs_after ?earlier } WHERE {
+  { ?later crm:P120i_occurs_after ?earlier } UNION { ?earlier crm:P120_occurs_before ?later }
+  FILTER(?later != ?earlier)
+  FILTER((?later = <[[this]]>
+    || EXISTS { <[[this]]> ((crm:P120i_occurs_after|^crm:P120_occurs_before)/(crm:P120i_occurs_after|^crm:P120_occurs_before)?) ?later }
+    || EXISTS { <[[this]]> ((^crm:P120i_occurs_after|crm:P120_occurs_before)/(^crm:P120i_occurs_after|crm:P120_occurs_before)?) ?later })
+    && (?earlier = <[[this]]>
+    || EXISTS { <[[this]]> ((crm:P120i_occurs_after|^crm:P120_occurs_before)/(crm:P120i_occurs_after|^crm:P120_occurs_before)?) ?earlier }
+    || EXISTS { <[[this]]> ((^crm:P120i_occurs_after|crm:P120_occurs_before)/(^crm:P120i_occurs_after|crm:P120_occurs_before)?) ?earlier }))
+}'
+    graph-style='[
+  {"selector": "node", "style": {"content": "data(label)", "shape": "round-rectangle", "width": "label", "height": "26px", "padding": "8px", "background-color": "#eef2f7", "background-image": "none", "border-color": "#1a4e8a", "border-width": 1, "font-size": "12px", "color": "#13283f", "text-valign": "center", "text-halign": "center"}},
+  {"selector": "edge", "style": {"content": "", "width": 1.5, "line-color": "#8a9bb0", "target-arrow-color": "#8a9bb0", "target-arrow-shape": "triangle", "curve-style": "bezier"}},
+  {"selector": "node[resource = \"<[[this]]>\"]", "style": {"background-color": "#1a4e8a", "color": "#ffffff", "border-width": 2}}
+]'
+    no-result-template='<p style="color: #666;">Nessuna relazione di sequenza stratigrafica registrata per questa US.</p>'>
+    <graph-layout-breadthfirst directed=true spacing-factor=1.2 avoid-overlap=true></graph-layout-breadthfirst>
+  </semantic-graph>
+</div>

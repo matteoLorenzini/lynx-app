@@ -6,17 +6,17 @@
         <div class="rs-resource-header-topContainer">
           <div class="rs-resource-header-topButtons">
             <semantic-link-container uri='[[resolvePrefix "rsp:ThinkingFrames"]]' urlqueryparam-view='knowledge-map' urlqueryparam-resource='[[this]]'>
-              <button type="button" title="Author Resource in Knowledge Map">
+              <button type="button" title="Apri nella mappa della conoscenza">
                 <rs-icon icon-type="round" icon-name="account_tree"></rs-icon>
               </button>
             </semantic-link-container>
             <mp-event-trigger id='details-view-trigger' type='Component.TemplateUpdate' data='{"iri": "{{iri}}"}' targets='["details-view", "open-details-sidebar"]'>
-              <button type="button" title="Resource Details">
+              <button type="button" title="Dettagli della risorsa">
                 <rs-icon icon-type="rounded" icon-name="info" symbol="true"></rs-icon>
               </button>
             </mp-event-trigger>
             <semantic-link-container uri='http://www.researchspace.org/resource/ResourceContentEditE18' urlqueryparam-resource='[[this]]'>
-              <button type="button" title="Author Resource in Form">
+              <button type="button" title="Modifica nel form">
                 <rs-icon icon-type="rounded" icon-name="edit_note" symbol="true"></rs-icon>
               </button>
             </semantic-link-container>
@@ -68,20 +68,21 @@
               </div>
               <div style="display: flex;">
                 <mp-copy-to-clipboard text='[[this]]'>
-                  <div class="rs-copy-IRI">Copy IRI</div>
+                  <div class="rs-copy-IRI">Copia IRI</div>
                 </mp-copy-to-clipboard>
-                <div class="statements">Statements</div>
+                <div class="statements">Asserzioni</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div>
+      <!-- The tabs are a direct child of .rs-resource-container (CSS grid area "tabs"), as in the person page:
+           wrapped in another div they fell into the 20px side column. -->
           <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="place-description">
             <div>
               <bs-nav bs-style="tabs">
-                <bs-nav-item event-key="place-description">Place Description</bs-nav-item>
+                <bs-nav-item event-key="place-description">Descrizione</bs-nav-item>
                 <bs-nav-item event-key="authority">Authority</bs-nav-item>
               </bs-nav>
               <bs-tab-content animation="true">
@@ -89,7 +90,7 @@
                   <div class="rs-resource-tab-container">
                     <div>
                       <hr class="rs-resource-section--headerLine">
-                      <span class="h1 rs-resource-section--header">Place Information</span>
+                      <span class="h1 rs-resource-section--header">Informazioni sul luogo</span>
                     </div>
                     <div class="rs-resource-data-table">
                       <mp-field-visualization
@@ -107,7 +108,7 @@
               </bs-tab-content>
             </div>
           </bs-tab-container>
-      </div>
+
     </div>
   </template>
 </with-types>

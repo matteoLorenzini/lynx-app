@@ -66,11 +66,6 @@
               <div class="rs-resource-header--title" style="text-transform: capitalize;">
                 <mp-label iri='[[this]]'></mp-label>
               </div>
-              [[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]
-              <div style="margin: 4px 0 8px; color: #555;">Sito: indagine stratigrafica e studio dei materiali</div>
-              [[else]][[#if (ask "ASK { { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/cultural-heritage-place/site> } UNION { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/place/site> } UNION { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? } }")]]
-              <div style="margin: 4px 0 8px; color: #555;">Sito: studio dei materiali</div>
-              [[/if]][[/if]]
               <div style="display: flex;">
                 <mp-copy-to-clipboard text='[[this]]'>
                   <div class="rs-copy-IRI">Copia IRI</div>
@@ -84,29 +79,15 @@
 
       <!-- The tabs are a direct child of .rs-resource-container (CSS grid area "tabs"), as in the person page:
            wrapped in another div they fell into the 20px side column. -->
-          <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="[[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]webgis[[else]][[#if (ask "ASK { { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/cultural-heritage-place/site> } UNION { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/place/site> } UNION { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? } }")]]materials[[else]]persons[[/if]][[/if]]">
+          <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="persons">
             <div>
               <bs-nav bs-style="tabs">
-                [[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]<bs-nav-item event-key="webgis">WebGIS di scavo</bs-nav-item>[[/if]]
-                [[#if (ask "ASK { { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/cultural-heritage-place/site> } UNION { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/place/site> } UNION { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? } }")]]<bs-nav-item event-key="materials">Materiali del sito</bs-nav-item>[[/if]]
                 <bs-nav-item event-key="persons">Persone collegate</bs-nav-item>
                 <bs-nav-item event-key="records">Ricerche collegate</bs-nav-item>
                 <bs-nav-item event-key="wikidata">Wikidata</bs-nav-item>
                 <bs-nav-item event-key="authority">Authority</bs-nav-item>
               </bs-nav>
               <bs-tab-content animation="true">
-
-                [[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]
-                <!-- WebGIS delle unità stratigrafiche dello scavo -->
-                <bs-tab-pane event-key="webgis">
-                  [[> rsp:ResourceContentSite]]
-                </bs-tab-pane>
-                [[/if]]
-                [[#if (ask "ASK { { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/cultural-heritage-place/site> } UNION { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/place/site> } UNION { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? } }")]]
-                <bs-tab-pane event-key="materials">
-                  [[> siteMaterials]]
-                </bs-tab-pane>
-                [[/if]]
 
                 <!-- Persone nate, morte o attive nel luogo (e negli altri URI dello stesso luogo, owl:sameAs) -->
                 <bs-tab-pane event-key="persons">
@@ -231,51 +212,6 @@ ORDER BY ?order'
                       </template>
                     </semantic-query>
 
-                    <semantic-table query='
-PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
-SELECT DISTINCT ?kind ?item ?order WHERE {
-  <[[this]]> (owl:sameAs|^owl:sameAs)* ?place .
-  FILTER(STRSTARTS(STR(?place), "http://www.lynx.com/resource/"))
-  {
-    ?item a crmarchaeo:A1_Excavation_Processing_Unit ; crm:P7_took_place_at ?place .
-    BIND(1 AS ?order) BIND("Attività di scavo" AS ?kind) BIND(<http://www.lynx.com/resource/structuredSearch_US> AS ?search)
-  } UNION {
-    ?item crmarchaeo:AP5i_was_partially_or_totally_removed_by/crm:P7_took_place_at ?place ;
-          a crmarchaeo:A8_Stratigraphic_Unit .
-    BIND(2 AS ?order) BIND("Unità stratigrafiche" AS ?kind) BIND(<http://www.lynx.com/resource/structuredSearch_US> AS ?search)
-  } UNION {
-    ?item a crm:E18_Physical_Thing ; crm:P53_has_former_or_current_location ?place .
-    BIND(3 AS ?order) BIND("Reperti" AS ?kind) BIND(<http://www.lynx.com/resource/structuredSearch> AS ?search)
-  } UNION {
-    ?item a crm:E22_Human-Made_Object ; crm:P2_has_type <http://www.lynx.com/resource/artwork> .
-    { ?item crm:P53_has_former_or_current_location ?place } UNION { ?item crm:P108i_was_produced_by/crm:P7_took_place_at ?place }
-    BIND(4 AS ?order) BIND("Opere d’arte" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-artwork> AS ?search)
-  } UNION {
-    ?item a crm:E78_Curated_Holding .
-    { ?item crm:P53_has_former_or_current_location ?place } UNION { ?item crm:P108i_was_produced_by/crm:P7_took_place_at ?place }
-    BIND(5 AS ?order) BIND("Unità archivistiche" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-archival> AS ?search)
-  } UNION {
-    ?item a crm:E31_Document .
-    { ?item crm:P53_has_former_or_current_location ?place } UNION { ?item crm:P67_refers_to ?place }
-    BIND(6 AS ?order) BIND("Documenti" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-document> AS ?search)
-  } UNION {
-    { ?item crm:P89_falls_within ?place } UNION { ?place crm:P89i_contains ?item }
-    FILTER(REGEX(STR(?item), "^http://www[.]lynx[.]com/resource/(place|site)/"))
-    { ?item a crm:E53_Place } UNION { ?item a crm:E27_Site }
-    BIND(7 AS ?order) BIND("Luoghi e siti contenuti" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-place> AS ?search)
-  }
-}
-ORDER BY ?order ?item'
-                      number-of-displayed-rows="20"
-                      column-configuration='[
-                        {"variableName":"kind","displayName":"Tipo"},
-                        {"variableName":"item","displayName":"Record","cellTemplate":"<semantic-link iri=&#39;{{item.value}}&#39;></semantic-link>"}
-                      ]'
-                      options='{"showFilter":true}'>
-                    </semantic-table>
                   </div>
                 </bs-tab-pane>
 
@@ -295,126 +231,7 @@ ORDER BY ?order ?item'
 </with-types>
 [[/inline]]
 
-
-
-[[!-- Manufatti associati al sito --]]
-[[#*inline "siteMaterials"]]
-<div style="padding: 8px 20px 24px;">
-  <hr class="rs-resource-section--headerLine">
-  <span class="h1 rs-resource-section--header">Materiali del Sito</span>
-  <div style="margin: 10px 0 16px;">
-    <semantic-link iri="http://www.lynx.com/resource/structuredSearch" class="btn btn-default btn-sm">Ricerca avanzata su tutti i manufatti</semantic-link>
-  </div>
-  <div class="card-container">
-    <semantic-table
-      id="site-materials-grid"
-      prefetch-labels="false"
-      query='
-        PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-        PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
-        PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-        PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
-        PREFIX rs: <http://www.researchspace.org/ontology/>
-
-        SELECT ?subject ?value ?label_type ?note ?preview ?previewStr ?previewImageStr ?previewIiif WHERE {
-          {
-               SELECT ?subject ?value
-                 (SAMPLE(?label_type_) AS ?label_type)
-                 (SAMPLE(?note_) AS ?note)
-                 (SAMPLE(?preview_) AS ?preview)
-                 (MIN(?previewFile_) AS ?previewFile) WHERE {
-                ?subject a crm:E18_Physical_Thing ;
-                   crm:P1_is_identified_by ?identifier .
-                ?subject crm:P53_has_former_or_current_location <[[this]]> .
-                ?identifier a crm:E42_Identifier ;
-                      crm:P2_has_type <http://www.lynx.com/resource/cultural-heritage-object/identifier/general-id> ;
-                      rdfs:label ?value .
-                OPTIONAL {
-                  ?subject crm:P67i_is_referred_to_by ?description .
-                  ?description a crm:E33_Linguistic_Object ;
-                   crm:P2_has_type <http://www.lynx.com/resource/description-notes> ;
-                   rdfs:label ?note_ .
-                }
-              OPTIONAL {
-                ?subject crm:P2_has_type ?type .
-                ?type a crm:E55_Type ;
-                  crm:P2_has_type <http://www.lynx.com/resource/classification> ;
-                      rdfs:label ?label_type_ .
-              }
-              OPTIONAL {
-                ?subject crm:P70i_is_documented_in ?document .
-                ?document a crm:E31_Document .
-                OPTIONAL { ?document pico:preview ?preview_ . }
-                OPTIONAL { ?preview_ rs:PX_has_file_name ?previewFileName_ . }
-                BIND(
-                  COALESCE(
-                    STR(?previewFileName_),
-                    IF(REGEX(STR(?preview_), "/resource/EX_File/", "i"), REPLACE(STR(?preview_), "^.*/EX_File/", ""), "")
-                  ) AS ?previewFile_
-                )
-              }
-            }
-            GROUP BY ?subject ?value
-          }
-
-          OPTIONAL { BIND(STRAFTER(STR(?preview), "") AS ?previewStr) }
-          BIND( IF( BOUND(?preview) && REGEX(STR(?preview), "\\.(jpg|jpeg|png|gif|webp)$", "i"), STR(?preview), "" ) AS ?previewImageStr )
-          BIND(
-            IF(BOUND(?previewFile) && STRLEN(STR(?previewFile)) > 0,
-               CONCAT("/proxy/IIIF/2/", ENCODE_FOR_URI(STR(?previewFile)), "/full/!400,280/0/default.jpg"),
-               "") AS ?previewIiif
-          )
-        }
-        ORDER BY ?value
-      '
-      tuple-template="{{> siteCardTemplate}}"
-      number-of-displayed-rows="12"
-      no-result-template='<bs-panel class="info">Nessun manufatto collegato a questo sito</bs-panel>'
-      options='{"showFilter":false,"pageSizeSelection":[6,12,24,48]}'>
-      <template id="siteCardTemplate">
-        <bs-col sm="4" style="margin-bottom: 20px;">
-          <div class="panel panel-default" style="height: 380px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; flex-direction: column;">
-            <div class="panel-body" style="flex: 1; display: flex; flex-direction: column; overflow: hidden; padding: 15px;">
-              <div style="height:140px; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">
-                {{#if previewIiif.value}}
-                  <semantic-link iri="{{subject.value}}">
-                    <img src="{{previewIiif.value}}" alt="{{value.value}}" style="max-width:100%; max-height:140px; object-fit:cover; border-radius:4px;" />
-                  </semantic-link>
-                {{else}}
-                  <img src="../assets/images/icons/rs-icons/place.svg" alt="No image" style="width:72px;height:72px;object-fit:contain;" />
-                {{/if}}
-              </div>
-
-              <h4 style="margin: 0 0 10px 0; color: #337ab7;">
-                <semantic-link iri="{{subject.value}}">{{value.value}}</semantic-link>
-              </h4>
-              
-              {{#if label_type.value}}
-              <p style="margin: 5px 0;"><strong>Tipo:</strong> <span class="label label-info">{{label_type.value}}</span></p>
-              {{/if}}
-              
-              <p style="margin: 5px 0; color: #666; font-size: 12px; flex: 1; overflow: hidden;">
-                {{#if note.value}}{{note.value}}{{else}}<em>Nessuna descrizione</em>{{/if}}
-              </p>
-              
-              <div style="margin-top: auto; padding-top: 10px;">
-                <semantic-link iri="{{subject.value}}" class="btn btn-primary btn-sm btn-block">Vedi Dettagli</semantic-link>
-              </div>
-            </div>
-          </div>
-        </bs-col>
-      </template>
-    </semantic-table>
-  </div>
-</div>
-[[/inline]]
-
-
-
-
-
-[[!-- Un solo layout per tutti i luoghi e i siti: intestazione con mappa e schede. Le schede
-     "WebGIS di scavo" (se nel luogo è avvenuto uno scavo, A1_Excavation_Processing_Unit) e
-     "Materiali del sito" (se il luogo è un sito) compaiono solo dove servono. --]]
+[[!-- Un solo layout per tutti i luoghi e i siti: intestazione con mappa e schede (Persone collegate,
+     Ricerche collegate, Wikidata, Authority). Il WebGIS di scavo è una pagina a sé
+     (structured-search-site), non una scheda del luogo. --]]
 [[> resource]]

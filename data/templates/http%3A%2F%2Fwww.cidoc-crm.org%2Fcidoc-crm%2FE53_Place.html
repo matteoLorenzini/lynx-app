@@ -66,6 +66,11 @@
               <div class="rs-resource-header--title" style="text-transform: capitalize;">
                 <mp-label iri='[[this]]'></mp-label>
               </div>
+              [[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]
+              <div style="margin: 4px 0 8px; color: #555;">Sito: indagine stratigrafica e studio dei materiali</div>
+              [[else]][[#if (ask "ASK { { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/cultural-heritage-place/site> } UNION { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/place/site> } UNION { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? } }")]]
+              <div style="margin: 4px 0 8px; color: #555;">Sito: studio dei materiali</div>
+              [[/if]][[/if]]
               <div style="display: flex;">
                 <mp-copy-to-clipboard text='[[this]]'>
                   <div class="rs-copy-IRI">Copia IRI</div>
@@ -79,15 +84,29 @@
 
       <!-- The tabs are a direct child of .rs-resource-container (CSS grid area "tabs"), as in the person page:
            wrapped in another div they fell into the 20px side column. -->
-          <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="persons">
+          <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="[[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]webgis[[else]][[#if (ask "ASK { { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/cultural-heritage-place/site> } UNION { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/place/site> } UNION { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? } }")]]materials[[else]]persons[[/if]][[/if]]">
             <div>
               <bs-nav bs-style="tabs">
+                [[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]<bs-nav-item event-key="webgis">WebGIS di scavo</bs-nav-item>[[/if]]
+                [[#if (ask "ASK { { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/cultural-heritage-place/site> } UNION { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/place/site> } UNION { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? } }")]]<bs-nav-item event-key="materials">Materiali del sito</bs-nav-item>[[/if]]
                 <bs-nav-item event-key="persons">Persone collegate</bs-nav-item>
                 <bs-nav-item event-key="records">Ricerche collegate</bs-nav-item>
                 <bs-nav-item event-key="wikidata">Wikidata</bs-nav-item>
                 <bs-nav-item event-key="authority">Authority</bs-nav-item>
               </bs-nav>
               <bs-tab-content animation="true">
+
+                [[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]
+                <!-- WebGIS delle unità stratigrafiche dello scavo -->
+                <bs-tab-pane event-key="webgis">
+                  [[> rsp:ResourceContentSite]]
+                </bs-tab-pane>
+                [[/if]]
+                [[#if (ask "ASK { { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/cultural-heritage-place/site> } UNION { ?? <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/place/site> } UNION { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? } }")]]
+                <bs-tab-pane event-key="materials">
+                  [[> siteMaterials]]
+                </bs-tab-pane>
+                [[/if]]
 
                 <!-- Persone nate, morte o attive nel luogo (e negli altri URI dello stesso luogo, owl:sameAs) -->
                 <bs-tab-pane event-key="persons">
@@ -274,13 +293,7 @@ ORDER BY ?order ?item'
 </with-types>
 [[/inline]]
 
-[[!-- Barattolo del titolo del sito --]]
-[[#*inline "siteBar"]]
-<div style="padding: 16px 20px; margin-bottom: 12px; border-bottom: 1px solid #ddd; background: #fff;">
-  <div style="font-size: 1.6rem; font-weight: 600;"><mp-label iri='[[this]]'></mp-label></div>
-  <div style="margin-top: 6px; color: #555;">[[kind]]</div>
-</div>
-[[/inline]]
+
 
 [[!-- Manufatti associati al sito --]]
 [[#*inline "siteMaterials"]]
@@ -395,67 +408,11 @@ ORDER BY ?order ?item'
 </div>
 [[/inline]]
 
-[[!-- Schede in fondo alla pagina di un sito, sotto il WebGIS: Materiali del sito | Wikidata --]]
-[[#*inline "siteTabs"]]
-<div style="padding: 8px 20px 24px;">
-  <bs-tab-container id="site-tabs" default-active-key="materials">
-    <div>
-      <bs-nav bs-style="tabs">
-        <bs-nav-item event-key="materials">Materiali del sito</bs-nav-item>
-        <bs-nav-item event-key="wikidata">Wikidata</bs-nav-item>
-      </bs-nav>
-      <bs-tab-content animation="true">
-        <bs-tab-pane event-key="materials">
-          [[> siteMaterials]]
-        </bs-tab-pane>
-        <bs-tab-pane event-key="wikidata">
-          <div style="padding-top: 16px;">
-            [[> rsp:WikidataPlace]]
-          </div>
-        </bs-tab-pane>
-      </bs-tab-content>
-    </div>
-  </bs-tab-container>
-</div>
-[[/inline]]
 
-[[!-- Authority di un sito: una riga compatta sotto la barra del titolo, per non spingere giù il WebGIS --]]
-[[#*inline "siteAuthority"]]
-<div style="padding: 4px 16px 6px;">
-  [[> rsp:AuthorityInline]]
-</div>
-[[/inline]]
 
-[[!-- Smistamento: Sito con Scavo vs Sito senza Scavo.
-     Uno scavo è un A1_Excavation_Processing_Unit avvenuto nel luogo: gli altri eventi (nascite,
-     eventi delle timeline delle persone) avvengono anche in città come Marburg, che non sono siti. --]]
-<semantic-if
-  query='ASK {
-    { <[[this]]> <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/cultural-heritage-place/site> }
-    UNION
-    { <[[this]]> <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/place/site> }
-    UNION
-    { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ;
-                  <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> <[[this]]> }
-  }'
-  then='{{> siteMap}}' else='{{> placePage}}'>
-  <template id='siteMap'>
-    <semantic-if
-      query='ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ;
-                           <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> <[[this]]> }'
-      then='{{> usSite}}' else='{{> objectSite}}'>
-      <template id='usSite'>
-        [[> siteBar kind="Indagine stratigrafica e studio dei materiali"]]
-        [[> siteAuthority]]
-        [[> rsp:ResourceContentSite]]
-        [[> siteTabs]]
-      </template>
-      <template id='objectSite'>
-        [[> siteBar kind="Studio dei materiali"]]
-        [[> siteAuthority]]
-        [[> siteTabs]]
-      </template>
-    </semantic-if>
-  </template>
-  <template id='placePage'>[[> resource]]</template>
-</semantic-if>
+
+
+[[!-- Un solo layout per tutti i luoghi e i siti: intestazione con mappa e schede. Le schede
+     "WebGIS di scavo" (se nel luogo è avvenuto uno scavo, A1_Excavation_Processing_Unit) e
+     "Materiali del sito" (se il luogo è un sito) compaiono solo dove servono. --]]
+[[> resource]]

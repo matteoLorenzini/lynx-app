@@ -79,29 +79,184 @@
 
       <!-- The tabs are a direct child of .rs-resource-container (CSS grid area "tabs"), as in the person page:
            wrapped in another div they fell into the 20px side column. -->
-          <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="place-description">
+          <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="persons">
             <div>
               <bs-nav bs-style="tabs">
-                <bs-nav-item event-key="place-description">Descrizione</bs-nav-item>
+                <bs-nav-item event-key="persons">Persone collegate</bs-nav-item>
+                <bs-nav-item event-key="records">Ricerche collegate</bs-nav-item>
                 <bs-nav-item event-key="authority">Authority</bs-nav-item>
               </bs-nav>
               <bs-tab-content animation="true">
-                <bs-tab-pane event-key="place-description">
+
+                <!-- Persone nate, morte o attive nel luogo (e negli altri URI dello stesso luogo, owl:sameAs) -->
+                <bs-tab-pane event-key="persons">
                   <div class="rs-resource-tab-container">
                     <div>
                       <hr class="rs-resource-section--headerLine">
-                      <span class="h1 rs-resource-section--header">Informazioni sul luogo</span>
+                      <span class="h1 rs-resource-section--header">Persone collegate</span>
                     </div>
-                    <div class="rs-resource-data-table">
-                      <mp-field-visualization
-                        subject='[[this]]'
-                        fields='[[fieldDefinitions fallswithin="http://www.lynx-platform.com/field/fallswithin"]]'
-                        template='{{> template}}'>
-                        <template id="template">{{> rsp:ResourceFieldBasedVisualization subject="[[this]]"}}</template>
-                      </mp-field-visualization>
-                    </div>
+                    <semantic-query query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?person ?name ?roles ?years WHERE {
+{
+SELECT ?person (SAMPLE(?ownName) AS ?name) (GROUP_CONCAT(DISTINCT ?role; separator=", ") AS ?roles)
+       (MIN(?year) AS ?first) (MAX(?year) AS ?last) WHERE {
+  <[[this]]> (owl:sameAs|^owl:sameAs)* ?place .
+  FILTER(STRSTARTS(STR(?place), "http://www.lynx.com/resource/"))
+  ?person a crm:E21_Person .
+  { ?person crm:P98i_was_born ?event . ?event crm:P7_took_place_at ?place . BIND("nascita" AS ?role) }
+  UNION { ?person crm:P100i_died_in ?event . ?event crm:P7_took_place_at ?place . BIND("morte" AS ?role) }
+  UNION {
+    { ?person crm:P11i_took_part_in ?event } UNION { ?person crm:P14i_performed ?event } UNION { ?event crm:P14_carried_out_by ?person }
+    ?event crm:P7_took_place_at ?place .
+    OPTIONAL { ?event crm:P2_has_type/rdfs:label ?eventType }
+    BIND(LCASE(STR(COALESCE(?eventType, "attività"))) AS ?role)
+  }
+  OPTIONAL { ?person rdfs:label ?ownName }
+  OPTIONAL { ?event crm:P4_has_time-span/crm:P82a_begin_of_the_begin ?begin }
+  BIND(xsd:integer(SUBSTR(STR(?begin), 1, 4)) AS ?year)
+}
+GROUP BY ?person
+}
+BIND(IF(BOUND(?first), IF(?first = ?last, STR(?first), CONCAT(STR(?first), "–", STR(?last))), "") AS ?years)
+}
+ORDER BY ?name'
+                      template='{{> personsTable}}'
+                      no-result-template='{{> noPersons}}'>
+                      <template id="personsTable">
+                        <table class="table table-condensed" style="max-width: 900px;">
+                          <thead><tr><th>Persona</th><th>Legame con il luogo</th><th>Anni</th></tr></thead>
+                          <tbody>
+                            {{#each bindings}}
+                            <tr>
+                              <td><semantic-link iri="{{person.value}}">{{#if name.value}}{{name.value}}{{else}}{{person.value}}{{/if}}</semantic-link></td>
+                              <td>{{roles.value}}</td>
+                              <td>{{years.value}}</td>
+                            </tr>
+                            {{/each}}
+                          </tbody>
+                        </table>
+                      </template>
+                      <template id="noPersons">
+                        <p style="color: #666;">Nessuna persona collegata a questo luogo.</p>
+                      </template>
+                    </semantic-query>
                   </div>
                 </bs-tab-pane>
+
+                <!-- Record di tutti i dataset legati al luogo, per tipo, con il link alla ricerca corrispondente -->
+                <bs-tab-pane event-key="records">
+                  <div class="rs-resource-tab-container">
+                    <div>
+                      <hr class="rs-resource-section--headerLine">
+                      <span class="h1 rs-resource-section--header">Ricerche collegate</span>
+                    </div>
+                    <semantic-query query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
+SELECT ?order ?kind ?search (COUNT(DISTINCT ?item) AS ?count) WHERE {
+  <[[this]]> (owl:sameAs|^owl:sameAs)* ?place .
+  FILTER(STRSTARTS(STR(?place), "http://www.lynx.com/resource/"))
+  {
+    ?item a crmarchaeo:A1_Excavation_Processing_Unit ; crm:P7_took_place_at ?place .
+    BIND(1 AS ?order) BIND("Attività di scavo" AS ?kind) BIND(<http://www.lynx.com/resource/structuredSearch_US> AS ?search)
+  } UNION {
+    ?item crmarchaeo:AP5i_was_partially_or_totally_removed_by/crm:P7_took_place_at ?place ;
+          a crmarchaeo:A8_Stratigraphic_Unit .
+    BIND(2 AS ?order) BIND("Unità stratigrafiche" AS ?kind) BIND(<http://www.lynx.com/resource/structuredSearch_US> AS ?search)
+  } UNION {
+    ?item a crm:E18_Physical_Thing ; crm:P53_has_former_or_current_location ?place .
+    BIND(3 AS ?order) BIND("Reperti" AS ?kind) BIND(<http://www.lynx.com/resource/structuredSearch> AS ?search)
+  } UNION {
+    ?item a crm:E22_Human-Made_Object ; crm:P2_has_type <http://www.lynx.com/resource/artwork> .
+    { ?item crm:P53_has_former_or_current_location ?place } UNION { ?item crm:P108i_was_produced_by/crm:P7_took_place_at ?place }
+    BIND(4 AS ?order) BIND("Opere d’arte" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-artwork> AS ?search)
+  } UNION {
+    ?item a crm:E78_Curated_Holding .
+    { ?item crm:P53_has_former_or_current_location ?place } UNION { ?item crm:P108i_was_produced_by/crm:P7_took_place_at ?place }
+    BIND(5 AS ?order) BIND("Unità archivistiche" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-archival> AS ?search)
+  } UNION {
+    ?item a crm:E31_Document .
+    { ?item crm:P53_has_former_or_current_location ?place } UNION { ?item crm:P67_refers_to ?place }
+    BIND(6 AS ?order) BIND("Documenti" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-document> AS ?search)
+  } UNION {
+    ?item crm:P89_falls_within ?place .
+    { ?item a crm:E53_Place } UNION { ?item a crm:E27_Site }
+    BIND(7 AS ?order) BIND("Luoghi e siti contenuti" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-place> AS ?search)
+  }
+}
+GROUP BY ?order ?kind ?search
+ORDER BY ?order'
+                      template='{{> recordsByKind}}'
+                      no-result-template='{{> noRecords}}'>
+                      <template id="recordsByKind">
+                        <div class="cl-filters" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; max-width: 1000px; margin: 12px 0 20px;">
+                          {{#each bindings}}
+                          <div style="border: 1px solid #cfcfcf; border-radius: 6px; background: #fff; padding: 14px;">
+                            <div style="font-size: 1.6rem; font-weight: 600; line-height: 1.1;">{{count.value}}</div>
+                            <div style="font-weight: 600; margin: 2px 0 8px;">{{kind.value}}</div>
+                            <semantic-link iri="{{search.value}}" class="btn btn-default btn-sm">Apri la ricerca</semantic-link>
+                          </div>
+                          {{/each}}
+                        </div>
+                      </template>
+                      <template id="noRecords">
+                        <p style="color: #666;">Nessun record collegato a questo luogo nelle collezioni.</p>
+                      </template>
+                    </semantic-query>
+
+                    <semantic-table query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
+SELECT DISTINCT ?kind ?item ?order WHERE {
+  <[[this]]> (owl:sameAs|^owl:sameAs)* ?place .
+  FILTER(STRSTARTS(STR(?place), "http://www.lynx.com/resource/"))
+  {
+    ?item a crmarchaeo:A1_Excavation_Processing_Unit ; crm:P7_took_place_at ?place .
+    BIND(1 AS ?order) BIND("Attività di scavo" AS ?kind) BIND(<http://www.lynx.com/resource/structuredSearch_US> AS ?search)
+  } UNION {
+    ?item crmarchaeo:AP5i_was_partially_or_totally_removed_by/crm:P7_took_place_at ?place ;
+          a crmarchaeo:A8_Stratigraphic_Unit .
+    BIND(2 AS ?order) BIND("Unità stratigrafiche" AS ?kind) BIND(<http://www.lynx.com/resource/structuredSearch_US> AS ?search)
+  } UNION {
+    ?item a crm:E18_Physical_Thing ; crm:P53_has_former_or_current_location ?place .
+    BIND(3 AS ?order) BIND("Reperti" AS ?kind) BIND(<http://www.lynx.com/resource/structuredSearch> AS ?search)
+  } UNION {
+    ?item a crm:E22_Human-Made_Object ; crm:P2_has_type <http://www.lynx.com/resource/artwork> .
+    { ?item crm:P53_has_former_or_current_location ?place } UNION { ?item crm:P108i_was_produced_by/crm:P7_took_place_at ?place }
+    BIND(4 AS ?order) BIND("Opere d’arte" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-artwork> AS ?search)
+  } UNION {
+    ?item a crm:E78_Curated_Holding .
+    { ?item crm:P53_has_former_or_current_location ?place } UNION { ?item crm:P108i_was_produced_by/crm:P7_took_place_at ?place }
+    BIND(5 AS ?order) BIND("Unità archivistiche" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-archival> AS ?search)
+  } UNION {
+    ?item a crm:E31_Document .
+    { ?item crm:P53_has_former_or_current_location ?place } UNION { ?item crm:P67_refers_to ?place }
+    BIND(6 AS ?order) BIND("Documenti" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-document> AS ?search)
+  } UNION {
+    ?item crm:P89_falls_within ?place .
+    { ?item a crm:E53_Place } UNION { ?item a crm:E27_Site }
+    BIND(7 AS ?order) BIND("Luoghi e siti contenuti" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-place> AS ?search)
+  }
+}
+ORDER BY ?order ?item'
+                      number-of-displayed-rows="20"
+                      column-configuration='[
+                        {"variableName":"kind","displayName":"Tipo"},
+                        {"variableName":"item","displayName":"Record","cellTemplate":"<semantic-link iri=&#39;{{item.value}}&#39;></semantic-link>"}
+                      ]'
+                      options='{"showFilter":true}'>
+                    </semantic-table>
+                  </div>
+                </bs-tab-pane>
+
                 <bs-tab-pane event-key="authority">
                   [[> rsp:AuthorityPanelPlace]]
                 </bs-tab-pane>

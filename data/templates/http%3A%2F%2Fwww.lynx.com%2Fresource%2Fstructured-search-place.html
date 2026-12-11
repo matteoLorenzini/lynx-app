@@ -1,15 +1,24 @@
+<!-- Ricerca luoghi: luoghi geografici (place/...) e siti (site/...) di tutti i dataset.
+     Le aree di scavo, gli scaffali, le cassette e le cartiere sono E53 locali e restano fuori:
+     i siti archeologici con le loro aree hanno la ricerca structured-search-site (WebGIS). -->
+
 <semantic-search
   search-profile='{
     "categories": [
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
-        "label": "Area of investigation",
+        "label": "Luogo",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
       },
       {
-        "iri": "<http://www.cidoc-crm.org/cidoc-crm/E27_Site>",
-        "label": "Site",
-        "thumbnail": "../assets/images/icons/rs-icons/place.svg"
+        "iri": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>",
+        "label": "Tipo di luogo",
+        "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
+      },
+      {
+        "iri": "<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
+        "label": "Persona",
+        "thumbnail": "../assets/images/icons/rs-icons/person.svg"
       },
       {
         "iri": "<http://www.lynx.com/resource/authority-source>",
@@ -19,10 +28,22 @@
     ],
     "relations": [
       {
-        "iri": "<http://www.lynx.com/resource/field/contains_site>",
-        "label": "Contains Site",
+        "iri": "<http://www.lynx.com/resource/field/place_type>",
+        "label": "Tipo di luogo",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E27_Site>"
+        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
+      },
+      {
+        "iri": "<http://www.lynx.com/resource/field/place_falls_within>",
+        "label": "Si trova in",
+        "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
+        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
+      },
+      {
+        "iri": "<http://www.lynx.com/resource/field/place_person>",
+        "label": "Persona collegata",
+        "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
+        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E21_Person>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/place_authority>",
@@ -33,25 +54,38 @@
     ]
   }'
   relations='{
+    "<http://www.lynx.com/resource/field/place_type>": [{
+      "kind": "resource",
+      "queryPattern": "{ $subject a crm:E53_Place ; crm:P2_has_type ?__value__ . }"
+    }],
+    "<http://www.lynx.com/resource/field/place_falls_within>": [{
+      "kind": "resource",
+      "queryPattern": "{ $subject a crm:E53_Place ; crm:P89_falls_within ?__value__ . }"
+    }],
+    "<http://www.lynx.com/resource/field/place_person>": [{
+      "kind": "resource",
+      "queryPattern": "{ $subject a crm:E53_Place . ?__value__ a crm:E21_Person . { ?__value__ crm:P98i_was_born/crm:P7_took_place_at $subject } UNION { ?__value__ crm:P100i_died_in/crm:P7_took_place_at $subject } UNION { ?__value__ crm:P11i_took_part_in/crm:P7_took_place_at $subject } UNION { ?__value__ crm:P14i_performed/crm:P7_took_place_at $subject } }"
+    }],
     "<http://www.lynx.com/resource/field/place_authority>": [{
       "kind": "resource",
-      "queryPattern": "{ { $subject a crm:E53_Place ; crm:P1_is_identified_by ?authorityId . ?authorityId crm:P2_has_type ?__value__ . VALUES ?__value__ { <http://www.lynx.com/resource/wikidata> <http://www.lynx.com/resource/geonames> <http://www.lynx.com/resource/tgn> <http://www.lynx.com/resource/gnd> } } UNION { $subject a crm:E53_Place . FILTER NOT EXISTS { $subject <http://www.w3.org/2002/07/owl#sameAs> ?anyAuthority } FILTER(REGEX(STR($subject), \"^http://www[.]lynx[.]com/resource/(place|site)/\")) BIND(<http://www.lynx.com/resource/authority/none> AS ?__value__) } }"
-    }],
-    "<http://www.lynx.com/resource/field/contains_site>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/cultural-heritage-place> ; ^crm:P89_falls_within ?__value__ . ?__value__ a crm:E27_Site .}"
+      "queryPattern": "{ { $subject a crm:E53_Place ; crm:P1_is_identified_by ?authorityId . ?authorityId crm:P2_has_type ?__value__ . VALUES ?__value__ { <http://www.lynx.com/resource/wikidata> <http://www.lynx.com/resource/geonames> <http://www.lynx.com/resource/tgn> <http://www.lynx.com/resource/gnd> } } UNION { $subject a crm:E53_Place . FILTER NOT EXISTS { $subject <http://www.w3.org/2002/07/owl#sameAs> ?anyAuthority } BIND(<http://www.lynx.com/resource/authority/none> AS ?__value__) } }"
     }]
   }'
   >
   <semantic-search-query-keyword domain='<http://www.cidoc-crm.org/cidoc-crm/E53_Place>' query='
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
     SELECT DISTINCT ?subject
     WHERE {
-      ?subject a crm:E53_Place ;
-               crm:P2_has_type <http://www.lynx.com/resource/cultural-heritage-place> ;
-               rdfs:label ?label .
+      ?subject a crm:E53_Place .
+      FILTER(REGEX(STR(?subject), "^http://www[.]lynx[.]com/resource/(place|site)/"))
+      { ?subject rdfs:label ?label }
+      UNION
+      { ?subject crm:P1_is_identified_by/(skos:prefLabel|rdfs:label) ?label }
+      UNION
+      { ?subject crm:P89_falls_within/rdfs:label ?label }
       FILTER REGEX(STR(?label), ?__token__, "i")
     }
   ' default-query='
@@ -59,45 +93,164 @@
 
     SELECT DISTINCT ?subject
     WHERE {
-      ?subject a crm:E53_Place ;
-               crm:P2_has_type <http://www.lynx.com/resource/cultural-heritage-place> .
+      ?subject a crm:E53_Place .
+      FILTER(REGEX(STR(?subject), "^http://www[.]lynx[.]com/resource/(place|site)/"))
     }
   ' debounce=500></semantic-search-query-keyword>
 
   <div data-flex-layout="row stretch-stretch">
-    <div data-flex-self="size-1of3" style="flex: 0 0 260px; max-height: 80vh; overflow-y: auto;">
+    <div data-flex-self="size-1of4" style="flex: 0 0 260px; max-height: 80vh; overflow-y: auto;">
       <semantic-search-facet></semantic-search-facet>
     </div>
 
     <semantic-search-result-holder>
       <div data-flex-self="md-full">
-        <semantic-search-result id='map-result-wrapper'>
-          <div style='height: 70vh; min-height: 480px;'>
-            <semantic-map id='map-result' query='
-            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-            PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
-
-            SELECT DISTINCT (CONCAT("Point(", STR(?coords), ")") AS ?wkt) ?label ?subject WHERE {
-              {
-                ?subject crm:P168_place_is_defined_by ?literal .
-                ?literal rdfs:label ?coords .
-              }
-              UNION
-              {
-                ?site crm:P89_falls_within ?subject ;
-                      crm:P168_place_is_defined_by ?siteLiteral .
-                ?siteLiteral rdfs:label ?coords .
-              }
-              OPTIONAL { ?subject rdfs:label ?areaLabel }
-              BIND(COALESCE(?areaLabel, STR(?subject)) AS ?label)
-            }
-            ' tuple-template='{{> template }}'>
-              <template id='template'>
-                <semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link>
-              </template>
-            </semantic-map>
-          </div>
+        <semantic-search-result id='result-count'>
+          <mp-sparql-result-counts id='query-count' query="SELECT DISTINCT * {}" template='{{#if hasLimit}} <bs-alert bs-style="warning">Mostrati {{numberOfResults}} di {{totalNumberOfResults}} risultati. <strong>Restringi la ricerca.</strong></bs-alert>{{else}}<span> {{numberOfResults}} risultati </span>{{/if}}'>
+          </mp-sparql-result-counts>
         </semantic-search-result>
+
+        <bs-tabs unmount-on-exit=true id='search-results' animation=false>
+          <bs-tab event-key="1" title="Mappa">
+            <semantic-search-result id='map-result-wrapper'>
+              <div style='height: 65vh; min-height: 440px;'>
+                <semantic-map id='map-result' query='
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+SELECT ?subject ?label ?wkt WHERE {
+  {
+    SELECT ?subject (SAMPLE(?ownLabel) AS ?label) (SAMPLE(?point) AS ?wkt) WHERE {
+      ?subject a crm:E53_Place ;
+               crm:P168_place_is_defined_by ?coordinates .
+      FILTER(REGEX(STR(?subject), "^http://www[.]lynx[.]com/resource/(place|site)/"))
+      OPTIONAL { ?subject rdfs:label ?ownLabel }
+      BIND(STR(?coordinates) AS ?text)
+      BIND(IF(REGEX(?text, "^ *POINT", "i"), ?text,
+              REPLACE(?text, "^ *(-?[0-9.]+) *[,;] *(-?[0-9.]+) *$", "Point($2 $1)")) AS ?point)
+    }
+    GROUP BY ?subject
+  }
+}
+                ' tuple-template='{{> mapTemplate}}'>
+                  <template id='mapTemplate'>
+                    <semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link>
+                  </template>
+                </semantic-map>
+              </div>
+            </semantic-search-result>
+          </bs-tab>
+
+          <bs-tab event-key="2" title="Griglia">
+            <semantic-search-result id='grid-result'>
+              <div class="card-container">
+                <semantic-table id="grid-table" prefetch-labels="false" query='
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+SELECT ?subject ?label ?kind ?within ?persons ?authority ?coordinates WHERE {
+  {
+    SELECT ?subject (SAMPLE(?ownLabel) AS ?label)
+           (GROUP_CONCAT(DISTINCT ?typeLabel; separator=", ") AS ?kind)
+           (GROUP_CONCAT(DISTINCT ?withinLabel; separator=", ") AS ?within)
+           (COUNT(DISTINCT ?person) AS ?persons)
+           (GROUP_CONCAT(DISTINCT ?authorityLabel; separator=", ") AS ?authority)
+           (SAMPLE(?point) AS ?coordinates) WHERE {
+      ?subject a crm:E53_Place .
+      FILTER(REGEX(STR(?subject), "^http://www[.]lynx[.]com/resource/(place|site)/"))
+      OPTIONAL { ?subject rdfs:label ?ownLabel }
+      OPTIONAL { ?subject crm:P2_has_type/rdfs:label ?typeLabel }
+      OPTIONAL { ?subject crm:P89_falls_within/rdfs:label ?withinLabel }
+      OPTIONAL { ?subject crm:P168_place_is_defined_by ?point }
+      OPTIONAL {
+        { ?person crm:P98i_was_born/crm:P7_took_place_at ?subject }
+        UNION { ?person crm:P100i_died_in/crm:P7_took_place_at ?subject }
+        UNION { ?person crm:P11i_took_part_in/crm:P7_took_place_at ?subject }
+        UNION { ?person crm:P14i_performed/crm:P7_took_place_at ?subject }
+      }
+      OPTIONAL {
+        ?subject crm:P1_is_identified_by/crm:P2_has_type ?authorityType .
+        VALUES ?authorityType { <http://www.lynx.com/resource/wikidata> <http://www.lynx.com/resource/geonames> <http://www.lynx.com/resource/tgn> }
+        ?authorityType rdfs:label ?authorityLabel .
+      }
+    }
+    GROUP BY ?subject
+  }
+}
+ORDER BY ?label
+                ' tuple-template="{{> cardTemplate}}" number-of-displayed-rows="12"
+                  no-result-template='<bs-panel class="info">Nessun risultato</bs-panel>'
+                  options='{"showFilter":false,"pageSizeSelection":[6,12,24,48]}'>
+                  <template id="cardTemplate">
+                    <bs-col sm="4" style="margin-bottom: 20px;">
+                      <div class="panel panel-default" style="box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <div class="panel-body">
+                          <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+                            <img src="../assets/images/icons/rs-icons/place.svg" alt="Luogo" style="width: 40px; height: 40px;" />
+                            <h4 style="margin: 0;"><semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link></h4>
+                          </div>
+                          {{#if kind.value}}<p style="margin: 5px 0;"><strong>Tipo:</strong> {{kind.value}}</p>{{/if}}
+                          {{#if within.value}}<p style="margin: 5px 0;"><strong>Si trova in:</strong> {{within.value}}</p>{{/if}}
+                          {{#if persons.value}}<p style="margin: 5px 0;"><strong>Persone collegate:</strong> {{persons.value}}</p>{{/if}}
+                          <p style="margin: 5px 0;">
+                            {{#if coordinates.value}}<span class="label label-default">con coordinate</span>{{/if}}
+                            {{#if authority.value}}<span class="label label-info">{{authority.value}}</span>{{/if}}
+                          </p>
+                        </div>
+                      </div>
+                    </bs-col>
+                  </template>
+                </semantic-table>
+              </div>
+            </semantic-search-result>
+          </bs-tab>
+
+          <bs-tab event-key="3" title="Tabella">
+            <semantic-search-result id='table-result-wrapper'>
+              <semantic-table id='table-result' query='
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+SELECT ?subject ?kind ?within ?persons ?authority ?coordinates WHERE {
+  {
+    SELECT ?subject
+           (GROUP_CONCAT(DISTINCT ?typeLabel; separator=", ") AS ?kind)
+           (GROUP_CONCAT(DISTINCT ?withinLabel; separator=", ") AS ?within)
+           (COUNT(DISTINCT ?person) AS ?persons)
+           (GROUP_CONCAT(DISTINCT ?authorityLabel; separator=", ") AS ?authority)
+           (SAMPLE(STR(?point)) AS ?coordinates) WHERE {
+      ?subject a crm:E53_Place .
+      FILTER(REGEX(STR(?subject), "^http://www[.]lynx[.]com/resource/(place|site)/"))
+      OPTIONAL { ?subject crm:P2_has_type/rdfs:label ?typeLabel }
+      OPTIONAL { ?subject crm:P89_falls_within/rdfs:label ?withinLabel }
+      OPTIONAL { ?subject crm:P168_place_is_defined_by ?point }
+      OPTIONAL {
+        { ?person crm:P98i_was_born/crm:P7_took_place_at ?subject }
+        UNION { ?person crm:P100i_died_in/crm:P7_took_place_at ?subject }
+        UNION { ?person crm:P11i_took_part_in/crm:P7_took_place_at ?subject }
+        UNION { ?person crm:P14i_performed/crm:P7_took_place_at ?subject }
+      }
+      OPTIONAL {
+        ?subject crm:P1_is_identified_by/crm:P2_has_type ?authorityType .
+        VALUES ?authorityType { <http://www.lynx.com/resource/wikidata> <http://www.lynx.com/resource/geonames> <http://www.lynx.com/resource/tgn> }
+        ?authorityType rdfs:label ?authorityLabel .
+      }
+    }
+    GROUP BY ?subject
+  }
+}
+              ' number-of-displayed-rows="25"
+                no-result-template='<bs-panel class="info">Nessun risultato</bs-panel>'
+                column-configuration='[
+                  {"variableName":"subject","displayName":"Luogo","cellTemplate":"<semantic-link iri=&#39;{{subject.value}}&#39;></semantic-link>"},
+                  {"variableName":"kind","displayName":"Tipo"},
+                  {"variableName":"within","displayName":"Si trova in"},
+                  {"variableName":"persons","displayName":"Persone collegate"},
+                  {"variableName":"authority","displayName":"Authority"},
+                  {"variableName":"coordinates","displayName":"Coordinate"}
+                ]'
+                options='{"showFilter":false}'>
+              </semantic-table>
+            </semantic-search-result>
+          </bs-tab>
+        </bs-tabs>
       </div>
     </semantic-search-result-holder>
   </div>

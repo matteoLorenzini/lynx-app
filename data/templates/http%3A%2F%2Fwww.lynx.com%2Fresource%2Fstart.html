@@ -19,13 +19,15 @@
   #t-arte:checked ~ .cl-boxes label[for="t-arte"],
   #t-arc:checked ~ .cl-boxes label[for="t-arc"],
   #t-foto:checked ~ .cl-boxes label[for="t-foto"],
-  #t-pers:checked ~ .cl-boxes label[for="t-pers"] { border-color:#1a4e8a; background:#eef4fb; }
+  #t-pers:checked ~ .cl-boxes label[for="t-pers"],
+  #t-luo:checked ~ .cl-boxes label[for="t-luo"] { border-color:#1a4e8a; background:#eef4fb; }
 
   #t-arch:focus-visible ~ .cl-boxes label[for="t-arch"],
   #t-arte:focus-visible ~ .cl-boxes label[for="t-arte"],
   #t-arc:focus-visible ~ .cl-boxes label[for="t-arc"],
   #t-foto:focus-visible ~ .cl-boxes label[for="t-foto"],
-  #t-pers:focus-visible ~ .cl-boxes label[for="t-pers"] { outline:3px solid #1a4e8a; outline-offset:2px; }
+  #t-pers:focus-visible ~ .cl-boxes label[for="t-pers"],
+  #t-luo:focus-visible ~ .cl-boxes label[for="t-luo"] { outline:3px solid #1a4e8a; outline-offset:2px; }
 
   /* ---- pannelli dei filtri ---- */
   .cl-panel { display:none; margin-top:18px; padding:20px; border:1px solid #d8d8d8; border-radius:8px; background:#fafafa; }
@@ -33,7 +35,8 @@
   #t-arte:checked ~ .cl-panels #p-arte,
   #t-arc:checked ~ .cl-panels #p-arc,
   #t-foto:checked ~ .cl-panels #p-foto,
-  #t-pers:checked ~ .cl-panels #p-pers { display:block; }
+  #t-pers:checked ~ .cl-panels #p-pers,
+  #t-luo:checked ~ .cl-panels #p-luo { display:block; }
   .cl-panel h3 { margin:0 0 4px; font-size:1.15rem; }
   .cl-panel .cl-hint { margin:0 0 14px; color:#555; }
 
@@ -139,6 +142,7 @@
   <input class="cl-radio" type="radio" name="cl-theme" id="t-arc" aria-label="Archivi">
   <input class="cl-radio" type="radio" name="cl-theme" id="t-foto" aria-label="Fotografia">
   <input class="cl-radio" type="radio" name="cl-theme" id="t-pers" aria-label="Persone">
+  <input class="cl-radio" type="radio" name="cl-theme" id="t-luo" aria-label="Luoghi">
 
   <div class="cl-boxes">
     <label class="cl-box" for="t-arch">
@@ -160,6 +164,10 @@
     <label class="cl-box" for="t-pers">
       <span class="cl-box-title">Persone</span>
       <span class="cl-box-desc">Persone ed enti collegati alle collezioni.</span>
+    </label>
+    <label class="cl-box" for="t-luo">
+      <span class="cl-box-title">Luoghi</span>
+      <span class="cl-box-desc">Città, siti e località, con mappa e authority.</span>
     </label>
   </div>
 
@@ -292,6 +300,47 @@
                GROUP BY ?ord ?name ?desc ?link
                ORDER BY ?ord'
         template='<div class="cl-filters">{{#each bindings}}<div class="cl-filter"><semantic-link iri="{{link.value}}"><span class="cl-f-num">{{num.value}}</span><span class="cl-f-name">{{name.value}}</span><span class="cl-f-desc">{{desc.value}}</span></semantic-link></div>{{/each}}<div class="cl-filter cl-soon"><span class="cl-f-name">Enti</span><span class="cl-f-desc">In arrivo</span></div><div class="cl-filter cl-soon"><span class="cl-f-name">Archivi personali</span><span class="cl-f-desc">In arrivo</span></div></div>'
+      ></semantic-query>
+    </section>
+
+    <!-- ---- Luoghi ---- -->
+    <section class="cl-panel" id="p-luo">
+      <h3>Luoghi</h3>
+      <p class="cl-hint">Scegli che cosa vuoi cercare.</p>
+
+      <!-- Luoghi geografici e siti di tutti i dataset (place/..., site/...): le aree di scavo restano nel WebGIS -->
+      <semantic-query
+        query='PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+               PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+               SELECT ?ord ?name ?desc ?link (COUNT(DISTINCT ?r) AS ?num) WHERE {
+                 {
+                   ?r a crm:E53_Place .
+                   FILTER(REGEX(STR(?r), "^http://www[.]lynx[.]com/resource/(place|site)/"))
+                   BIND(1 AS ?ord)
+                   BIND("Luoghi" AS ?name)
+                   BIND("Città, siti e località: mappa, tipo, persone collegate" AS ?desc)
+                   BIND(<http://www.lynx.com/resource/structured-search-place> AS ?link)
+                 } UNION {
+                   ?r a crm:E53_Place ;
+                      owl:sameAs ?authority .
+                   FILTER(REGEX(STR(?r), "^http://www[.]lynx[.]com/resource/(place|site)/"))
+                   FILTER(STRSTARTS(STR(?authority), "http://www.wikidata.org/"))
+                   BIND(2 AS ?ord)
+                   BIND("Con authority" AS ?name)
+                   BIND("Luoghi collegati a Wikidata, GeoNames e TGN" AS ?desc)
+                   BIND(<http://www.lynx.com/resource/structured-search-place> AS ?link)
+                 } UNION {
+                   { ?r a crm:E27_Site } UNION { ?r a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/cultural-heritage-place/site> }
+                   BIND(3 AS ?ord)
+                   BIND("WebGIS Siti Archeologici" AS ?name)
+                   BIND("Siti di scavo e aree di indagine sulla mappa" AS ?desc)
+                   BIND(<http://www.lynx.com/resource/structured-search-site> AS ?link)
+                 }
+               }
+               GROUP BY ?ord ?name ?desc ?link
+               ORDER BY ?ord'
+        template='<div class="cl-filters">{{#each bindings}}<div class="cl-filter"><semantic-link iri="{{link.value}}"><span class="cl-f-num">{{num.value}}</span><span class="cl-f-name">{{name.value}}</span><span class="cl-f-desc">{{desc.value}}</span></semantic-link></div>{{/each}}</div>'
       ></semantic-query>
     </section>
 

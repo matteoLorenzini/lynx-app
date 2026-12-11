@@ -251,27 +251,74 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
             </bs-tab-pane>
             <bs-tab-pane event-key="timeline">
               <div class="rs-resource-tab-container">
-                <!-- Chronological list built on the same paths as the timeline_* fields -->
+                <!-- Dynamic timeline: everything the graph knows about the person, from every dataset, plus
+                     the dated statements of its Wikidata item (education, work, positions, awards, memberships).
+                     The same person with other local URIs (owl:sameAs of lynx reconcile) is followed too.
+                     Wikidata is read with SERVICE SILENT: if it does not answer, only the local events show. -->
                 <semantic-query query='
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
 
-SELECT ?event ?label ?typeLabel ?date ?begin ?placeLabel ?work ?workLabel WHERE {
-  BIND(<[[this]]> AS ?subject)
-  { ?subject crm:P11i_took_part_in ?event . }
-  UNION
-  { ?subject crm:P14i_performed ?event . }
-  ?event rdfs:label ?label .
-  OPTIONAL { ?event crm:P2_has_type ?type . ?type rdfs:label ?typeLabel . }
-  OPTIONAL {
-    ?event crm:P4_has_time-span ?ts .
-    OPTIONAL { ?ts rdfs:label ?date . }
-    OPTIONAL { ?ts crm:P82a_begin_of_the_begin ?begin . }
+SELECT DISTINCT ?year ?dateText ?kind ?label ?link ?external ?placeLabel ?source WHERE {
+  {
+    <[[this]]> (owl:sameAs|^owl:sameAs)* ?person .
+    FILTER(STRSTARTS(STR(?person), "http://www.lynx.com/resource/"))
+    {
+      ?person crm:P98i_was_born ?event . BIND("Nascita" AS ?kind) BIND(?event AS ?link)
+    } UNION {
+      ?person crm:P100i_died_in ?event . BIND("Morte" AS ?kind) BIND(?event AS ?link)
+    } UNION {
+      { ?person crm:P11i_took_part_in ?event } UNION { ?person crm:P14i_performed ?event }
+      FILTER NOT EXISTS { ?made crm:P108i_was_produced_by ?event }
+      OPTIONAL { ?event crm:P2_has_type/rdfs:label ?typeLabel }
+      BIND(COALESCE(STR(?typeLabel), "Evento") AS ?kind) BIND(?event AS ?link)
+    } UNION {
+      ?event crm:P14_carried_out_by ?person .
+      ?link crm:P108i_was_produced_by ?event .
+      BIND("Opera" AS ?kind)
+    }
+    OPTIONAL { ?link rdfs:label ?ownLabel }
+    OPTIONAL { ?event crm:P4_has_time-span ?eventSpan }
+    OPTIONAL { ?event crm:P10_falls_within/crm:P4_has_time-span ?periodSpan }
+    BIND(COALESCE(?eventSpan, ?periodSpan) AS ?span)
+    OPTIONAL { ?span crm:P82a_begin_of_the_begin ?begin }
+    OPTIONAL { ?span rdfs:label ?spanLabel }
+    OPTIONAL { ?event crm:P7_took_place_at/rdfs:label ?placeLabel }
+    BIND(STR(COALESCE(?ownLabel, ?kind)) AS ?label)
+    BIND(COALESCE(STR(?spanLabel), IF(BOUND(?begin), SUBSTR(STR(?begin), 1, 10), "")) AS ?dateText)
+    BIND(COALESCE(YEAR(?begin), IF(REGEX(?dateText, "^-?[0-9]{3,4}"), xsd:integer(REPLACE(?dateText, "^(-?[0-9]{3,4}).*$", "$1")), ?none)) AS ?year)
+    BIND("Catalogo" AS ?source)
   }
-  OPTIONAL { ?event crm:P7_took_place_at ?place . OPTIONAL { ?place rdfs:label ?placeLabel . } }
-  OPTIONAL { ?event crm:P94_has_created ?work . ?work rdfs:label ?workLabel . }
+  UNION
+  {
+    <[[this]]> owl:sameAs ?wd .
+    FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+    SERVICE SILENT <https://query.wikidata.org/sparql> {
+      { ?wd p:P69 ?st . ?st ps:P69 ?value . BIND("Formazione" AS ?kind) }
+      UNION { ?wd p:P108 ?st . ?st ps:P108 ?value . BIND("Lavoro" AS ?kind) }
+      UNION { ?wd p:P39 ?st . ?st ps:P39 ?value . BIND("Incarico" AS ?kind) }
+      UNION { ?wd p:P166 ?st . ?st ps:P166 ?value . BIND("Premio" AS ?kind) }
+      UNION { ?wd p:P463 ?st . ?st ps:P463 ?value . BIND("Membro di" AS ?kind) }
+      OPTIONAL { ?st pq:P580 ?start }
+      OPTIONAL { ?st pq:P582 ?end }
+      OPTIONAL { ?st pq:P585 ?when }
+      OPTIONAL { ?value rdfs:label ?labelIt . FILTER(LANG(?labelIt) = "it") }
+      OPTIONAL { ?value rdfs:label ?labelEn . FILTER(LANG(?labelEn) = "en") }
+    }
+    BIND(COALESCE(?start, ?when) AS ?from)
+    BIND(YEAR(?from) AS ?year)
+    BIND(IF(BOUND(?end), CONCAT(COALESCE(STR(?year), "?"), "–", STR(YEAR(?end))), COALESCE(STR(?year), "")) AS ?dateText)
+    BIND(STR(COALESCE(?labelIt, ?labelEn, ?value)) AS ?label)
+    BIND(CONCAT("https://www.wikidata.org/wiki/", STRAFTER(STR(?value), "/entity/")) AS ?external)
+    BIND("Wikidata" AS ?source)
+  }
 }
-ORDER BY (!BOUND(?begin)) ?begin ?label'
+ORDER BY (!BOUND(?year)) ?year ?kind ?label'
                   template='{{> timelineList}}'
                   no-result-template='{{> noTimeline}}'>
                   <template id="timelineList">
@@ -279,15 +326,16 @@ ORDER BY (!BOUND(?begin)) ?begin ?label'
                       {{#each bindings}}
                         <div style="margin-bottom:14px;">
                           <div style="font-size:0.8rem; color:#666;">
-                            {{#if date.value}}{{date.value}}{{else}}Undated{{/if}}
-                            {{#if typeLabel.value}} · {{typeLabel.value}}{{/if}}
+                            {{#if dateText.value}}{{dateText.value}}{{else}}Senza data{{/if}}
+                            · {{kind.value}}
                             {{#if placeLabel.value}} · {{placeLabel.value}}{{/if}}
+                            <span style="margin-left:6px; padding:0 6px; border-radius:8px; background:#eef2f7; font-size:0.7rem;">{{source.value}}</span>
                           </div>
                           <div>
-                            {{#if work.value}}
-                              <semantic-link iri="{{work.value}}">{{workLabel.value}}</semantic-link>
+                            {{#if external.value}}
+                              <a href="{{external.value}}" target="_blank" rel="noopener">{{label.value}}</a>
                             {{else}}
-                              <semantic-link iri="{{event.value}}">{{label.value}}</semantic-link>
+                              <semantic-link iri="{{link.value}}">{{label.value}}</semantic-link>
                             {{/if}}
                           </div>
                         </div>
@@ -295,7 +343,7 @@ ORDER BY (!BOUND(?begin)) ?begin ?label'
                     </div>
                   </template>
                   <template id="noTimeline">
-                    <div style="font-size:0.9rem; color:#666; padding:12px 0;">No timeline events available for this person.</div>
+                    <div style="font-size:0.9rem; color:#666; padding:12px 0;">Nessun evento datato per questa persona.</div>
                   </template>
                 </semantic-query>
               </div>

@@ -1,0 +1,29 @@
+[[!-- Compact authority links on one line (owl:sameAs of lynx reconcile), for page headers such as the
+     site pages, where the full rsp:AuthorityPanelPlace would push the WebGIS down. --]]
+<semantic-query query='PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?source ?id ?href WHERE {
+  <[[this]]> owl:sameAs ?link .
+  VALUES (?prefix ?source ?order) {
+    ("http://www.wikidata.org/entity/" "Wikidata" 1)
+    ("https://d-nb.info/gnd/" "GND" 2)
+    ("http://viaf.org/viaf/" "VIAF" 3)
+    ("http://vocab.getty.edu/ulan/" "ULAN" 4)
+    ("http://vocab.getty.edu/tgn/" "TGN" 5)
+    ("https://sws.geonames.org/" "GeoNames" 6)
+  }
+  FILTER(STRSTARTS(STR(?link), ?prefix))
+  BIND(REPLACE(STRAFTER(STR(?link), ?prefix), "/$", "") AS ?id)
+  BIND(IF(?order = 1, CONCAT("https://www.wikidata.org/wiki/", ?id), STR(?link)) AS ?href)
+}
+ORDER BY ?order'
+  template='{{> authorityInline}}'>
+  <template id="authorityInline">
+    <span style="font-size: 0.85rem; color: #555;">
+      Authority:
+      {{#each bindings}}
+        <a href="{{href.value}}" target="_blank" rel="noopener"
+           style="display: inline-block; margin: 0 4px; padding: 1px 8px; border: 1px solid #c9d3e0; border-radius: 10px; background: #eef2f7; color: #1a4e8a; text-decoration: none;">{{source.value}} {{id.value}}</a>
+      {{/each}}
+    </span>
+  </template>
+</semantic-query>

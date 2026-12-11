@@ -241,19 +241,23 @@
 </div>
 [[/inline]]
 
-[[!-- Smistamento: Sito con Scavo vs Sito senza Scavo --]]
+[[!-- Smistamento: Sito con Scavo vs Sito senza Scavo.
+     Uno scavo è un A1_Excavation_Processing_Unit avvenuto nel luogo: gli altri eventi (nascite,
+     eventi delle timeline delle persone) avvengono anche in città come Marburg, che non sono siti. --]]
 <semantic-if
   query='ASK {
     { <[[this]]> <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/cultural-heritage-place/site> }
     UNION
     { <[[this]]> <http://www.cidoc-crm.org/cidoc-crm/P2_has_type> <http://www.lynx.com/resource/place/site> }
     UNION
-    { ?excavation <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> <[[this]]> }
+    { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ;
+                  <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> <[[this]]> }
   }'
   then='{{> siteMap}}' else='{{> placePage}}'>
   <template id='siteMap'>
     <semantic-if
-      query='ASK { ?excavation <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> <[[this]]> }'
+      query='ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ;
+                           <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> <[[this]]> }'
       then='{{> usSite}}' else='{{> objectSite}}'>
       <template id='usSite'>
         [[> siteBar kind="Indagine stratigrafica e studio dei materiali"]]

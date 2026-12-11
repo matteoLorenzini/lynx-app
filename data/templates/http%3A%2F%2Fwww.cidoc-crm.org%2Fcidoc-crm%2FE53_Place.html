@@ -82,6 +82,7 @@
             <div>
               <bs-nav bs-style="tabs">
                 <bs-nav-item event-key="place-description">Place Description</bs-nav-item>
+                <bs-nav-item event-key="authority">Authority</bs-nav-item>
               </bs-nav>
               <bs-tab-content animation="true">
                 <bs-tab-pane event-key="place-description">
@@ -99,6 +100,9 @@
                       </mp-field-visualization>
                     </div>
                   </div>
+                </bs-tab-pane>
+                <bs-tab-pane event-key="authority">
+                  [[> rsp:AuthorityPanelPlace]]
                 </bs-tab-pane>
               </bs-tab-content>
             </div>
@@ -230,6 +234,13 @@
 </div>
 [[/inline]]
 
+[[!-- Authority di un sito (owl:sameAs di lynx reconcile), sotto la barra del titolo --]]
+[[#*inline "siteAuthority"]]
+<div style="padding: 0 20px 8px;">
+  [[> rsp:AuthorityPanelPlace]]
+</div>
+[[/inline]]
+
 [[!-- Smistamento: Sito con Scavo vs Sito senza Scavo --]]
 <semantic-if
   query='ASK {
@@ -246,11 +257,13 @@
       then='{{> usSite}}' else='{{> objectSite}}'>
       <template id='usSite'>
         [[> siteBar kind="Indagine stratigrafica e studio dei materiali"]]
+        [[> siteAuthority]]
         [[> rsp:ResourceContentSite]]
         [[> siteMaterials]]
       </template>
       <template id='objectSite'>
         [[> siteBar kind="Studio dei materiali"]]
+        [[> siteAuthority]]
         [[> siteMaterials]]
       </template>
     </semantic-if>

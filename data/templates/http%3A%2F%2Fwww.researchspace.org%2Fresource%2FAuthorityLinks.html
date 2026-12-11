@@ -1,0 +1,36 @@
+[[!-- Authority links of a person or place: owl:sameAs written by lynx reconcile (reconciliation.rdf).
+     Used by rsp:AuthorityPanelPerson and rsp:AuthorityPanelPlace. --]]
+<semantic-query query='PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?source ?id ?href WHERE {
+  <[[this]]> owl:sameAs ?link .
+  VALUES (?prefix ?source ?order) {
+    ("http://www.wikidata.org/entity/" "Wikidata" 1)
+    ("https://d-nb.info/gnd/" "GND" 2)
+    ("http://viaf.org/viaf/" "VIAF" 3)
+    ("http://vocab.getty.edu/ulan/" "ULAN (Getty)" 4)
+    ("http://vocab.getty.edu/tgn/" "TGN (Getty)" 5)
+    ("https://sws.geonames.org/" "GeoNames" 6)
+  }
+  FILTER(STRSTARTS(STR(?link), ?prefix))
+  BIND(REPLACE(STRAFTER(STR(?link), ?prefix), "/$", "") AS ?id)
+  BIND(IF(?order = 1, CONCAT("https://www.wikidata.org/wiki/", ?id), STR(?link)) AS ?href)
+}
+ORDER BY ?order'
+  template='{{> authorityLinks}}'
+  no-result-template='{{> noAuthority}}'>
+  <template id="authorityLinks">
+    <table class="table table-condensed" style="max-width: 640px;">
+      <tbody>
+        {{#each bindings}}
+        <tr>
+          <th style="width: 160px;">{{source.value}}</th>
+          <td><a href="{{href.value}}" target="_blank" rel="noopener">{{id.value}}</a></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </template>
+  <template id="noAuthority">
+    <p style="color: #666;">Nessun collegamento ad authority: la riconciliazione non ha ancora confermato questa entità.</p>
+  </template>
+</semantic-query>

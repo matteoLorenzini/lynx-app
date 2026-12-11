@@ -10,6 +10,11 @@
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E27_Site>",
         "label": "Site",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
+      },
+      {
+        "iri": "<http://www.lynx.com/resource/authority-source>",
+        "label": "Authority",
+        "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       }
     ],
     "relations": [
@@ -18,10 +23,20 @@
         "label": "Contains Site",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E27_Site>"
+      },
+      {
+        "iri": "<http://www.lynx.com/resource/field/place_authority>",
+        "label": "Authority",
+        "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
+        "hasRange": "<http://www.lynx.com/resource/authority-source>"
       }
     ]
   }'
   relations='{
+    "<http://www.lynx.com/resource/field/place_authority>": [{
+      "kind": "resource",
+      "queryPattern": "{ { $subject a crm:E53_Place ; crm:P1_is_identified_by ?authorityId . ?authorityId crm:P2_has_type ?__value__ . VALUES ?__value__ { <http://www.lynx.com/resource/wikidata> <http://www.lynx.com/resource/geonames> <http://www.lynx.com/resource/tgn> <http://www.lynx.com/resource/gnd> } } UNION { $subject a crm:E53_Place . FILTER NOT EXISTS { $subject <http://www.w3.org/2002/07/owl#sameAs> ?anyAuthority } FILTER(REGEX(STR($subject), \"^http://www[.]lynx[.]com/resource/(place|site)/\")) BIND(<http://www.lynx.com/resource/authority/none> AS ?__value__) } }"
+    }],
     "<http://www.lynx.com/resource/field/contains_site>": [{
       "kind": "resource",
       "queryPattern": "{$subject a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/cultural-heritage-place> ; ^crm:P89_falls_within ?__value__ . ?__value__ a crm:E27_Site .}"

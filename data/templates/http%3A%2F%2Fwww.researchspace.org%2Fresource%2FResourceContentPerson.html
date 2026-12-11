@@ -178,7 +178,7 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
         </div>
       </div>
       [[/block]]
-      <!-- Tabs: Identification, Biography, Education, Career, Excavations & Publications, Timeline -->
+      <!-- Tabs: Identification, Biography, Education, Career, Excavations & Publications, Timeline, Authority -->
       <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="identification">
         <div>
           <bs-nav bs-style="tabs">
@@ -188,6 +188,7 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
             <bs-nav-item event-key="career">Career</bs-nav-item>
             <bs-nav-item event-key="research">Excavations & Publications</bs-nav-item>
             <bs-nav-item event-key="timeline">Timeline</bs-nav-item>
+            <bs-nav-item event-key="authority">Authority</bs-nav-item>
           </bs-nav>
           <bs-tab-content animation="true">
             <bs-tab-pane event-key="identification">
@@ -298,6 +299,9 @@ ORDER BY (!BOUND(?begin)) ?begin ?label'
                   </template>
                 </semantic-query>
               </div>
+            </bs-tab-pane>
+            <bs-tab-pane event-key="authority">
+              [[> rsp:AuthorityPanelPerson]]
             </bs-tab-pane>
           </bs-tab-content>
         </div>

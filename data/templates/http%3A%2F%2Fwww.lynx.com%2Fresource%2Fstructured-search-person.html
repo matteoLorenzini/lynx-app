@@ -30,6 +30,11 @@
         "iri": "<http://www.w3.org/2001/XMLSchema#decimal>",
         "label": "Year",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
+      },
+      {
+        "iri": "<http://www.lynx.com/resource/authority-source>",
+        "label": "Authority",
+        "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       }
     ],
 
@@ -99,11 +104,21 @@
         "label":"Active in Year",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
         "hasRange":"<http://www.w3.org/2001/XMLSchema#decimal>"
+      },
+      {
+        "iri": "<http://www.lynx.com/resource/field/person_authority>",
+        "label": "Authority",
+        "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
+        "hasRange": "<http://www.lynx.com/resource/authority-source>"
       }
     ]
   }'
 
   relations='{
+    "<http://www.lynx.com/resource/field/person_authority>": [{
+      "kind": "resource",
+      "queryPattern": "{ { $subject a crm:E21_Person ; crm:P1_is_identified_by ?authorityId . ?authorityId crm:P2_has_type ?__value__ . VALUES ?__value__ { <http://www.lynx.com/resource/wikidata> <http://www.lynx.com/resource/gnd> <http://www.lynx.com/resource/viaf> <http://www.lynx.com/resource/ulan> } } UNION { $subject a crm:E21_Person . FILTER NOT EXISTS { $subject <http://www.w3.org/2002/07/owl#sameAs> ?anyAuthority } BIND(<http://www.lynx.com/resource/authority/none> AS ?__value__) } }"
+    }],
     "<http://www.lynx.com/resource/field/person_occupation>": [{
       "kind": "resource",
       "queryPattern": "{$subject a crm:E21_Person ; crm:P2_has_type ?__value__ . ?__value__ a crm:E55_Type . FILTER(CONTAINS(STR(?__value__), \"/type/occupation/\"))}"

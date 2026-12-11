@@ -1,0 +1,52 @@
+[[!-- Authority tab of a place or site: links (rsp:AuthorityLinks) and data read live from Wikidata.
+     The Wikidata block is a federated query (SERVICE): if the triplestore cannot reach
+     query.wikidata.org, delete the block between the two "Wikidata live" comments. --]]
+<div class="rs-resource-tab-container">
+  <div>
+    <hr class="rs-resource-section--headerLine">
+    <span class="h1 rs-resource-section--header">Authority</span>
+  </div>
+  [[> rsp:AuthorityLinks]]
+
+  <!-- Wikidata live: start -->
+  <semantic-query query='PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT (SAMPLE(?wd) AS ?item) (SAMPLE(?description) AS ?text) (SAMPLE(?countryName) AS ?country)
+       (SAMPLE(?adminName) AS ?admin) (SAMPLE(?picture) AS ?image) WHERE {
+  <[[this]]> owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    OPTIONAL { ?wd schema:description ?description . FILTER(LANG(?description) = "it") }
+    OPTIONAL { ?wd wdt:P17 ?c . ?c rdfs:label ?countryName . FILTER(LANG(?countryName) = "it") }
+    OPTIONAL { ?wd wdt:P131 ?a . ?a rdfs:label ?adminName . FILTER(LANG(?adminName) = "it") }
+    OPTIONAL { ?wd wdt:P18 ?photo }
+  }
+  BIND(IF(BOUND(?photo), CONCAT(REPLACE(STR(?photo), "^http:", "https:"), "?width=480"), ?unbound) AS ?picture)
+}'
+    template='{{> wikidataPlace}}'>
+    <template id="wikidataPlace">
+      {{#with bindings.[0]}}
+        {{#if item.value}}
+        <div style="margin-top: 16px; max-width: 640px;">
+          <hr class="rs-resource-section--headerLine">
+          <span class="h1 rs-resource-section--header">Da Wikidata</span>
+          {{#if image.value}}
+            <img src="{{image.value}}" alt="Immagine da Wikimedia Commons" style="max-width: 480px; max-height: 320px; display: block; margin: 8px 0; border-radius: 4px;" />
+          {{/if}}
+          <table class="table table-condensed">
+            <tbody>
+              {{#if text.value}}<tr><th style="width: 160px;">Descrizione</th><td>{{text.value}}</td></tr>{{/if}}
+              {{#if admin.value}}<tr><th>Si trova in</th><td>{{admin.value}}</td></tr>{{/if}}
+              {{#if country.value}}<tr><th>Paese</th><td>{{country.value}}</td></tr>{{/if}}
+            </tbody>
+          </table>
+          <p style="font-size: 0.85rem; color: #666;">Dati letti in tempo reale da Wikidata (CC0), immagine da Wikimedia Commons: non sono salvati nel grafo.</p>
+        </div>
+        {{/if}}
+      {{/with}}
+    </template>
+  </semantic-query>
+  <!-- Wikidata live: end -->
+</div>

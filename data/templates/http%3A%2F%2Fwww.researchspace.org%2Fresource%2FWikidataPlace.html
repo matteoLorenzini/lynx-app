@@ -1,0 +1,94 @@
+[[!-- Wikidata tab of a place or site: data read live from the Wikidata item linked by lynx reconcile
+     (owl:sameAs in reconciliation.rdf). Two federated queries (SERVICE SILENT), each well under a second:
+     one for the single values (description, image, inception, population, links), one for the lists
+     (type, location, country, heritage designation). In one query their values multiplied and a city
+     took about 9 seconds. If Wikidata does not answer, the tab shows a message and nothing breaks.
+     Nothing is stored in the graph. --]]
+<div class="rs-resource-tab-container">
+  <semantic-query query='
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX schema: <http://schema.org/>
+SELECT (SAMPLE(?wd) AS ?item) (SAMPLE(?description) AS ?text) (SAMPLE(?picture) AS ?image)
+       (MIN(YEAR(?inceptionDate)) AS ?inception) (MAX(?population) AS ?people) (SAMPLE(?site) AS ?website)
+       (SAMPLE(?article) AS ?wikipedia) (SAMPLE(?commons) AS ?commonsCategory) WHERE {
+  <[[this]]> owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE SILENT <https://query.wikidata.org/sparql> {
+    OPTIONAL { ?wd schema:description ?description . FILTER(LANG(?description) = "it") }
+    OPTIONAL { ?wd wdt:P18 ?photo }
+    OPTIONAL { ?wd wdt:P571 ?inceptionDate }
+    OPTIONAL { ?wd wdt:P1082 ?population }
+    OPTIONAL { ?wd wdt:P856 ?site }
+    OPTIONAL { ?wd wdt:P373 ?commons }
+    OPTIONAL { ?article schema:about ?wd ; schema:isPartOf <https://it.wikipedia.org/> }
+  }
+  BIND(IF(BOUND(?photo), CONCAT(REPLACE(STR(?photo), "^http:", "https:"), "?width=640"), ?unbound) AS ?picture)
+}'
+    template='{{> wikidataPlaceTab}}'>
+    <template id="wikidataPlaceTab">
+      {{#with bindings.[0]}}
+        {{#if item.value}}
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; max-width: 1100px;">
+          {{#if image.value}}
+          <div style="flex: 0 1 460px;">
+            <img src="{{image.value}}" alt="Immagine da Wikimedia Commons"
+                 style="width: 100%; max-height: 360px; object-fit: cover; border-radius: 6px;" />
+            <div style="font-size: 0.8rem; color: #666; margin-top: 4px;">Immagine da Wikimedia Commons</div>
+          </div>
+          {{/if}}
+          <div style="flex: 1 1 380px; min-width: 300px;">
+            {{#if text.value}}<p style="font-size: 1.1rem; margin: 0 0 12px;">{{text.value}}</p>{{/if}}
+
+            <semantic-query query='
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?order ?kind (GROUP_CONCAT(DISTINCT ?name; separator=", ") AS ?names) WHERE {
+  <[[this]]> owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE SILENT <https://query.wikidata.org/sparql> {
+    VALUES (?property ?kind ?order) {
+      (wdt:P31 "Tipo" 1) (wdt:P131 "Si trova in" 2) (wdt:P17 "Paese" 3) (wdt:P1435 "Tutela" 4)
+    }
+    ?wd ?property ?value .
+    ?value rdfs:label ?name .
+    FILTER(LANG(?name) = "it")
+  }
+}
+GROUP BY ?order ?kind
+ORDER BY ?order'
+              template='{{> wikidataPlaceLists}}'>
+              <template id="wikidataPlaceLists">
+                <table class="table table-condensed" style="margin-bottom: 0;">
+                  <tbody>
+                    {{#each bindings}}
+                    <tr><th style="width: 180px;">{{kind.value}}</th><td>{{names.value}}</td></tr>
+                    {{/each}}
+                  </tbody>
+                </table>
+              </template>
+            </semantic-query>
+
+            <table class="table table-condensed">
+              <tbody>
+                {{#if inception.value}}<tr><th style="width: 180px;">Fondazione / inizio</th><td>{{inception.value}}</td></tr>{{/if}}
+                {{#if people.value}}<tr><th style="width: 180px;">Popolazione</th><td>{{people.value}}</td></tr>{{/if}}
+              </tbody>
+            </table>
+            <p>
+              <a class="btn btn-default btn-sm" href="{{item.value}}" target="_blank" rel="noopener">Apri su Wikidata</a>
+              {{#if wikipedia.value}}<a class="btn btn-default btn-sm" href="{{wikipedia.value}}" target="_blank" rel="noopener">Wikipedia</a>{{/if}}
+              {{#if commonsCategory.value}}<a class="btn btn-default btn-sm" href="https://commons.wikimedia.org/wiki/Category:{{commonsCategory.value}}" target="_blank" rel="noopener">Immagini su Commons</a>{{/if}}
+              {{#if website.value}}<a class="btn btn-default btn-sm" href="{{website.value}}" target="_blank" rel="noopener">Sito ufficiale</a>{{/if}}
+            </p>
+            <p style="font-size: 0.85rem; color: #666;">Dati letti in tempo reale da Wikidata (CC0): non sono salvati nel grafo.</p>
+          </div>
+        </div>
+        {{else}}
+        <p style="color: #666;">Nessun elemento Wikidata collegato a questo luogo, oppure Wikidata non risponde in questo momento.</p>
+        {{/if}}
+      {{/with}}
+    </template>
+  </semantic-query>
+</div>

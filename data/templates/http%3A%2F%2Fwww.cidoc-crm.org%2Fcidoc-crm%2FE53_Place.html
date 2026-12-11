@@ -84,6 +84,7 @@
               <bs-nav bs-style="tabs">
                 <bs-nav-item event-key="persons">Persone collegate</bs-nav-item>
                 <bs-nav-item event-key="records">Ricerche collegate</bs-nav-item>
+                <bs-nav-item event-key="wikidata">Wikidata</bs-nav-item>
                 <bs-nav-item event-key="authority">Authority</bs-nav-item>
               </bs-nav>
               <bs-tab-content animation="true">
@@ -257,6 +258,10 @@ ORDER BY ?order ?item'
                   </div>
                 </bs-tab-pane>
 
+                <bs-tab-pane event-key="wikidata">
+                  [[> rsp:WikidataPlace]]
+                </bs-tab-pane>
+
                 <bs-tab-pane event-key="authority">
                   [[> rsp:AuthorityPanelPlace]]
                 </bs-tab-pane>
@@ -390,6 +395,30 @@ ORDER BY ?order ?item'
 </div>
 [[/inline]]
 
+[[!-- Schede in fondo alla pagina di un sito, sotto il WebGIS: Materiali del sito | Wikidata --]]
+[[#*inline "siteTabs"]]
+<div style="padding: 8px 20px 24px;">
+  <bs-tab-container id="site-tabs" default-active-key="materials">
+    <div>
+      <bs-nav bs-style="tabs">
+        <bs-nav-item event-key="materials">Materiali del sito</bs-nav-item>
+        <bs-nav-item event-key="wikidata">Wikidata</bs-nav-item>
+      </bs-nav>
+      <bs-tab-content animation="true">
+        <bs-tab-pane event-key="materials">
+          [[> siteMaterials]]
+        </bs-tab-pane>
+        <bs-tab-pane event-key="wikidata">
+          <div style="padding-top: 16px;">
+            [[> rsp:WikidataPlace]]
+          </div>
+        </bs-tab-pane>
+      </bs-tab-content>
+    </div>
+  </bs-tab-container>
+</div>
+[[/inline]]
+
 [[!-- Authority di un sito: una riga compatta sotto la barra del titolo, per non spingere giù il WebGIS --]]
 [[#*inline "siteAuthority"]]
 <div style="padding: 4px 16px 6px;">
@@ -419,12 +448,12 @@ ORDER BY ?order ?item'
         [[> siteBar kind="Indagine stratigrafica e studio dei materiali"]]
         [[> siteAuthority]]
         [[> rsp:ResourceContentSite]]
-        [[> siteMaterials]]
+        [[> siteTabs]]
       </template>
       <template id='objectSite'>
         [[> siteBar kind="Studio dei materiali"]]
         [[> siteAuthority]]
-        [[> siteMaterials]]
+        [[> siteTabs]]
       </template>
     </semantic-if>
   </template>

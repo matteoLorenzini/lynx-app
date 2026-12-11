@@ -66,6 +66,26 @@
               <div class="rs-resource-header--title" style="text-transform: capitalize;">
                 <mp-label iri='[[this]]'></mp-label>
               </div>
+              [[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]
+              <semantic-query query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
+SELECT (COUNT(DISTINCT ?unit) AS ?units) WHERE {
+  ?excavation a crmarchaeo:A1_Excavation_Processing_Unit ; crm:P7_took_place_at <[[this]]> .
+  ?unit crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation .
+}'
+                template='{{> webgisBox}}'>
+                <template id="webgisBox">
+                  {{#with bindings.[0]}}
+                  <div style="margin: 14px 0; padding: 14px 16px; border: 1px solid #b9c7d8; border-radius: 8px; background: #fff; max-width: 420px;">
+                    <div style="font-weight: 600; font-size: 1.1rem;">WebGIS dello scavo</div>
+                    <div style="color: #555; margin: 2px 0 10px;">{{units.value}} unità stratigrafiche, con filtri, mappa ed elenco</div>
+                    <semantic-link iri="http://www.lynx.com/resource/webgis-scavo" urlqueryparam-site="[[this]]" class="btn btn-primary btn-sm">Apri il WebGIS</semantic-link>
+                  </div>
+                  {{/with}}
+                </template>
+              </semantic-query>
+              [[/if]]
               <div style="display: flex;">
                 <mp-copy-to-clipboard text='[[this]]'>
                   <div class="rs-copy-IRI">Copia IRI</div>
@@ -79,23 +99,15 @@
 
       <!-- The tabs are a direct child of .rs-resource-container (CSS grid area "tabs"), as in the person page:
            wrapped in another div they fell into the 20px side column. -->
-          <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="[[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]excavation[[else]]persons[[/if]]">
+          <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="persons">
             <div>
               <bs-nav bs-style="tabs">
-                [[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]<bs-nav-item event-key="excavation">Scavo</bs-nav-item>[[/if]]
                 <bs-nav-item event-key="persons">Persone collegate</bs-nav-item>
                 <bs-nav-item event-key="records">Ricerche collegate</bs-nav-item>
                 <bs-nav-item event-key="wikidata">Wikidata</bs-nav-item>
                 <bs-nav-item event-key="authority">Authority</bs-nav-item>
               </bs-nav>
               <bs-tab-content animation="true">
-
-                [[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]
-                <!-- Scavo: le US del sito con faccette, elenco e mappa (solo dove è avvenuto uno scavo) -->
-                <bs-tab-pane event-key="excavation">
-                  [[> rsp:ResourceContentSite]]
-                </bs-tab-pane>
-                [[/if]]
 
                 <!-- Persone nate, morte o attive nel luogo (e negli altri URI dello stesso luogo, owl:sameAs) -->
                 <bs-tab-pane event-key="persons">
@@ -173,11 +185,11 @@ SELECT ?order ?kind ?search (COUNT(DISTINCT ?item) AS ?count) WHERE {
   FILTER(STRSTARTS(STR(?place), "http://www.lynx.com/resource/"))
   {
     ?item a crmarchaeo:A1_Excavation_Processing_Unit ; crm:P7_took_place_at ?place .
-    BIND(1 AS ?order) BIND("Attività di scavo" AS ?kind) BIND(<http://www.lynx.com/resource/structuredSearch_US> AS ?search)
+    BIND(1 AS ?order) BIND("Attività di scavo" AS ?kind) BIND(<http://www.lynx.com/resource/webgis-scavo> AS ?search)
   } UNION {
     ?item crmarchaeo:AP5i_was_partially_or_totally_removed_by/crm:P7_took_place_at ?place ;
           a crmarchaeo:A8_Stratigraphic_Unit .
-    BIND(2 AS ?order) BIND("Unità stratigrafiche" AS ?kind) BIND(<http://www.lynx.com/resource/structuredSearch_US> AS ?search)
+    BIND(2 AS ?order) BIND("Unità stratigrafiche" AS ?kind) BIND(<http://www.lynx.com/resource/webgis-scavo> AS ?search)
   } UNION {
     ?item a crm:E18_Physical_Thing ; crm:P53_has_former_or_current_location ?place .
     BIND(3 AS ?order) BIND("Reperti" AS ?kind) BIND(<http://www.lynx.com/resource/structuredSearch> AS ?search)
@@ -210,7 +222,7 @@ ORDER BY ?order'
                           <div style="border: 1px solid #cfcfcf; border-radius: 6px; background: #fff; padding: 14px;">
                             <div style="font-size: 1.6rem; font-weight: 600; line-height: 1.1;">{{count.value}}</div>
                             <div style="font-weight: 600; margin: 2px 0 8px;">{{kind.value}}</div>
-                            <semantic-link iri="{{search.value}}" class="btn btn-default btn-sm">Apri la ricerca</semantic-link>
+                            <semantic-link iri="{{search.value}}" urlqueryparam-site="[[this]]" class="btn btn-default btn-sm">Apri</semantic-link>
                           </div>
                           {{/each}}
                         </div>
@@ -240,6 +252,6 @@ ORDER BY ?order'
 [[/inline]]
 
 [[!-- Un solo layout per tutti i luoghi e i siti: intestazione con mappa e schede (Persone collegate,
-     Ricerche collegate, Wikidata, Authority); per i siti con uno scavo anche la scheda Scavo
-     (rsp:ResourceContentSite: US con faccette, elenco e mappa), aperta per prima. --]]
+     Ricerche collegate, Wikidata, Authority). Per i siti con uno scavo l'intestazione ha il riquadro
+     "WebGIS dello scavo", che apre la pagina dedicata lynx:webgis-scavo?site=<sito>. --]]
 [[> resource]]

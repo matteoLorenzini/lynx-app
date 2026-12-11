@@ -1,30 +1,42 @@
-[[!-- "Scavo" tab of a site where an excavation took place (A1_Excavation_Processing_Unit, P7):
-     the stratigraphic units of the excavation with their facets, as a table (default) or on the map.
-     Used by the place / site page (E53_Place). --]]
-<div class="rs-resource-tab-container">
-  <div>
-    <hr class="rs-resource-section--headerLine">
-    <span class="h1 rs-resource-section--header">Scavo</span>
-  </div>
+<!-- WebGIS dello scavo: pagina dedicata alle unità stratigrafiche (US) di un sito, con filtri, mappa ed elenco.
+     Il sito arriva nell'indirizzo: /resource/lynx:webgis-scavo?site=<IRI del sito>
+     (dalla pagina del sito, dalla scheda Ricerche collegate o dal WebGIS dei siti archeologici).
+     Senza sito, la pagina elenca i siti con uno scavo. -->
+
+[[#if (urlParam "site")]]
+
+<ol class="breadcrumb" style="margin: 12px 20px 0;">
+  <li><mp-link title="Home" url="/">Home</mp-link></li>
+  <li><semantic-link iri="http://www.lynx.com/resource/structured-search-place">Luoghi</semantic-link></li>
+  <li><semantic-link iri='[[urlParam "site"]]'></semantic-link></li>
+  <li class="active">WebGIS dello scavo</li>
+</ol>
+
+<div style="padding: 8px 20px 4px;">
+  <h2 style="margin: 6px 0 4px;">WebGIS dello scavo · <semantic-link iri='[[urlParam "site"]]'></semantic-link></h2>
   <semantic-query query='
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
 SELECT (COUNT(DISTINCT ?excavation) AS ?excavations) (COUNT(DISTINCT ?unit) AS ?units) WHERE {
-  ?excavation a crmarchaeo:A1_Excavation_Processing_Unit ; crm:P7_took_place_at <[[this]]> .
+  ?excavation a crmarchaeo:A1_Excavation_Processing_Unit ; crm:P7_took_place_at <[[urlParam "site"]]> .
   OPTIONAL { ?unit crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation }
 }'
-    template='{{> excavationIntro}}'>
-    <template id="excavationIntro">
+    template='{{> webgisIntro}}'>
+    <template id="webgisIntro">
       {{#with bindings.[0]}}
-      <p style="max-width: 900px; margin: 8px 0 12px;">
-        Le unità stratigrafiche (US) indagate in questo sito: <strong>{{units.value}}</strong> US da
-        <strong>{{excavations.value}}</strong> attività di scavo. Filtra con le faccette a sinistra; i risultati
-        sono in <em>Elenco</em> e in <em>Mappa</em> (le US senza coordinate proprie hanno il punto del sito).
+      <p style="max-width: 980px; color: #444; margin: 0 0 6px;">
+        <strong>{{units.value}}</strong> unità stratigrafiche da <strong>{{excavations.value}}</strong> attività di scavo.
+        Restringi con i filtri a sinistra (settore, saggio, quadrato, tipo, componenti…); i risultati sono sulla
+        <em>Mappa</em> e nell’<em>Elenco</em>. Le US senza coordinate proprie stanno nel punto del sito, raggruppate
+        nel cerchio con il loro numero: cliccalo per vederle.
       </p>
       {{/with}}
     </template>
   </semantic-query>
-  <p><semantic-link iri="http://www.lynx.com/resource/structuredSearch_US" class="btn btn-default btn-sm">Ricerca completa delle unità stratigrafiche</semantic-link></p>
+  <semantic-link iri="http://www.lynx.com/resource/structuredSearch_US" class="btn btn-default btn-sm">Tutte le unità stratigrafiche (ogni sito)</semantic-link>
+</div>
+
+<div style="padding: 8px 20px 24px;">
 <semantic-search
   search-profile='{
     "categories": [
@@ -219,7 +231,7 @@ SELECT (COUNT(DISTINCT ?excavation) AS ?excavations) (COUNT(DISTINCT ?unit) AS ?
     WHERE {
       ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
                crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation .
-      ?excavation crm:P7_took_place_at <[[this]]> .
+      ?excavation crm:P7_took_place_at <[[urlParam "site"]]> .
       {
         ?subject crm:P1_is_identified_by ?identifier .
         ?identifier a crm:E42_Identifier ;
@@ -248,23 +260,49 @@ SELECT (COUNT(DISTINCT ?excavation) AS ?excavations) (COUNT(DISTINCT ?unit) AS ?
     WHERE {
       ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
                crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation .
-      ?excavation crm:P7_took_place_at <[[this]]> .
+      ?excavation crm:P7_took_place_at <[[urlParam "site"]]> .
     }
   ' debounce=500></semantic-search-query-keyword>
 
   <div data-flex-layout="row stretch-stretch">
-    <div data-flex-self="size-1of3" style="flex: 0 0 260px; max-height: 80vh; overflow-y: auto;">
+    <div data-flex-self="size-1of4" style="flex: 0 0 280px; max-height: 80vh; overflow-y: auto; padding-right: 12px;">
       <semantic-search-facet></semantic-search-facet>
     </div>
 
     <semantic-search-result-holder>
       <div data-flex-self="md-full">
         <semantic-search-result id='site-us-count'>
-          <mp-sparql-result-counts id='site-us-query-count' query="SELECT DISTINCT * {}" template='<span>{{numberOfResults}} unità stratigrafiche</span>'>
+          <mp-sparql-result-counts id='webgis-count' query="SELECT DISTINCT * {}" template='{{#if hasLimit}}<bs-alert bs-style="warning">Mostrate {{numberOfResults}} di {{totalNumberOfResults}} unità stratigrafiche.</bs-alert>{{else}}<span>{{numberOfResults}} unità stratigrafiche</span>{{/if}}'>
           </mp-sparql-result-counts>
         </semantic-search-result>
 
-        <bs-tabs unmount-on-exit=true id='site-us-results' animation=false>
+        <bs-tabs unmount-on-exit=true id='webgis-results' animation=false>
+          <bs-tab event-key="map" title="Mappa">
+        <semantic-search-result id='map-result-wrapper'>
+          <div style='height: 68vh; min-height: 460px;'>
+            <semantic-map id='map-result' query='
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+            PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
+
+            SELECT DISTINCT ?wkt ?label ?subject WHERE {
+              ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
+                       crm:P1_is_identified_by/crm:P2_has_type? <http://www.lynx.com/resource/us-number> ;
+                       rdfs:label ?usLabel ;
+                       crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation .
+              ?excavation crm:P7_took_place_at ?site .
+              FILTER(?site = <[[urlParam "site"]]>)
+              ?site crm:P168_place_is_defined_by ?wkt .
+              BIND(CONCAT("US ", STR(?usLabel)) AS ?label)
+            }
+            ' tuple-template='{{> template }}'>
+              <template id='template'>
+                <semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link>
+              </template>
+            </semantic-map>
+          </div>
+        </semantic-search-result>
+          </bs-tab>
           <bs-tab event-key="list" title="Elenco">
             <semantic-search-result id='site-us-table'>
               <semantic-table query='
@@ -300,35 +338,48 @@ ORDER BY ?number'
               </semantic-table>
             </semantic-search-result>
           </bs-tab>
-          <bs-tab event-key="map" title="Mappa">
-        <semantic-search-result id='map-result-wrapper'>
-          <div style='height: 60vh; min-height: 420px;'>
-            <semantic-map id='map-result' query='
-            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-            PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
-            PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
-
-            SELECT DISTINCT ?wkt ?label ?subject WHERE {
-              ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
-                       crm:P1_is_identified_by/crm:P2_has_type? <http://www.lynx.com/resource/us-number> ;
-                       rdfs:label ?usLabel ;
-                       crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation .
-              ?excavation crm:P7_took_place_at ?site .
-              FILTER(?site = <[[this]]>)
-              ?site crm:P168_place_is_defined_by ?wkt .
-              BIND(CONCAT("US ", STR(?usLabel)) AS ?label)
-            }
-            ' tuple-template='{{> template }}'>
-              <template id='template'>
-                <semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link>
-              </template>
-            </semantic-map>
-          </div>
-        </semantic-search-result>
-          </bs-tab>
         </bs-tabs>
       </div>
     </semantic-search-result-holder>
   </div>
 </semantic-search>
 </div>
+
+[[else]]
+
+<ol class="breadcrumb" style="margin: 12px 20px 0;">
+  <li><mp-link title="Home" url="/">Home</mp-link></li>
+  <li class="active">WebGIS degli scavi</li>
+</ol>
+<div style="padding: 8px 20px 24px;">
+  <h2 style="margin: 6px 0 12px;">WebGIS degli scavi</h2>
+  <p style="color: #444;">Scegli il sito di cui esplorare le unità stratigrafiche.</p>
+  <semantic-query query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?site (SAMPLE(?name) AS ?label) (COUNT(DISTINCT ?unit) AS ?units) WHERE {
+  ?excavation a crmarchaeo:A1_Excavation_Processing_Unit ; crm:P7_took_place_at ?site .
+  OPTIONAL { ?unit crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation }
+  OPTIONAL { ?site rdfs:label ?name }
+}
+GROUP BY ?site
+ORDER BY ?label'
+    template='{{> excavationSites}}'
+    no-result-template='<p>Nessuno scavo nel grafo.</p>'>
+    <template id="excavationSites">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; max-width: 1000px;">
+        {{#each bindings}}
+        <semantic-link iri="http://www.lynx.com/resource/webgis-scavo" urlqueryparam-site="{{site.value}}">
+          <div style="border: 1px solid #cfcfcf; border-radius: 6px; background: #fff; padding: 14px;">
+            <div style="font-weight: 600;">{{#if label.value}}{{label.value}}{{else}}{{site.value}}{{/if}}</div>
+            <div style="color: #555;">{{units.value}} unità stratigrafiche</div>
+          </div>
+        </semantic-link>
+        {{/each}}
+      </div>
+    </template>
+  </semantic-query>
+</div>
+
+[[/if]]

@@ -79,15 +79,23 @@
 
       <!-- The tabs are a direct child of .rs-resource-container (CSS grid area "tabs"), as in the person page:
            wrapped in another div they fell into the 20px side column. -->
-          <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="persons">
+          <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="[[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]excavation[[else]]persons[[/if]]">
             <div>
               <bs-nav bs-style="tabs">
+                [[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]<bs-nav-item event-key="excavation">Scavo</bs-nav-item>[[/if]]
                 <bs-nav-item event-key="persons">Persone collegate</bs-nav-item>
                 <bs-nav-item event-key="records">Ricerche collegate</bs-nav-item>
                 <bs-nav-item event-key="wikidata">Wikidata</bs-nav-item>
                 <bs-nav-item event-key="authority">Authority</bs-nav-item>
               </bs-nav>
               <bs-tab-content animation="true">
+
+                [[#if (ask "ASK { ?excavation a <http://www.cidoc-crm.org/extensions/crmarchaeo/A1_Excavation_Processing_Unit> ; <http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at> ?? }")]]
+                <!-- Scavo: le US del sito con faccette, elenco e mappa (solo dove è avvenuto uno scavo) -->
+                <bs-tab-pane event-key="excavation">
+                  [[> rsp:ResourceContentSite]]
+                </bs-tab-pane>
+                [[/if]]
 
                 <!-- Persone nate, morte o attive nel luogo (e negli altri URI dello stesso luogo, owl:sameAs) -->
                 <bs-tab-pane event-key="persons">
@@ -232,6 +240,6 @@ ORDER BY ?order'
 [[/inline]]
 
 [[!-- Un solo layout per tutti i luoghi e i siti: intestazione con mappa e schede (Persone collegate,
-     Ricerche collegate, Wikidata, Authority). Il WebGIS di scavo è una pagina a sé
-     (structured-search-site), non una scheda del luogo. --]]
+     Ricerche collegate, Wikidata, Authority); per i siti con uno scavo anche la scheda Scavo
+     (rsp:ResourceContentSite: US con faccette, elenco e mappa), aperta per prima. --]]
 [[> resource]]

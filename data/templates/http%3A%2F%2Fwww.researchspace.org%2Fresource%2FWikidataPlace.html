@@ -1,6 +1,6 @@
 [[!-- Wikidata tab of a place or site: data read live from the Wikidata item linked by lynx reconcile
      (owl:sameAs in reconciliation.rdf). Two federated queries (SERVICE SILENT), each well under a second:
-     one for the single values (description, image, inception, population, links), one for the lists
+     one for the single values (description, image, inception, population, Wikipedia and Commons links), one for the lists
      (type, location, country, heritage designation). In one query their values multiplied and a city
      took about 9 seconds. If Wikidata does not answer, the tab shows a message and nothing breaks.
      Nothing is stored in the graph. --]]
@@ -10,7 +10,7 @@ PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX schema: <http://schema.org/>
 SELECT (SAMPLE(?wd) AS ?item) (SAMPLE(?description) AS ?text) (SAMPLE(?picture) AS ?image)
-       (MIN(YEAR(?inceptionDate)) AS ?inception) (MAX(?population) AS ?people) (SAMPLE(?site) AS ?website)
+       (MIN(YEAR(?inceptionDate)) AS ?inception) (MAX(?population) AS ?people)
        (SAMPLE(?article) AS ?wikipedia) (SAMPLE(?commons) AS ?commonsCategory) WHERE {
   <[[this]]> owl:sameAs ?wd .
   FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
@@ -19,7 +19,6 @@ SELECT (SAMPLE(?wd) AS ?item) (SAMPLE(?description) AS ?text) (SAMPLE(?picture) 
     OPTIONAL { ?wd wdt:P18 ?photo }
     OPTIONAL { ?wd wdt:P571 ?inceptionDate }
     OPTIONAL { ?wd wdt:P1082 ?population }
-    OPTIONAL { ?wd wdt:P856 ?site }
     OPTIONAL { ?wd wdt:P373 ?commons }
     OPTIONAL { ?article schema:about ?wd ; schema:isPartOf <https://it.wikipedia.org/> }
   }
@@ -80,7 +79,6 @@ ORDER BY ?order'
               <a class="btn btn-default btn-sm" href="{{item.value}}" target="_blank" rel="noopener">Apri su Wikidata</a>
               {{#if wikipedia.value}}<a class="btn btn-default btn-sm" href="{{wikipedia.value}}" target="_blank" rel="noopener">Wikipedia</a>{{/if}}
               {{#if commonsCategory.value}}<a class="btn btn-default btn-sm" href="https://commons.wikimedia.org/wiki/Category:{{commonsCategory.value}}" target="_blank" rel="noopener">Immagini su Commons</a>{{/if}}
-              {{#if website.value}}<a class="btn btn-default btn-sm" href="{{website.value}}" target="_blank" rel="noopener">Sito ufficiale</a>{{/if}}
             </p>
             <p style="font-size: 0.85rem; color: #666;">Dati letti in tempo reale da Wikidata (CC0): non sono salvati nel grafo.</p>
           </div>

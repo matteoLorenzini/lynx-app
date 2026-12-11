@@ -1,128 +1,155 @@
+[[!-- "Scavo" tab of a site where an excavation took place (A1_Excavation_Processing_Unit, P7):
+     the stratigraphic units of the excavation with their facets, as a table (default) or on the map.
+     Used by the place / site page (E53_Place). --]]
+<div class="rs-resource-tab-container">
+  <div>
+    <hr class="rs-resource-section--headerLine">
+    <span class="h1 rs-resource-section--header">Scavo</span>
+  </div>
+  <semantic-query query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
+SELECT (COUNT(DISTINCT ?excavation) AS ?excavations) (COUNT(DISTINCT ?unit) AS ?units) WHERE {
+  ?excavation a crmarchaeo:A1_Excavation_Processing_Unit ; crm:P7_took_place_at <[[this]]> .
+  OPTIONAL { ?unit crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation }
+}'
+    template='{{> excavationIntro}}'>
+    <template id="excavationIntro">
+      {{#with bindings.[0]}}
+      <p style="max-width: 900px; margin: 8px 0 12px;">
+        Le unità stratigrafiche (US) indagate in questo sito: <strong>{{units.value}}</strong> US da
+        <strong>{{excavations.value}}</strong> attività di scavo. Filtra con le faccette a sinistra; i risultati
+        sono in <em>Elenco</em> e in <em>Mappa</em> (le US senza coordinate proprie hanno il punto del sito).
+      </p>
+      {{/with}}
+    </template>
+  </semantic-query>
+  <p><semantic-link iri="http://www.lynx.com/resource/structuredSearch_US" class="btn btn-default btn-sm">Ricerca completa delle unità stratigrafiche</semantic-link></p>
 <semantic-search
   search-profile='{
     "categories": [
       {
         "iri": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
-        "label": "Stratigraphic Unit",
+        "label": "Unità stratigrafica",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
       },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>",
-        "label": "Unit Type",
+        "label": "Tipo di unità",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E42_Identifier>",
-        "label": "Global ID",
+        "label": "ID globale",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E3_Condition_State>",
-        "label": "Condition",
+        "label": "Stato di conservazione",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
-        "label": "Excavation Place",
+        "label": "Luogo di scavo",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
       },
       {
         "iri": "<http://www.ics.forth.gr/isl/CRMsci/S9_Property_Type>",
-        "label": "Feature",
+        "label": "Caratteristica",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>",
-        "label": "Inorganic Component",
+        "label": "Componente inorganica",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
       },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E20_Biological_Object>",
-        "label": "Organic Component",
+        "label": "Componente organica",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
       },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E83_Type_Creation>",
-        "label": "Formation Mode",
+        "label": "Modalità di formazione",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       }
     ],
     "relations": [
       {
         "iri": "<http://www.lynx.com/resource/field/global_id>",
-        "label": "Global ID",
+        "label": "ID globale",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E42_Identifier>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/unit_type>",
-        "label": "Unit Type",
+        "label": "Tipo di unità",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/condition>",
-        "label": "Condition",
+        "label": "Stato di conservazione",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E3_Condition_State>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/consistency>",
-        "label": "Consistency",
+        "label": "Consistenza",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.ics.forth.gr/isl/CRMsci/S9_Property_Type>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/color>",
-        "label": "Color",
+        "label": "Colore",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.ics.forth.gr/isl/CRMsci/S9_Property_Type>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/component>",
-        "label": "Component",
+        "label": "Componente",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/organic_component>",
-        "label": "Organic Component",
+        "label": "Componente organica",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E20_Biological_Object>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/excavation_place>",
-        "label": "Excavation Place",
+        "label": "Luogo di scavo",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/sector>",
-        "label": "Sector (Settore)",
+        "label": "Settore",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/trench>",
-        "label": "Trench (Saggio)",
+        "label": "Saggio",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/square>",
-        "label": "Square (Quadrato)",
+        "label": "Quadrato",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/formation_mode>",
-        "label": "Formation Mode",
+        "label": "Modalità di formazione",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E83_Type_Creation>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/status>",
-        "label": "Status",
+        "label": "Stato",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
       }
@@ -232,10 +259,50 @@
 
     <semantic-search-result-holder>
       <div data-flex-self="md-full">
-        <!-- map only -->
+        <semantic-search-result id='site-us-count'>
+          <mp-sparql-result-counts id='site-us-query-count' query="SELECT DISTINCT * {}" template='<span>{{numberOfResults}} unità stratigrafiche</span>'>
+          </mp-sparql-result-counts>
+        </semantic-search-result>
 
+        <bs-tabs unmount-on-exit=true id='site-us-results' animation=false>
+          <bs-tab event-key="list" title="Elenco">
+            <semantic-search-result id='site-us-table'>
+              <semantic-table query='
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+SELECT ?subject ?number ?kind ?condition ?note WHERE {
+  {
+    SELECT ?subject (SAMPLE(?number_) AS ?number) (GROUP_CONCAT(DISTINCT ?kind_; separator=", ") AS ?kind)
+           (SAMPLE(?condition_) AS ?condition) (SAMPLE(?note_) AS ?note) WHERE {
+      ?subject a <http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit> .
+      OPTIONAL { ?subject rdfs:label ?number_ }
+      OPTIONAL { ?subject crm:P2_has_type ?type . ?type a crm:E55_Type ; rdfs:label ?kind_ . }
+      OPTIONAL { ?subject crm:P44_has_condition/rdfs:label ?condition_ }
+      OPTIONAL {
+        { ?subject crm:P67i_is_referred_to_by ?description . FILTER(isLiteral(?description)) BIND(STR(?description) AS ?note_) }
+        UNION
+        { ?subject crm:P67i_is_referred_to_by/rdfs:label ?note_ }
+      }
+    }
+    GROUP BY ?subject
+  }
+}
+ORDER BY ?number'
+                number-of-displayed-rows="15"
+                no-result-template='<bs-panel class="info">Nessuna unità stratigrafica</bs-panel>'
+                column-configuration='[
+                  {"variableName":"number","displayName":"US","cellTemplate":"<semantic-link iri=&#39;{{subject.value}}&#39;>{{number.value}}</semantic-link>"},
+                  {"variableName":"kind","displayName":"Tipo"},
+                  {"variableName":"condition","displayName":"Stato di conservazione"},
+                  {"variableName":"note","displayName":"Descrizione"}
+                ]'
+                options='{"showFilter":true}'>
+              </semantic-table>
+            </semantic-search-result>
+          </bs-tab>
+          <bs-tab event-key="map" title="Mappa">
         <semantic-search-result id='map-result-wrapper'>
-          <div style='height: 70vh; min-height: 480px;'>
+          <div style='height: 60vh; min-height: 420px;'>
             <semantic-map id='map-result' query='
             PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
             PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
@@ -243,7 +310,7 @@
 
             SELECT DISTINCT ?wkt ?label ?subject WHERE {
               ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
-                       crm:P1_is_identified_by <http://www.lynx.com/resource/us-number> ;
+                       crm:P1_is_identified_by/crm:P2_has_type? <http://www.lynx.com/resource/us-number> ;
                        rdfs:label ?usLabel ;
                        crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation .
               ?excavation crm:P7_took_place_at ?site .
@@ -258,7 +325,10 @@
             </semantic-map>
           </div>
         </semantic-search-result>
+          </bs-tab>
+        </bs-tabs>
       </div>
     </semantic-search-result-holder>
   </div>
 </semantic-search>
+</div>

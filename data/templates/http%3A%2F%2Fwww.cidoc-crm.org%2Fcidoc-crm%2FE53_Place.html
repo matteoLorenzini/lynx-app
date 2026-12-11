@@ -205,7 +205,8 @@ SELECT ?order ?kind ?search (COUNT(DISTINCT ?item) AS ?count) WHERE {
     { ?item crm:P53_has_former_or_current_location ?place } UNION { ?item crm:P67_refers_to ?place }
     BIND(6 AS ?order) BIND("Documenti" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-document> AS ?search)
   } UNION {
-    ?item crm:P89_falls_within ?place .
+    { ?item crm:P89_falls_within ?place } UNION { ?place crm:P89i_contains ?item }
+    FILTER(REGEX(STR(?item), "^http://www[.]lynx[.]com/resource/(place|site)/"))
     { ?item a crm:E53_Place } UNION { ?item a crm:E27_Site }
     BIND(7 AS ?order) BIND("Luoghi e siti contenuti" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-place> AS ?search)
   }
@@ -261,7 +262,8 @@ SELECT DISTINCT ?kind ?item ?order WHERE {
     { ?item crm:P53_has_former_or_current_location ?place } UNION { ?item crm:P67_refers_to ?place }
     BIND(6 AS ?order) BIND("Documenti" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-document> AS ?search)
   } UNION {
-    ?item crm:P89_falls_within ?place .
+    { ?item crm:P89_falls_within ?place } UNION { ?place crm:P89i_contains ?item }
+    FILTER(REGEX(STR(?item), "^http://www[.]lynx[.]com/resource/(place|site)/"))
     { ?item a crm:E53_Place } UNION { ?item a crm:E27_Site }
     BIND(7 AS ?order) BIND("Luoghi e siti contenuti" AS ?kind) BIND(<http://www.lynx.com/resource/structured-search-place> AS ?search)
   }

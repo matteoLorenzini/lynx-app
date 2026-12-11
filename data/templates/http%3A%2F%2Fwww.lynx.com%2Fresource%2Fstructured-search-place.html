@@ -60,7 +60,7 @@
     }],
     "<http://www.lynx.com/resource/field/place_falls_within>": [{
       "kind": "resource",
-      "queryPattern": "{ $subject a crm:E53_Place ; crm:P89_falls_within ?__value__ . }"
+      "queryPattern": "{ $subject a crm:E53_Place . { $subject crm:P89_falls_within ?__value__ } UNION { ?__value__ crm:P89i_contains $subject } FILTER(REGEX(STR(?__value__), \"^http://www[.]lynx[.]com/resource/(place|site)/\")) FILTER(?__value__ != $subject) }"
     }],
     "<http://www.lynx.com/resource/field/place_person>": [{
       "kind": "resource",
@@ -85,7 +85,11 @@
       UNION
       { ?subject crm:P1_is_identified_by/(skos:prefLabel|rdfs:label) ?label }
       UNION
-      { ?subject crm:P89_falls_within/rdfs:label ?label }
+      {
+        { ?subject crm:P89_falls_within ?container } UNION { ?container crm:P89i_contains ?subject }
+        FILTER(REGEX(STR(?container), "^http://www[.]lynx[.]com/resource/(place|site)/"))
+        ?container rdfs:label ?label .
+      }
       FILTER REGEX(STR(?label), ?__token__, "i")
     }
   ' default-query='
@@ -158,7 +162,11 @@ SELECT ?subject ?label ?kind ?within ?persons ?authority ?coordinates WHERE {
       FILTER(REGEX(STR(?subject), "^http://www[.]lynx[.]com/resource/(place|site)/"))
       OPTIONAL { ?subject rdfs:label ?ownLabel }
       OPTIONAL { ?subject crm:P2_has_type/rdfs:label ?typeLabel }
-      OPTIONAL { ?subject crm:P89_falls_within/rdfs:label ?withinLabel }
+      OPTIONAL {
+        { ?subject crm:P89_falls_within ?within_ } UNION { ?within_ crm:P89i_contains ?subject }
+        FILTER(REGEX(STR(?within_), "^http://www[.]lynx[.]com/resource/(place|site)/"))
+        ?within_ rdfs:label ?withinLabel .
+      }
       OPTIONAL { ?subject crm:P168_place_is_defined_by ?point }
       OPTIONAL {
         { ?person crm:P98i_was_born/crm:P7_took_place_at ?subject }
@@ -219,7 +227,11 @@ SELECT ?subject ?kind ?within ?persons ?authority ?coordinates WHERE {
       ?subject a crm:E53_Place .
       FILTER(REGEX(STR(?subject), "^http://www[.]lynx[.]com/resource/(place|site)/"))
       OPTIONAL { ?subject crm:P2_has_type/rdfs:label ?typeLabel }
-      OPTIONAL { ?subject crm:P89_falls_within/rdfs:label ?withinLabel }
+      OPTIONAL {
+        { ?subject crm:P89_falls_within ?within_ } UNION { ?within_ crm:P89i_contains ?subject }
+        FILTER(REGEX(STR(?within_), "^http://www[.]lynx[.]com/resource/(place|site)/"))
+        ?within_ rdfs:label ?withinLabel .
+      }
       OPTIONAL { ?subject crm:P168_place_is_defined_by ?point }
       OPTIONAL {
         { ?person crm:P98i_was_born/crm:P7_took_place_at ?subject }

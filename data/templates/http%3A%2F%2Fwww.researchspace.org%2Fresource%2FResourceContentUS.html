@@ -49,24 +49,25 @@
               PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
               PREFIX rs: <http://www.researchspace.org/ontology/>
 
-              SELECT DISTINCT ?subject ?document ?preview ?previewIiif
+              SELECT ?preview ?previewIiif
               WHERE {
-                BIND(<[[this]]> AS ?subject)
                 {
-                  ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
-                           crm:P70i_is_documented_in ?document .
-                  ?document a crm:E31_Document .
-                  OPTIONAL { ?document pico:preview ?preview . }
+                  <[[this]]> crm:P138i_has_representation ?image .
+                  ?image pico:preview/rs:PX_has_file_name ?file .
+                  OPTIONAL { ?image crm:P2_has_type ?type . }
+                  BIND(IF(STRENDS(STR(?type), "/foto-us"), 0, IF(STRENDS(STR(?type), "/foto-diario"), 1, 2)) AS ?order)
                 }
                 UNION
                 {
-                  ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
-                           crm:P138i_has_representation ?preview .
+                  <[[this]]> crm:P70i_is_documented_in ?image .
+                  ?image pico:preview/rs:PX_has_file_name ?file .
+                  BIND(3 AS ?order)
                 }
-                OPTIONAL { ?preview rs:PX_has_file_name ?previewFileName . }
-                BIND(COALESCE(STR(?previewFileName), IF(REGEX(STR(?preview), "/resource/EX_File/", "i"), REPLACE(STR(?preview), "^.*/EX_File/", ""), ""), "") AS ?previewFileAny)
-                BIND(IF(STRLEN(?previewFileAny) > 0, CONCAT("/proxy/IIIF/2/", ENCODE_FOR_URI(?previewFileAny), "/full/!700,700/0/default.jpg"), STR(?preview)) AS ?previewIiif)
-              } LIMIT 1' template='{{> headerPreview}}'>
+                BIND(?image AS ?preview)
+                BIND(CONCAT("/proxy/IIIF/2/", ENCODE_FOR_URI(STR(?file)), "/full/!700,700/0/default.jpg") AS ?previewIiif)
+              }
+              ORDER BY ?order ?file
+              LIMIT 1' template='{{> headerPreview}}'>
               <template id="headerPreview">
                 {{#with bindings.[0]}}
                   {{#if preview.value}}

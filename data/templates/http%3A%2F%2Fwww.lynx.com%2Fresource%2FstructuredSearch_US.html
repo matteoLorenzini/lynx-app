@@ -289,10 +289,12 @@
                                   GROUP BY ?subject
                                 }
                                 OPTIONAL {
-                                  SELECT ?subject (MIN(?previewFile_) AS ?previewFile)
+                                  SELECT ?subject (REPLACE(MIN(?previewKey_), "^[0-9]\\|", "") AS ?previewFile)
                                   WHERE {
                                     VALUES ?subject { <{{subject.value}}> }
-                                    ?subject crm:P70i_is_documented_in ?imgDocument .
+                                    { ?subject crm:P138i_has_representation ?imgDocument . }
+                                    UNION
+                                    { ?subject crm:P70i_is_documented_in ?imgDocument . }
                                     ?imgDocument pico:preview ?imgPreview .
                                     OPTIONAL { ?imgPreview rs:PX_has_file_name ?imgFileName . }
                                     BIND(COALESCE(
@@ -300,6 +302,10 @@
                                       IF(REGEX(STR(?imgPreview), "/resource/EX_File/", "i"),
                                         REPLACE(STR(?imgPreview), "^.*/EX_File/", ""), "")
                                     ) AS ?previewFile_)
+                                    FILTER(STRLEN(?previewFile_) > 0)
+                                    OPTIONAL { ?imgDocument crm:P2_has_type ?imgType . }
+                                    BIND(CONCAT(IF(STRENDS(STR(?imgType), "/foto-us"), "0",
+                                                IF(STRENDS(STR(?imgType), "/foto-diario"), "1", "2")), "|", ?previewFile_) AS ?previewKey_)
                                   }
                                   GROUP BY ?subject
                                 }

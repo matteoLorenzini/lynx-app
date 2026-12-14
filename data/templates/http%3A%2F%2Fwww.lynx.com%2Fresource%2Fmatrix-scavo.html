@@ -3,9 +3,10 @@
        /resource/lynx:matrix-scavo?us=<IRI della US>      la sequenza di una US (le US sopra e sotto), evidenziata
      Il Matrix è calcolato da `lynx matrix` (source-data-transformer) e caricato nel grafo
      http://www.lynx.com/graph/matrix: per ogni US lynx:matrix-site, -label, -status, -x, -y (posizione),
-     lynx:matrix-above (relazioni disegnate, già ridotte), lynx:matrix-conflict (relazioni in conflitto,
-     che formavano cicli), lynx:matrix-related (US sopra o sotto). Qui solo lettura e disegno
-     (layout preset: le posizioni vengono dal calcolo). -->
+     -short (numero), -shape (cerchio/quadrato), lynx:matrix-related (US sopra o sotto),
+     lynx:matrix-conflict (relazioni in conflitto); per il disegno i punti di giunzione (status
+     giunzione) uniti da lynx:matrix-segment e le fasce di fase (status fase-pari/dispari, -width,
+     -height). Qui solo lettura e disegno (layout preset: le posizioni vengono dal calcolo). -->
 
 [[#if (urlParam "us")]]
 
@@ -25,8 +26,8 @@ SELECT ?label ?site WHERE { <[[urlParam "us"]]> lynx:matrix-label ?label ; lynx:
       </ol>
       <h2 style="margin: 6px 0 4px;">Matrix stratigrafico · {{label.value}}</h2>
       <p style="max-width: 980px; color: #444; margin: 0 0 8px;">
-        La posizione della US nella sequenza: tutte le US che le stanno sopra (più recenti) e sotto (più antiche).
-        La US è evidenziata in blu.
+        La posizione della US nel Matrix dello scavo: la US è in blu, le US che le stanno sopra (più recenti)
+        e sotto (più antiche) sono evidenziate, le altre attenuate.
       </p>
       <semantic-link iri="[[urlParam "us"]]" class="btn btn-default btn-sm">Scheda della US</semantic-link>
       <semantic-link iri="http://www.lynx.com/resource/matrix-scavo" urlqueryparam-site="{{site.value}}" class="btn btn-primary btn-sm">Matrix dell’intero scavo</semantic-link>
@@ -42,40 +43,51 @@ SELECT ?label ?site WHERE { <[[urlParam "us"]]> lynx:matrix-label ?label ; lynx:
 
 <div style="padding: 8px 20px 24px;">
   <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 0.9rem; color: #444; margin: 0 0 8px;">
-    <span><span style="display: inline-block; padding: 1px 8px; border: 1px solid #13283f; background: #fff;">US</span> scheda</span>
-    <span><span style="display: inline-block; padding: 1px 8px; border: 1px dashed #8a8a8a; color: #6b6b6b; background: #fff;">US</span> citata nelle relazioni, senza scheda</span>
+    <span><span style="display: inline-block; width: 18px; height: 18px; border: 1.5px solid #222; border-radius: 50%; vertical-align: middle;"></span> US positiva</span>
+    <span><span style="display: inline-block; width: 16px; height: 16px; border: 1.5px solid #222; vertical-align: middle;"></span> US negativa (taglio)</span>
+    <span><span style="display: inline-block; width: 18px; height: 18px; border: 1.5px dashed #8a8a8a; border-radius: 50%; vertical-align: middle;"></span> citata nelle relazioni, senza scheda</span>
     <span><span style="display: inline-block; width: 28px; border-top: 2px dashed #b3261e; vertical-align: middle;"></span> relazione in conflitto con il resto della sequenza (da verificare)</span>
+    <span><span style="display: inline-block; width: 28px; height: 14px; background: #e6e6e6; vertical-align: middle;"></span> fase (dal campo Fase delle schede)</span>
   </div>
-  <semantic-graph height=650 user-zooming-enabled=true
-    hide-predicates='["<http://www.lynx.com/resource/matrix-label>", "<http://www.lynx.com/resource/matrix-status>", "<http://www.lynx.com/resource/matrix-x>", "<http://www.lynx.com/resource/matrix-y>"]'
+  <semantic-graph height=800 user-zooming-enabled=true
+    hide-predicates='["<http://www.lynx.com/resource/matrix-label>", "<http://www.lynx.com/resource/matrix-short>", "<http://www.lynx.com/resource/matrix-shape>", "<http://www.lynx.com/resource/matrix-status>", "<http://www.lynx.com/resource/matrix-x>", "<http://www.lynx.com/resource/matrix-y>", "<http://www.lynx.com/resource/matrix-width>", "<http://www.lynx.com/resource/matrix-height>", "<http://www.lynx.com/resource/matrix-view>"]'
     query='
 PREFIX lynx: <http://www.lynx.com/resource/>
-CONSTRUCT { ?u ?p ?o } WHERE {
-  { BIND(<[[urlParam "us"]]> AS ?u) } UNION { <[[urlParam "us"]]> lynx:matrix-related ?u }
-  VALUES ?p { lynx:matrix-above lynx:matrix-conflict lynx:matrix-label lynx:matrix-status lynx:matrix-x lynx:matrix-y }
-  ?u ?p ?o .
-  FILTER(!isIRI(?o) || ?o = <[[urlParam "us"]]> || EXISTS { <[[urlParam "us"]]> lynx:matrix-related ?o })
+CONSTRUCT { ?u ?p ?o . ?u lynx:matrix-view ?view } WHERE {
+  <[[urlParam "us"]]> lynx:matrix-site ?site .
+  ?u lynx:matrix-site ?site .
+  { VALUES ?p { lynx:matrix-segment lynx:matrix-conflict lynx:matrix-label lynx:matrix-short lynx:matrix-shape lynx:matrix-status lynx:matrix-x lynx:matrix-y lynx:matrix-width lynx:matrix-height }
+    ?u ?p ?o . }
+  UNION
+  { ?u lynx:matrix-shape ?shape .
+    BIND(IF(?u = <[[urlParam "us"]]>, "corrente",
+         IF(EXISTS { <[[urlParam "us"]]> lynx:matrix-related ?u }, "collegata", "altra")) AS ?view) }
 }'
     graph-style='[
   {
     "selector": "node",
     "style": {
-      "content": "{{[<http://www.lynx.com/resource/matrix-label>].[0].value}}",
-      "shape": "rectangle",
-      "width": "label",
-      "height": "label",
-      "padding-left": "8px",
-      "padding-right": "8px",
-      "padding-top": "5px",
-      "padding-bottom": "5px",
+      "content": "{{[<http://www.lynx.com/resource/matrix-short>].[0].value}}",
+      "shape": "ellipse",
+      "width": 44,
+      "height": 44,
       "background-color": "#ffffff",
       "background-image": "none",
-      "border-color": "#13283f",
-      "border-width": 1,
-      "font-size": "12px",
-      "color": "#13283f",
+      "border-color": "#222222",
+      "border-width": 1.5,
+      "font-size": "11px",
+      "color": "#222222",
       "text-valign": "center",
-      "text-halign": "center"
+      "text-halign": "center",
+      "z-index": 10
+    }
+  },
+  {
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-shape>) = literal(\"quadrato\")]",
+    "style": {
+      "shape": "rectangle",
+      "width": 40,
+      "height": 40
     }
   },
   {
@@ -90,17 +102,67 @@ CONSTRUCT { ?u ?p ?o } WHERE {
     "selector": "node[property(<http://www.lynx.com/resource/matrix-status>) = literal(\"in conflitto\")]",
     "style": {
       "border-color": "#b3261e",
-      "border-width": 2
+      "border-width": 2.5
+    }
+  },
+  {
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-status>) = literal(\"giunzione\")]",
+    "style": {
+      "content": "",
+      "shape": "ellipse",
+      "width": 2,
+      "height": 2,
+      "background-color": "#222222",
+      "border-width": 0,
+      "events": "no",
+      "z-index": 5
+    }
+  },
+  {
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-status>) = literal(\"fase-dispari\")]",
+    "style": {
+      "content": "{{[<http://www.lynx.com/resource/matrix-label>].[0].value}}",
+      "shape": "rectangle",
+      "width": "{{[<http://www.lynx.com/resource/matrix-width>].[0].value}}",
+      "height": "{{[<http://www.lynx.com/resource/matrix-height>].[0].value}}",
+      "background-color": "#e6e6e6",
+      "background-opacity": 0.55,
+      "border-width": 0,
+      "font-size": "14px",
+      "color": "#333333",
+      "text-halign": "right",
+      "text-valign": "center",
+      "text-margin-x": 12,
+      "events": "no",
+      "z-index": 0
+    }
+  },
+  {
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-status>) = literal(\"fase-pari\")]",
+    "style": {
+      "content": "{{[<http://www.lynx.com/resource/matrix-label>].[0].value}}",
+      "shape": "rectangle",
+      "width": "{{[<http://www.lynx.com/resource/matrix-width>].[0].value}}",
+      "height": "{{[<http://www.lynx.com/resource/matrix-height>].[0].value}}",
+      "background-color": "#f5f5f5",
+      "background-opacity": 0.55,
+      "border-width": 0,
+      "font-size": "14px",
+      "color": "#333333",
+      "text-halign": "right",
+      "text-valign": "center",
+      "text-margin-x": 12,
+      "events": "no",
+      "z-index": 0
     }
   },
   {
     "selector": "edge",
     "style": {
       "content": "",
-      "width": 1,
-      "line-color": "#555555",
-      "target-arrow-shape": "triangle",
-      "target-arrow-color": "#555555",
+      "width": 1.2,
+      "line-color": "#222222",
+      "target-arrow-shape": "none",
       "curve-style": "bezier"
     }
   },
@@ -110,20 +172,33 @@ CONSTRUCT { ?u ?p ?o } WHERE {
       "line-style": "dashed",
       "width": 1.5,
       "line-color": "#b3261e",
+      "target-arrow-shape": "triangle",
       "target-arrow-color": "#b3261e"
     }
   },
   {
-    "selector": "node[resource = iri(<[[urlParam "us"]]>)]",
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-view>) = literal(\"altra\")]",
+    "style": {
+      "opacity": 0.25
+    }
+  },
+  {
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-view>) = literal(\"collegata\")]",
+    "style": {
+      "border-width": 2.5
+    }
+  },
+  {
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-view>) = literal(\"corrente\")]",
     "style": {
       "background-color": "#1a4e8a",
       "color": "#ffffff",
       "border-color": "#1a4e8a",
-      "border-width": 2
+      "border-width": 2.5
     }
   }
 ]'
-    no-result-template='<p style="color: #666;">Nessuna relazione di sequenza per questa US.</p>'>
+    no-result-template='<p style="color: #666;">Questa US non è nel Matrix (o il Matrix non è ancora stato caricato).</p>'>
     <semantic-graph-layout-preset position-x="<http://www.lynx.com/resource/matrix-x>" position-y="<http://www.lynx.com/resource/matrix-y>" padding=30></semantic-graph-layout-preset>
     <semantic-graph-extension-panzoom></semantic-graph-extension-panzoom>
   </semantic-graph>
@@ -142,17 +217,17 @@ CONSTRUCT { ?u ?p ?o } WHERE {
   <h2 style="margin: 6px 0 4px;">Matrix stratigrafico · <semantic-link iri='[[urlParam "site"]]'></semantic-link></h2>
   <semantic-query query='
 PREFIX lynx: <http://www.lynx.com/resource/>
-SELECT (COUNT(DISTINCT ?u) AS ?units) (COUNT(DISTINCT ?c) AS ?conflicts) WHERE {
-  ?u lynx:matrix-site <[[urlParam "site"]]> .
-  OPTIONAL { ?u lynx:matrix-conflict ?c }
+SELECT (COUNT(DISTINCT ?u) AS ?units) WHERE {
+  ?u lynx:matrix-site <[[urlParam "site"]]> ; lynx:matrix-shape ?shape .
 }'
     template='{{> siteIntro}}'>
     <template id="siteIntro">
       {{#with bindings.[0]}}
       <p style="max-width: 980px; color: #444; margin: 0 0 8px;">
         Matrix di Harris di <strong>{{units.value}}</strong> unità stratigrafiche, dalle relazioni
-        <em>posteriore a</em> / <em>anteriore a</em> delle schede: in alto le US più recenti, ogni linea scende verso la US
-        più antica su cui si trova; sono disegnate solo le relazioni dirette (quelle implicite in altre catene sono omesse).
+        <em>posteriore a</em> / <em>anteriore a</em> delle schede: in alto le US più recenti; da ogni US la linea scende
+        alla barra da cui partono le US più antiche su cui si trova. Sono disegnate solo le relazioni dirette
+        (quelle implicite in altre catene sono omesse).
         Clicca una US per aprirne la scheda; trascina per spostarti, usa la rotella o i controlli per lo zoom.
       </p>
       {{/with}}
@@ -163,39 +238,46 @@ SELECT (COUNT(DISTINCT ?u) AS ?units) (COUNT(DISTINCT ?c) AS ?conflicts) WHERE {
 
 <div style="padding: 8px 20px 24px;">
   <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 0.9rem; color: #444; margin: 0 0 8px;">
-    <span><span style="display: inline-block; padding: 1px 8px; border: 1px solid #13283f; background: #fff;">US</span> scheda</span>
-    <span><span style="display: inline-block; padding: 1px 8px; border: 1px dashed #8a8a8a; color: #6b6b6b; background: #fff;">US</span> citata nelle relazioni, senza scheda</span>
+    <span><span style="display: inline-block; width: 18px; height: 18px; border: 1.5px solid #222; border-radius: 50%; vertical-align: middle;"></span> US positiva</span>
+    <span><span style="display: inline-block; width: 16px; height: 16px; border: 1.5px solid #222; vertical-align: middle;"></span> US negativa (taglio)</span>
+    <span><span style="display: inline-block; width: 18px; height: 18px; border: 1.5px dashed #8a8a8a; border-radius: 50%; vertical-align: middle;"></span> citata nelle relazioni, senza scheda</span>
     <span><span style="display: inline-block; width: 28px; border-top: 2px dashed #b3261e; vertical-align: middle;"></span> relazione in conflitto con il resto della sequenza (da verificare)</span>
+    <span><span style="display: inline-block; width: 28px; height: 14px; background: #e6e6e6; vertical-align: middle;"></span> fase (dal campo Fase delle schede)</span>
   </div>
-  <semantic-graph height=750 user-zooming-enabled=true
-    hide-predicates='["<http://www.lynx.com/resource/matrix-label>", "<http://www.lynx.com/resource/matrix-status>", "<http://www.lynx.com/resource/matrix-x>", "<http://www.lynx.com/resource/matrix-y>"]'
+  <semantic-graph height=800 user-zooming-enabled=true
+    hide-predicates='["<http://www.lynx.com/resource/matrix-label>", "<http://www.lynx.com/resource/matrix-short>", "<http://www.lynx.com/resource/matrix-shape>", "<http://www.lynx.com/resource/matrix-status>", "<http://www.lynx.com/resource/matrix-x>", "<http://www.lynx.com/resource/matrix-y>", "<http://www.lynx.com/resource/matrix-width>", "<http://www.lynx.com/resource/matrix-height>", "<http://www.lynx.com/resource/matrix-view>"]'
     query='
 PREFIX lynx: <http://www.lynx.com/resource/>
 CONSTRUCT { ?u ?p ?o } WHERE {
   ?u lynx:matrix-site <[[urlParam "site"]]> .
-  VALUES ?p { lynx:matrix-above lynx:matrix-conflict lynx:matrix-label lynx:matrix-status lynx:matrix-x lynx:matrix-y }
+  VALUES ?p { lynx:matrix-segment lynx:matrix-conflict lynx:matrix-label lynx:matrix-short lynx:matrix-shape lynx:matrix-status lynx:matrix-x lynx:matrix-y lynx:matrix-width lynx:matrix-height }
   ?u ?p ?o .
 }'
     graph-style='[
   {
     "selector": "node",
     "style": {
-      "content": "{{[<http://www.lynx.com/resource/matrix-label>].[0].value}}",
-      "shape": "rectangle",
-      "width": "label",
-      "height": "label",
-      "padding-left": "8px",
-      "padding-right": "8px",
-      "padding-top": "5px",
-      "padding-bottom": "5px",
+      "content": "{{[<http://www.lynx.com/resource/matrix-short>].[0].value}}",
+      "shape": "ellipse",
+      "width": 44,
+      "height": 44,
       "background-color": "#ffffff",
       "background-image": "none",
-      "border-color": "#13283f",
-      "border-width": 1,
-      "font-size": "12px",
-      "color": "#13283f",
+      "border-color": "#222222",
+      "border-width": 1.5,
+      "font-size": "11px",
+      "color": "#222222",
       "text-valign": "center",
-      "text-halign": "center"
+      "text-halign": "center",
+      "z-index": 10
+    }
+  },
+  {
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-shape>) = literal(\"quadrato\")]",
+    "style": {
+      "shape": "rectangle",
+      "width": 40,
+      "height": 40
     }
   },
   {
@@ -210,17 +292,67 @@ CONSTRUCT { ?u ?p ?o } WHERE {
     "selector": "node[property(<http://www.lynx.com/resource/matrix-status>) = literal(\"in conflitto\")]",
     "style": {
       "border-color": "#b3261e",
-      "border-width": 2
+      "border-width": 2.5
+    }
+  },
+  {
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-status>) = literal(\"giunzione\")]",
+    "style": {
+      "content": "",
+      "shape": "ellipse",
+      "width": 2,
+      "height": 2,
+      "background-color": "#222222",
+      "border-width": 0,
+      "events": "no",
+      "z-index": 5
+    }
+  },
+  {
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-status>) = literal(\"fase-dispari\")]",
+    "style": {
+      "content": "{{[<http://www.lynx.com/resource/matrix-label>].[0].value}}",
+      "shape": "rectangle",
+      "width": "{{[<http://www.lynx.com/resource/matrix-width>].[0].value}}",
+      "height": "{{[<http://www.lynx.com/resource/matrix-height>].[0].value}}",
+      "background-color": "#e6e6e6",
+      "background-opacity": 0.55,
+      "border-width": 0,
+      "font-size": "14px",
+      "color": "#333333",
+      "text-halign": "right",
+      "text-valign": "center",
+      "text-margin-x": 12,
+      "events": "no",
+      "z-index": 0
+    }
+  },
+  {
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-status>) = literal(\"fase-pari\")]",
+    "style": {
+      "content": "{{[<http://www.lynx.com/resource/matrix-label>].[0].value}}",
+      "shape": "rectangle",
+      "width": "{{[<http://www.lynx.com/resource/matrix-width>].[0].value}}",
+      "height": "{{[<http://www.lynx.com/resource/matrix-height>].[0].value}}",
+      "background-color": "#f5f5f5",
+      "background-opacity": 0.55,
+      "border-width": 0,
+      "font-size": "14px",
+      "color": "#333333",
+      "text-halign": "right",
+      "text-valign": "center",
+      "text-margin-x": 12,
+      "events": "no",
+      "z-index": 0
     }
   },
   {
     "selector": "edge",
     "style": {
       "content": "",
-      "width": 1,
-      "line-color": "#555555",
-      "target-arrow-shape": "triangle",
-      "target-arrow-color": "#555555",
+      "width": 1.2,
+      "line-color": "#222222",
+      "target-arrow-shape": "none",
       "curve-style": "bezier"
     }
   },
@@ -230,6 +362,7 @@ CONSTRUCT { ?u ?p ?o } WHERE {
       "line-style": "dashed",
       "width": 1.5,
       "line-color": "#b3261e",
+      "target-arrow-shape": "triangle",
       "target-arrow-color": "#b3261e"
     }
   }
@@ -250,7 +383,7 @@ CONSTRUCT { ?u ?p ?o } WHERE {
   <h2 style="margin: 6px 0 10px;">Matrix stratigrafico</h2>
   <semantic-query query='
 PREFIX lynx: <http://www.lynx.com/resource/>
-SELECT ?site (COUNT(DISTINCT ?u) AS ?units) WHERE { ?u lynx:matrix-site ?site } GROUP BY ?site ORDER BY ?site'
+SELECT ?site (COUNT(DISTINCT ?u) AS ?units) WHERE { ?u lynx:matrix-site ?site ; lynx:matrix-shape ?shape } GROUP BY ?site ORDER BY ?site'
     template='{{> sites}}'
     no-result-template='<p style="color: #666;">Nessun Matrix caricato (lynx matrix, poi matrix.rdf nel grafo http://www.lynx.com/graph/matrix).</p>'>
     <template id="sites">

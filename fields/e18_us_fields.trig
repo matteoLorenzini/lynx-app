@@ -34,7 +34,7 @@
       <http://www.researchspace.org/resource/system/fields/Field>, prov:Entity;
     prov:generatedAtTime "2026-10-15T21:35:33.155Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
-    rdfs:label "Abuts (Leans Against)"@en;
+    rdfs:label "Si appoggia a"@it;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23895;
@@ -99,7 +99,7 @@
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23898;
-    rdfs:label "Abutted By"@en;
+    rdfs:label "Gli si appoggia"@it;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23899 .
   
@@ -157,7 +157,7 @@
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/place>;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23691;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23692;
-    rdfs:label "Area / Structure"@en;
+    rdfs:label "Area / struttura"@it;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     prov:generatedAtTime "2026-10-13T20:06:06.374Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/range> crm:E53_Place;
@@ -228,7 +228,7 @@
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23313;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/information_object>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23314;
-    rdfs:label "Bibliography"@en;
+    rdfs:label "Bibliografia"@it;
     <http://www.researchspace.org/resource/system/fields/range> crm:E73_Information_Object .
   
   _:t23314 a sp:Query;
@@ -301,7 +301,7 @@
     prov:generatedAtTime "2026-10-13T20:06:08.889Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/range> crm:E74_Group;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23758;
-    rdfs:label "Competent Body"@en;
+    rdfs:label "Ente competente"@it;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23759 .
   
@@ -363,7 +363,7 @@
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23297;
     <http://www.researchspace.org/resource/system/fields/range> crm:E55_Type;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23298;
-    rdfs:label "Classification"@en;
+    rdfs:label "Classificazione"@it;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/type>;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
     prov:generatedAtTime "2026-09-28T21:24:05.750Z"^^xsd:dateTime .
@@ -425,7 +425,7 @@
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/range> crmsci:S9_Property_Type;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23785;
-    rdfs:label "Color"@en;
+    rdfs:label "Colore"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23784 .
   
   _:t23784 a sp:Query;
@@ -483,7 +483,7 @@
   <http://www.lynx-platform.com/field/chronology> a prov:Entity, <http://www.w3.org/ns/ldp#Resource>,
       <http://www.researchspace.org/resource/system/fields/Field>;
     prov:wasAttributedTo User:admin;
-    rdfs:label "Chronology"@en;
+    rdfs:label "Cronologia"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23302;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/range> crm:E52_Time-Span;
@@ -536,7 +536,7 @@
 <http://www.lynx-platform.com/field/boxlocation/context> {
   <http://www.lynx-platform.com/field/boxlocation> a prov:Entity, <http://www.w3.org/ns/ldp#Resource>,
       <http://www.researchspace.org/resource/system/fields/Field>;
-    rdfs:label "Box Location"@en;
+    rdfs:label "Collocazione (cassetta)"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23307;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23308;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
@@ -606,7 +606,7 @@
   
   <http://www.lynx-platform.com/field/us_rel_bonds_to> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Bonds To"@en;
+    rdfs:label "Si lega a"@it;
     <http://www.researchspace.org/resource/system/fields/range> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     prov:wasAttributedTo User:admin;
@@ -665,7 +665,7 @@
     <http://www.researchspace.org/resource/system/fields/range> crm:E18_Physical_Thing;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23293;
-    rdfs:label "Composed Of"@en;
+    rdfs:label "Composto da"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23292;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
@@ -728,7 +728,7 @@
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/condition_state>;
     <http://www.researchspace.org/resource/system/fields/range> crm:E3_Condition_State;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23801;
-    rdfs:label "Conservation State"@en;
+    rdfs:label "Stato di conservazione"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23800 .
   
   _:t23801 a sp:Query;
@@ -786,7 +786,7 @@
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23789;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23790;
-    rdfs:label "Consistency"@en;
+    rdfs:label "Consistenza"@it;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/type>;
     prov:generatedAtTime "2026-10-13T20:06:09.993Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
@@ -850,7 +850,7 @@
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23874;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23873;
-    rdfs:label "Covered By"@en;
+    rdfs:label "Coperto da"@it;
     prov:generatedAtTime "2026-10-15T12:13:14.319Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/range> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/physical_thing>;
@@ -911,7 +911,7 @@
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/range> crmarchaeo:A2_Stratigraphic_Volume_Unit;
-    rdfs:label "Covers"@en;
+    rdfs:label "Copre"@it;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23877;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/physical_thing>;
@@ -971,7 +971,7 @@
       <http://www.researchspace.org/resource/system/fields/Field>;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23886;
     <http://www.researchspace.org/resource/system/fields/range> crmarchaeo:A2_Stratigraphic_Volume_Unit;
-    rdfs:label "Cut By"@en;
+    rdfs:label "Tagliato da"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23887;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/physical_thing>;
     prov:wasAttributedTo User:admin;
@@ -1036,7 +1036,7 @@
     prov:generatedAtTime "2026-10-15T14:08:57.248Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/physical_thing>;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
-    rdfs:label "Cuts"@en;
+    rdfs:label "Taglia"@it;
     <http://www.researchspace.org/resource/system/fields/range> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     prov:wasAttributedTo User:admin .
   
@@ -1092,7 +1092,7 @@
   <http://www.lynx-platform.com/field/us_dating_elements> a prov:Entity, <http://www.w3.org/ns/ldp#Resource>,
       <http://www.researchspace.org/resource/system/fields/Field>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23765;
-    rdfs:label "Dating Elements"@en;
+    rdfs:label "Elementi datanti"@it;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/physical_thing>;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23764;
     prov:generatedAtTime "2026-10-13T20:06:09.077Z"^^xsd:dateTime;
@@ -1158,7 +1158,7 @@
     prov:generatedAtTime "2026-09-28T21:24:05.399Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
     prov:wasAttributedTo User:admin;
-    rdfs:label "Date of Discovery"@en;
+    rdfs:label "Data di rinvenimento"@it;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/activity>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23286;
     <http://www.researchspace.org/resource/system/fields/range> crm:E52_Time-Span .
@@ -1224,7 +1224,7 @@
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/range> crm:E52_Time-Span;
     prov:wasAttributedTo User:admin;
-    rdfs:label "Dating"@en;
+    rdfs:label "Datazione"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23721;
     prov:generatedAtTime "2026-10-13T20:06:07.542Z"^^xsd:dateTime .
   
@@ -1291,7 +1291,7 @@
   
   <http://www.lynx-platform.com/field/us_excavation_site> a <http://www.w3.org/ns/ldp#Resource>,
       prov:Entity, <http://www.researchspace.org/resource/system/fields/Field>;
-    rdfs:label "Excavation Site"@en;
+    rdfs:label "Sito di scavo"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23686;
     <http://www.researchspace.org/resource/system/fields/range> crm:E27_Site;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
@@ -1347,7 +1347,7 @@
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23905;
-    rdfs:label "Equal To"@en;
+    rdfs:label "Uguale a"@it;
     <http://www.researchspace.org/resource/system/fields/range> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     prov:wasAttributedTo User:admin;
     prov:generatedAtTime "2026-10-15T21:37:43.853Z"^^xsd:dateTime;
@@ -1410,7 +1410,7 @@
     <http://www.researchspace.org/resource/system/fields/range> crmsci:S21_Measurement;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23748;
-    rdfs:label "Elevations (Quote)"@en;
+    rdfs:label "Quote"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23747;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     prov:generatedAtTime "2026-10-13T20:06:08.518Z"^^xsd:dateTime;
@@ -1477,7 +1477,7 @@
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23779;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/type>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23780;
-    rdfs:label "Distinction Criteria"@en .
+    rdfs:label "Criteri di distinzione"@it .
   
   _:t23779 a sp:Query;
     sp:text "INSERT { $subject ?predicate $value} WHERE {}" .
@@ -1535,7 +1535,7 @@
   
   <http://www.lynx-platform.com/field/us_digital_object> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
-    rdfs:label "Digital Object"@en;
+    rdfs:label "Oggetto digitale"@it;
     prov:generatedAtTime "2026-10-13T20:06:05.801Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/linguistic_object>;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
@@ -1595,7 +1595,7 @@
       prov:Entity, <http://www.researchspace.org/resource/system/fields/Field>;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23866;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23867;
-    rdfs:label "Definition"@en;
+    rdfs:label "Definizione"@it;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/linguistic_object>;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     prov:wasAttributedTo User:admin;
@@ -1662,7 +1662,7 @@
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/linguistic_object>;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23849;
-    rdfs:label "Description"@en;
+    rdfs:label "Descrizione"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23848;
     prov:generatedAtTime "2026-10-15T11:40:22.216Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/range> crm:E33_Linguistic_Object .
@@ -1722,7 +1722,7 @@
   <http://www.lynx-platform.com/field/depth> a <http://www.researchspace.org/resource/system/fields/Field>,
       prov:Entity, <http://www.w3.org/ns/ldp#Resource>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23282;
-    rdfs:label "Depth"@en;
+    rdfs:label "Profondità"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23281;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/dimension>;
@@ -1798,7 +1798,7 @@
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/linguistic_object>;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23276;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23277;
-    rdfs:label "Description"@en;
+    rdfs:label "Descrizione"@it;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/range> crm:E33_Linguistic_Object;
     prov:wasAttributedTo User:admin;
@@ -1864,7 +1864,7 @@
     prov:generatedAtTime "2026-09-28T21:24:04.829Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23271;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23272;
-    rdfs:label "Diameter"@en;
+    rdfs:label "Diametro"@it;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/dimension> .
   
@@ -1934,7 +1934,7 @@
       prov:Entity, <http://www.researchspace.org/resource/system/fields/Field>;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     prov:wasAttributedTo User:admin;
-    rdfs:label "Material"@en;
+    rdfs:label "Materiale"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23229;
     <http://www.researchspace.org/resource/system/fields/range> crm:E57_Material;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23228;
@@ -1995,7 +1995,7 @@
   <http://www.lynx-platform.com/field/length> a prov:Entity, <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23218;
-    rdfs:label "Length"@en;
+    rdfs:label "Lunghezza"@it;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/dimension>;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
@@ -2075,7 +2075,7 @@
     <http://www.researchspace.org/resource/system/fields/range> crm:E55_Type;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
-    rdfs:label "Manifacturing Marks"@en;
+    rdfs:label "Segni di lavorazione"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23223 .
   
   _:t23224 a sp:Query;
@@ -2144,7 +2144,7 @@ $subject a crm:E18_Physical_Thing;
   <http://www.lynx-platform.com/field/inventory_id> a <http://www.researchspace.org/resource/system/fields/Field>,
       prov:Entity, <http://www.w3.org/ns/ldp#Resource>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23214;
-    rdfs:label "Inventory ID"@en;
+    rdfs:label "Numero di inventario"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23213;
     prov:generatedAtTime "2026-09-28T21:24:02.899Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/range> crm:E42_Identifier;
@@ -2199,7 +2199,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/range> crm:E33_Linguistic_Object;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23855;
-    rdfs:label "Interpretation"@en;
+    rdfs:label "Interpretazione"@it;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/linguistic_object>;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     prov:wasAttributedTo User:admin .
@@ -2261,7 +2261,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23774;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23775;
-    rdfs:label "Inorganic Components"@en;
+    rdfs:label "Componenti inorganici"@it;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/range> crm:E18_Physical_Thing;
     prov:wasAttributedTo User:admin;
@@ -2337,7 +2337,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23807;
-    rdfs:label "Formation Mode"@en .
+    rdfs:label "Modo di formazione"@it .
   
   _:t23806 a sp:Query;
     sp:text "INSERT { $subject ?predicate $value} WHERE {}" .
@@ -2389,7 +2389,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23267;
-    rdfs:label "Height"@en;
+    rdfs:label "Altezza"@it;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/dimension>;
     prov:generatedAtTime "2026-09-28T21:24:04.647Z"^^xsd:dateTime .
   
@@ -2461,7 +2461,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23889;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/physical_thing>;
-    rdfs:label "Fills"@en;
+    rdfs:label "Riempie"@it;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     prov:wasAttributedTo User:admin;
     prov:generatedAtTime "2026-10-15T21:34:12.151Z"^^xsd:dateTime;
@@ -2522,7 +2522,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     prov:generatedAtTime "2026-10-15T21:34:51.539Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
-    rdfs:label "Filled By"@en;
+    rdfs:label "Riempito da"@it;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/physical_thing>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23892;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23893;
@@ -2579,7 +2579,7 @@ $subject a crm:E18_Physical_Thing;
 <http://www.lynx-platform.com/field/us_rel_physical_relation_to/context> {
   <http://www.lynx-platform.com/field/us_rel_physical_relation_to> a prov:Entity, <http://www.w3.org/ns/ldp#Resource>,
       <http://www.researchspace.org/resource/system/fields/Field>;
-    rdfs:label "Physical Relation To (US)"@en;
+    rdfs:label "Relazione fisica con (US)"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23659;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23660;
@@ -2657,7 +2657,7 @@ $subject a crm:E18_Physical_Thing;
     prov:generatedAtTime "2026-10-13T20:06:05.071Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/range> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     prov:wasAttributedTo User:admin;
-    rdfs:label "Physical Relation From (US)"@en;
+    rdfs:label "Relazione fisica da (US)"@it;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23654;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
@@ -2713,7 +2713,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23731;
     <http://www.researchspace.org/resource/system/fields/range> crm:E5_Event;
-    rdfs:label "Periodization - Phase"@en;
+    rdfs:label "Periodizzazione - fase"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23732;
     prov:generatedAtTime "2026-10-13T20:06:07.953Z"^^xsd:dateTime .
   
@@ -2773,7 +2773,7 @@ $subject a crm:E18_Physical_Thing;
 <http://www.lynx-platform.com/field/us_period/context> {
   <http://www.lynx-platform.com/field/us_period> a prov:Entity, <http://www.w3.org/ns/ldp#Resource>,
       <http://www.researchspace.org/resource/system/fields/Field>;
-    rdfs:label "Periodization - Period"@en;
+    rdfs:label "Periodizzazione - periodo"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23727;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23726;
@@ -2845,7 +2845,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/activity>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23736;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
-    rdfs:label "Periodization - Activity"@en;
+    rdfs:label "Periodizzazione - attività"@it;
     prov:wasAttributedTo User:admin;
     prov:generatedAtTime "2026-10-13T20:06:08.132Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/range> crm:E7_Activity;
@@ -2911,7 +2911,7 @@ $subject a crm:E18_Physical_Thing;
     prov:wasAttributedTo User:admin;
     prov:generatedAtTime "2026-10-15T21:53:24.694Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/range> crmarchaeo:A2_Stratigraphic_Volume_Unit;
-    rdfs:label "Occurs After (US)"@en;
+    rdfs:label "Posteriore a (US)"@it;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/physical_thing>;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23907 .
   
@@ -2968,7 +2968,7 @@ $subject a crm:E18_Physical_Thing;
   <http://www.lynx-platform.com/field/us_rel_occurs_before> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     prov:wasAttributedTo User:admin;
-    rdfs:label "Occurs Before (US)"@en;
+    rdfs:label "Anteriore a (US)"@it;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:anyURI;
     prov:generatedAtTime "2026-10-15T21:55:48.212Z"^^xsd:dateTime;
@@ -3035,7 +3035,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/range> crm:E20_Biological_Object;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23769;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23770;
-    rdfs:label "Organic Components"@en;
+    rdfs:label "Componenti organici"@it;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     prov:wasAttributedTo User:admin .
   
@@ -3100,7 +3100,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23860;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
-    rdfs:label "Observation"@en .
+    rdfs:label "Osservazioni"@it .
   
   _:t23859 a sp:Query;
     sp:text "INSERT { $subject ?predicate $value} WHERE {}" .
@@ -3176,7 +3176,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/range> <http://www.cidoc-crm.org/extensions/crmgeo/SP6_Declarative_Place>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23741;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/dimension>;
-    rdfs:label "Measures"@en .
+    rdfs:label "Misure"@it .
   
   _:node1k7ng5bsqx482 <http://www.w3.org/ns/ldp#contains> <http://www.lynx-platform.com/field/us_measures> .
 }
@@ -3235,7 +3235,7 @@ $subject a crm:E18_Physical_Thing;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23262;
     <http://www.researchspace.org/resource/system/fields/range> crm:E53_Place;
-    rdfs:label "Site of Discovery"@en;
+    rdfs:label "Sito di rinvenimento"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23261 .
   
   _:t23262 a sp:Query;
@@ -3283,7 +3283,7 @@ $subject a crm:E18_Physical_Thing;
   <http://www.lynx-platform.com/field/shelflocation> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23256;
-    rdfs:label "Shelf Location"@en;
+    rdfs:label "Collocazione (scaffale)"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23255;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
@@ -3346,7 +3346,7 @@ $subject a crm:E18_Physical_Thing;
   <http://www.lynx-platform.com/field/us_settore> a <http://www.w3.org/ns/ldp#Resource>,
       prov:Entity, <http://www.researchspace.org/resource/system/fields/Field>;
     prov:wasAttributedTo User:admin;
-    rdfs:label "Sector (Settore)"@en;
+    rdfs:label "Settore"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23711;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/range> crm:E53_Place;
@@ -3420,7 +3420,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/physical_object>,
       <http://www.researchspace.org/resource/system/category/physical_thing>, <http://www.researchspace.org/resource/system/category/physical_feature>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23250;
-    rdfs:label "Same As"@en;
+    rdfs:label "Corrisponde a"@it;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing .
   
   _:t23250 a sp:Query;
@@ -3495,7 +3495,7 @@ $subject a crm:E18_Physical_Thing;
     prov:generatedAtTime "2026-10-13T20:06:06.729Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23701;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23702;
-    rdfs:label "Room / Functional Unit"@en;
+    rdfs:label "Ambiente / unità funzionale"@it;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/place>;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit .
   
@@ -3545,7 +3545,7 @@ $subject a crm:E18_Physical_Thing;
       prov:Entity, <http://www.w3.org/ns/ldp#Resource>;
     prov:generatedAtTime "2026-09-28T21:24:03.633Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
-    rdfs:label "Place of Discovery"@en;
+    rdfs:label "Luogo di rinvenimento"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23234;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23235;
     prov:wasAttributedTo User:admin;
@@ -3608,7 +3608,7 @@ $subject a crm:E18_Physical_Thing;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23707;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23706;
-    rdfs:label "Position (Posizione)"@en;
+    rdfs:label "Posizione"@it;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/place> .
   
@@ -3676,7 +3676,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/range> crm:E42_Identifier;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23240;
-    rdfs:label "Project ID"@en;
+    rdfs:label "ID di progetto"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23239 .
   
   _:t23240 a sp:Query;
@@ -3738,7 +3738,7 @@ $subject a crm:E18_Physical_Thing;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23244;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23245;
-    rdfs:label "Provenance"@en;
+    rdfs:label "Provenienza"@it;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing .
   
   _:t23244 a sp:Query;
@@ -3797,7 +3797,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/actor>;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23753;
-    rdfs:label "Responsible Body"@en;
+    rdfs:label "Ente responsabile"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23752;
     <http://www.researchspace.org/resource/system/fields/range> crm:E74_Group;
     prov:generatedAtTime "2026-10-13T20:06:08.706Z"^^xsd:dateTime;
@@ -3860,7 +3860,7 @@ $subject a crm:E18_Physical_Thing;
       prov:Entity, <http://www.researchspace.org/resource/system/fields/Field>;
     prov:generatedAtTime "2026-10-13T20:06:11.066Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23819;
-    rdfs:label "US Notes"@en;
+    rdfs:label "Note sulla US"@it;
     <http://www.researchspace.org/resource/system/fields/range> crm:E33_Linguistic_Object;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/linguistic_object>;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23818;
@@ -3920,7 +3920,7 @@ $subject a crm:E18_Physical_Thing;
   <http://www.lynx-platform.com/field/us_global_id> a prov:Entity, <http://www.w3.org/ns/ldp#Resource>,
       <http://www.researchspace.org/resource/system/fields/Field>;
     prov:generatedAtTime "2026-10-14T12:15:47.012Z"^^xsd:dateTime;
-    rdfs:label "US Global ID"@en;
+    rdfs:label "ID globale US"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23834;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/identifier>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23833;
@@ -3986,7 +3986,7 @@ $subject a crm:E18_Physical_Thing;
   <http://www.lynx-platform.com/field/Unique_ID> a <http://www.researchspace.org/resource/system/fields/Field>,
       <http://www.w3.org/ns/ldp#Resource>, prov:Entity;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23188;
-    rdfs:label "Unique ID"@en;
+    rdfs:label "ID univoco"@it;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23187;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
@@ -4063,7 +4063,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/place>;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23697;
-    rdfs:label "Trench (Saggio)"@en;
+    rdfs:label "Saggio"@it;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23696;
     <http://www.researchspace.org/resource/system/fields/range> crm:E53_Place;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string .
@@ -4115,7 +4115,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23192;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
-    rdfs:label "Technical Diagnostic Features"@en;
+    rdfs:label "Caratteristiche tecniche diagnostiche"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23193;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/range> crm:E25_Man-Made_Feature;
@@ -4179,7 +4179,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/linguistic_object>;
     prov:generatedAtTime "2026-09-28T21:24:02.386Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
-    rdfs:label "Stylistic Notes"@en;
+    rdfs:label "Note stilistiche"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23197;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23198;
     <http://www.researchspace.org/resource/system/fields/range> crm:E33_Linguistic_Object .
@@ -4241,7 +4241,7 @@ $subject a crm:E18_Physical_Thing;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23794;
-    rdfs:label "Stratigraphic Reliability"@en;
+    rdfs:label "Affidabilità stratigrafica"@it;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/condition_state>;
     prov:generatedAtTime "2026-10-13T20:06:10.180Z"^^xsd:dateTime;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23795;
@@ -4307,7 +4307,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23716;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23717;
-    rdfs:label "Square (Quadrato)"@en;
+    rdfs:label "Quadrato"@it;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit .
   
   _:t23717 a sp:Query;
@@ -4378,7 +4378,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23208;
     <http://www.researchspace.org/resource/system/fields/range> crm:E3_Condition_State;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23209;
-    rdfs:label "State of Preservation"@en .
+    rdfs:label "Stato di conservazione"@it .
   
   _:t23209 a sp:Query;
     sp:text """SELECT ?value ?label WHERE {
@@ -4435,7 +4435,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/xsdDatatype> xsd:string;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
     prov:generatedAtTime "2026-09-28T21:24:02.572Z"^^xsd:dateTime;
-    rdfs:label "Status"@en;
+    rdfs:label "Stato"@it;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23203 .
   
   _:t23202 a sp:Query;
@@ -4495,7 +4495,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23813;
     <http://www.researchspace.org/resource/system/fields/category> <http://www.researchspace.org/resource/system/category/type>;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23812;
-    rdfs:label "US Typology"@en;
+    rdfs:label "Tipologia US"@it;
     <http://www.researchspace.org/resource/system/fields/domain> crmarchaeo:A2_Stratigraphic_Volume_Unit;
     <http://www.researchspace.org/resource/system/fields/range> crm:E55_Type;
     prov:wasAttributedTo User:admin;
@@ -4562,7 +4562,7 @@ $subject a crm:E18_Physical_Thing;
     prov:wasAttributedTo User:admin;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23681;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23682;
-    rdfs:label "Visual Representation"@en .
+    rdfs:label "Rappresentazione visiva"@it .
   
   _:t23682 a sp:Query;
     sp:text """SELECT ?value ?label WHERE {
@@ -4622,7 +4622,7 @@ $subject a crm:E18_Physical_Thing;
     <http://www.researchspace.org/resource/system/fields/insertPattern> _:t23182;
     <http://www.researchspace.org/resource/system/fields/selectPattern> _:t23183;
     <http://www.researchspace.org/resource/system/fields/domain> crm:E18_Physical_Thing;
-    rdfs:label "Width"@en .
+    rdfs:label "Larghezza"@it .
   
   _:t23183 a sp:Query;
     sp:text """SELECT ?value WHERE {

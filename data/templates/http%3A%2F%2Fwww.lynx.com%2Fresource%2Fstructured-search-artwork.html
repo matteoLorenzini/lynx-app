@@ -3,6 +3,7 @@
 <semantic-search
   search-profile='{
     "categories": [
+      { "iri": "<http://www.w3.org/2001/XMLSchema#string>", "label": "Valore", "thumbnail": "../assets/images/icons/rs-icons/concept.svg" },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>",
         "label": "Opera d’arte",
@@ -40,7 +41,7 @@
         "iri": "<http://www.lynx.com/resource/field/artwork_technique>",
         "label": "Tecnica",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/artwork_dating_begin>",
@@ -52,7 +53,7 @@
         "iri": "<http://www.lynx.com/resource/field/artwork_collocation>",
         "label": "Collocazione",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       }
     ]
   }'
@@ -62,8 +63,8 @@
       "queryPattern": "{$subject crm:P108i_was_produced_by/crm:P14_carried_out_by ?__value__ . ?__value__ a crm:E21_Person .}"
     }],
     "<http://www.lynx.com/resource/field/artwork_technique>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject crm:P108i_was_produced_by/crm:P32_used_general_technique ?__value__ . ?__value__ a crm:E55_Type .}"
+      "kind": "literal",
+      "queryPattern": "{$subject crm:P108i_was_produced_by/crm:P32_used_general_technique ?__term__ . ?__term__ a crm:E55_Type  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/artwork_dating_begin>": [{
       "kind": "numeric-range",
@@ -82,8 +83,8 @@
       }"
     }],
     "<http://www.lynx.com/resource/field/artwork_collocation>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject crm:P53_has_former_or_current_location ?__value__ . ?__value__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/collocation> .}"
+      "kind": "literal",
+      "queryPattern": "{$subject crm:P53_has_former_or_current_location ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/collocation>  . ?__term__ rdfs:label ?__literal__ .}"
     }]
   }'
   >

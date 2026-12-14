@@ -43,19 +43,19 @@
     "categories": [
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
-        "label": "Area of investigation",
+        "label": "Area di indagine",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
       },
       {
         "iri": "<http://www.cidoc-crm.org/cidoc-crm/E27_Site>",
-        "label": "Site",
+        "label": "Sito",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
       }
     ],
     "relations": [
       {
         "iri": "<http://www.lynx.com/resource/field/falls_within_area>",
-                "label": "Referring place",
+                "label": "Luogo di riferimento",
         "hasDomain": "<http://www.cidoc-crm.org/cidoc-crm/E27_Site>",
         "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
       }
@@ -85,7 +85,7 @@
     <semantic-search-result-holder>
       <div data-flex-self="md-full">
         <semantic-search-result id='result-count'>
-          <mp-sparql-result-counts id='query-count' query="SELECT DISTINCT * {}" template='{{#if hasLimit}} <bs-alert bs-style="warning">Showing {{numberOfResults}} of {{totalNumberOfResults}} matches. <strong>Please, refine your search.</strong></bs-alert>{{else}}<span> found {{numberOfResults}} matches </span>{{/if}}'>
+          <mp-sparql-result-counts id='query-count' query="SELECT DISTINCT * {}" template='{{#if hasLimit}} <bs-alert bs-style="warning">Mostrati {{numberOfResults}} di {{totalNumberOfResults}} risultati. <strong>Restringi la ricerca.</strong></bs-alert>{{else}}<span> {{numberOfResults}} risultati </span>{{/if}}'>
           </mp-sparql-result-counts>
         </semantic-search-result>
 
@@ -110,7 +110,7 @@ SELECT ?subject ?label ?place ?kind ?webgis WHERE {
 }
 ORDER BY ?label
                 ' tuple-template="{{> cardTemplate}}" number-of-displayed-rows="12"
-                  no-result-template='<bs-panel class="info">No matches found</bs-panel>'
+                  no-result-template='<bs-panel class="info">Nessun risultato</bs-panel>'
                   options='{"showFilter":false,"pageSizeSelection":[6,12,24,48]}'>
                   <template id="cardTemplate">
                     <bs-col sm="4" style="margin-bottom: 20px;">
@@ -152,10 +152,10 @@ SELECT ?subject ?label ?place ?kind ?webgis WHERE {
 }
 ORDER BY ?label
               ' number-of-displayed-rows="25"
-                no-result-template='<bs-panel class="info">No matches found</bs-panel>'
+                no-result-template='<bs-panel class="info">Nessun risultato</bs-panel>'
                 column-configuration='[
-                  {"variableName":"subject","displayName":"Site","cellTemplate":"<semantic-link iri=&#39;{{subject.value}}&#39;></semantic-link>"},
-                  {"variableName":"place","displayName":"Referring place"},
+                  {"variableName":"subject","displayName":"Sito","cellTemplate":"<semantic-link iri=&#39;{{subject.value}}&#39;></semantic-link>"},
+                  {"variableName":"place","displayName":"Luogo di riferimento"},
                   {"variableName":"kind","displayName":"Investigation type"}
                 ]'
                 options='{"showFilter":false}'>

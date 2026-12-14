@@ -1,7 +1,7 @@
 [[#if (urlParam "details")]]
 <div class="details-content">
   <bs-tabs class="details-tabs">
-    <bs-tab title='Stratigraphic Unit Description' event-key='us-description-raw' mount-on-enter=true class="rawdata-tab">
+    <bs-tab title='Descrizione dell’unità stratigrafica' event-key='us-description-raw' mount-on-enter=true class="rawdata-tab">
       <mp-field-visualization
         subject='[[this]]'
         fields='[[fieldDefinitionsFromQuery (setQueryBindings "SELECT DISTINCT ?field WHERE {?resource ?field ?o . ?field a <http://www.researchspace.org/resource/system/fields/Field> } ORDER BY DESC(?field)" resource=this.iri) ]]'
@@ -20,18 +20,18 @@
         <div class="rs-resource-header-topContainer">
           <div class="rs-resource-header-topButtons">
             <semantic-link-container uri='[[resolvePrefix "rsp:ThinkingFrames"]]' urlqueryparam-view='knowledge-map' urlqueryparam-resource='[[this]]'>
-              <button type="button" title="Author Resource in Knowledge Map">
+              <button type="button" title="Apri nella mappa della conoscenza">
                 <rs-icon icon-type="round" icon-name="account_tree"></rs-icon>
               </button>
             </semantic-link-container>
             <mp-event-trigger id='details-view-trigger' type='Component.TemplateUpdate' data='{"iri": "{{iri}}"}' targets='["details-view", "open-details-sidebar"]'>
-              <button type="button" title="Resource Details">
+              <button type="button" title="Dettagli della risorsa">
                 <rs-icon icon-type="rounded" icon-name="info" symbol="true"></rs-icon>
               </button>
             </mp-event-trigger>
             <mp-has-permission permission="api:ldp:*">
               <semantic-link-container uri='http://www.researchspace.org/resource/ResourceContentEditE18' urlqueryparam-resource='[[this]]'>
-                <button type="button" title="Author Resource in Form">
+                <button type="button" title="Modifica nel form">
                   <rs-icon icon-type="rounded" icon-name="edit_note" symbol="true"></rs-icon>
                 </button>
               </semantic-link-container>
@@ -114,14 +114,14 @@
       <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="identification">
         <div>
           <bs-nav bs-style="tabs">
-            <bs-nav-item event-key="identification">Identification</bs-nav-item>
-            <bs-nav-item event-key="us-description">Description</bs-nav-item>
-            <bs-nav-item event-key="composition">Components & Measures</bs-nav-item>
-            <bs-nav-item event-key="location">Excavation & Location</bs-nav-item>
-            <bs-nav-item event-key="periodization">Chronology & Periodization</bs-nav-item>
-            <bs-nav-item event-key="relations">Stratigraphic Relations</bs-nav-item>
-            <bs-nav-item event-key="finds">Finds (Reperti)</bs-nav-item>
-            <bs-nav-item event-key="documentation">Documentation & Responsibility</bs-nav-item>
+            <bs-nav-item event-key="identification">Identificazione</bs-nav-item>
+            <bs-nav-item event-key="us-description">Descrizione</bs-nav-item>
+            <bs-nav-item event-key="composition">Componenti e misure</bs-nav-item>
+            <bs-nav-item event-key="location">Scavo e localizzazione</bs-nav-item>
+            <bs-nav-item event-key="periodization">Cronologia e periodizzazione</bs-nav-item>
+            <bs-nav-item event-key="relations">Relazioni stratigrafiche</bs-nav-item>
+            <bs-nav-item event-key="finds">Reperti</bs-nav-item>
+            <bs-nav-item event-key="documentation">Documentazione e responsabilità</bs-nav-item>
           </bs-nav>
 
           <bs-tab-content animation="true">
@@ -198,12 +198,12 @@
                 <bs-tab-container id="relations-subtabs" class="rs-resource-subtabs" default-active-key="rel-cover">
                   <div>
                     <bs-nav bs-style="pills">
-                      <bs-nav-item event-key="rel-cover">Covers / Covered By</bs-nav-item>
-                      <bs-nav-item event-key="rel-cut">Cuts / Cut By</bs-nav-item>
-                      <bs-nav-item event-key="rel-fill">Fills / Filled By</bs-nav-item>
-                      <bs-nav-item event-key="rel-abut">Abuts / Abutted By</bs-nav-item>
-                      <bs-nav-item event-key="rel-bond">Bonds To / Equal To</bs-nav-item>
-                      <bs-nav-item event-key="rel-temporal">Temporal Sequence</bs-nav-item>
+                      <bs-nav-item event-key="rel-cover">Copre / Coperto da</bs-nav-item>
+                      <bs-nav-item event-key="rel-cut">Taglia / Tagliato da</bs-nav-item>
+                      <bs-nav-item event-key="rel-fill">Riempie / Riempito da</bs-nav-item>
+                      <bs-nav-item event-key="rel-abut">Si appoggia a / Gli si appoggia</bs-nav-item>
+                      <bs-nav-item event-key="rel-bond">Si lega a / Uguale a</bs-nav-item>
+                      <bs-nav-item event-key="rel-temporal">Sequenza temporale</bs-nav-item>
                     </bs-nav>
                     <bs-tab-content animation="true">
                       <bs-tab-pane event-key="rel-cover">
@@ -309,15 +309,15 @@
     </div>
     <div style="display: flex;">
       <mp-copy-to-clipboard text='[[this]]'>
-        <div class="rs-copy-IRI">Copy IRI</div>
+        <div class="rs-copy-IRI">Copia IRI</div>
       </mp-copy-to-clipboard>
       <mp-sparql-download
         query='CONSTRUCT { ?s ?p ?o } WHERE { BIND(<[[this]]> AS ?root) { ?root ?p ?o . BIND(?root AS ?s) } UNION { ?s ?p ?root . BIND(?root AS ?o) } UNION { ?n ?p1 ?root . ?n ?p ?o . BIND(?n AS ?s) } UNION { ?root ?p1 ?n . ?n ?p ?o . BIND(?n AS ?s) } }'
         header='application/ld+json'
         filename='resource-graph.jsonld'>
-        <button class="btn btn-default">Download JSON-LD</button>
+        <button class="btn btn-default">Scarica JSON-LD</button>
       </mp-sparql-download>
-      <div class="statements">Statements</div>
+      <div class="statements">Asserzioni</div>
     </div>
   </div>
   [[/block]]

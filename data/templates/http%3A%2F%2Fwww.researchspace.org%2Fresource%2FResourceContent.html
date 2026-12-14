@@ -1,7 +1,7 @@
 [[#if (urlParam "details")]]
 <div class="details-content">
   <bs-tabs class="details-tabs">
-    <bs-tab title='Site Description' event-key='site-description' mount-on-enter=true class="rawdata-tab">
+    <bs-tab title='Descrizione del sito' event-key='site-description' mount-on-enter=true class="rawdata-tab">
       <mp-field-visualization
         subject='[[this]]'
         fields='[[fieldDefinitionsFromQuery (setQueryBindings "SELECT DISTINCT ?field WHERE {?resource ?field ?o . ?field a <http://www.researchspace.org/resource/system/fields/Field> } ORDER BY DESC(?field)" resource=this.iri) ]]'
@@ -25,18 +25,18 @@
           [[/block]]
           <div class="rs-resource-header-topButtons">
             <semantic-link-container uri='[[resolvePrefix "rsp:ThinkingFrames"]]' urlqueryparam-view='knowledge-map' urlqueryparam-resource='[[this]]'>
-              <button type="button" title="Author Resource in Knowledge Map">
+              <button type="button" title="Apri nella mappa della conoscenza">
                 <rs-icon icon-type="round" icon-name="account_tree"></rs-icon>
               </button>
             </semantic-link-container>
             <mp-event-trigger id='details-view-trigger' type='Component.TemplateUpdate' data='{"iri": "{{iri}}"}' targets='["details-view", "open-details-sidebar"]'>
-              <button type="button" title="Resource Details">
+              <button type="button" title="Dettagli della risorsa">
                 <rs-icon icon-type="rounded" icon-name="info" symbol="true"></rs-icon>
               </button>
             </mp-event-trigger>
             <mp-has-permission permission="api:ldp:*">
               <semantic-link-container uri='http://www.researchspace.org/resource/ResourceContentEditE18' urlqueryparam-resource='[[this]]'>
-                <button type="button" title="Author Resource in Form">
+                <button type="button" title="Modifica nel form">
                   <rs-icon icon-type="rounded" icon-name="edit_note" symbol="true"></rs-icon>
                 </button>
               </semantic-link-container>
@@ -127,9 +127,9 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
               {{#if (hasKey allTypes "http://www.researchspace.org/ontology/EX_Digital_Image_Region")}}
                 <!-- no media icon for image regions -->
               {{else}}
-                <mp-overlay-dialog title="Resource Media" type="modal" class="modal-xlSize">
+                <mp-overlay-dialog title="Media della risorsa" type="modal" class="modal-xlSize">
                   <mp-overlay-dialog-trigger>
-                    <button type="button" class="btn btn-icon" title="Explore Media">
+                    <button type="button" class="btn btn-icon" title="Esplora i media">
                       <rs-icon icon-type="rounded" icon-name="fullscreen" symbol="true"></rs-icon>
                     </button>
                   </mp-overlay-dialog-trigger>
@@ -139,7 +139,7 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
                 </mp-overlay-dialog>
               {{/if}}
               <semantic-link-container uri='[[resolvePrefix "rsp:ThinkingFrames"]]' urlqueryparam-view='iiif' urlqueryparam-resource='[[this]]'>
-                <button type="button" class="btn btn-icon" title="Explore Images in high resolution Viewer">
+                <button type="button" class="btn btn-icon" title="Esplora le immagini nel visualizzatore ad alta risoluzione">
                   <rs-icon icon-type="rounded" icon-name="image" symbol="true"></rs-icon>
                 </button>
               </semantic-link-container>
@@ -149,7 +149,7 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
                     <!-- no annotation icon for image regions -->
                   {{else}}
                     <semantic-link-container uri='[[resolvePrefix "rsp:ThinkingFrames"]]' urlqueryparam-view='image-annotation' urlqueryparam-resource='[[this]]'>
-                      <button type="button" class="btn btn-icon" title="Annotate Images">
+                      <button type="button" class="btn btn-icon" title="Annota le immagini">
                         <rs-icon icon-type="round" icon-name="photo_size_select_large"></rs-icon>
                       </button>
                     </semantic-link-container>
@@ -193,7 +193,7 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
                   </div>
                 </template>
                 <template id='mapNoLocation'>
-                  <div style="font-size:0.8rem;color:#666;">No geolocation available.</div>
+                  <div style="font-size:0.8rem;color:#666;">Nessuna geolocalizzazione disponibile.</div>
                 </template>
               </semantic-if>
             </div>
@@ -205,13 +205,13 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
       <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="identification">
         <div>
           <bs-nav bs-style="tabs">
-            <bs-nav-item event-key="identification">Identification</bs-nav-item>
-            <bs-nav-item event-key="object-description">Description</bs-nav-item>
-            <bs-nav-item event-key="dimensions-diagnostic">Dimensions & Diagnostic</bs-nav-item>
-            <bs-nav-item event-key="provenance">Provenance</bs-nav-item>
-            <bs-nav-item event-key="current-storage-location">Current Storage Location</bs-nav-item>
-            <bs-nav-item event-key="bibliography">Bibliography</bs-nav-item>
-            <bs-nav-item event-key="pictures">Pictures</bs-nav-item>
+            <bs-nav-item event-key="identification">Identificazione</bs-nav-item>
+            <bs-nav-item event-key="object-description">Descrizione</bs-nav-item>
+            <bs-nav-item event-key="dimensions-diagnostic">Dimensioni e diagnostica</bs-nav-item>
+            <bs-nav-item event-key="provenance">Provenienza</bs-nav-item>
+            <bs-nav-item event-key="current-storage-location">Collocazione attuale</bs-nav-item>
+            <bs-nav-item event-key="bibliography">Bibliografia</bs-nav-item>
+            <bs-nav-item event-key="pictures">Immagini</bs-nav-item>
           </bs-nav>
           <bs-tab-content animation="true">
             <bs-tab-pane event-key="identification">
@@ -221,7 +221,7 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
                   [[#block "instituteHeader"]]
                   <span class="h1 rs-resource-section--header">Dataset</span>
                   [[/block]]
-                  <span class="text-underline rs-resource-section--header">Latest confirmed data set from [[currentDateTime format="dd-MM-yyyy"]].</span>
+                  <span class="text-underline rs-resource-section--header">Dati aggiornati al [[currentDateTime format="dd-MM-yyyy"]].</span>
                 </div>
                 <div class="rs-resource-data-table">
                   <mp-field-visualization
@@ -320,7 +320,7 @@ ORDER BY ?fileName'
                     </div>
                   </template>
                   <template id="noPictures">
-                    <div style="font-size:0.9rem; color:#666; padding:12px 0;">No pictures available for this object.</div>
+                    <div style="font-size:0.9rem; color:#666; padding:12px 0;">Nessuna immagine disponibile per questo oggetto.</div>
                   </template>
                 </semantic-query>
               </div>
@@ -342,15 +342,15 @@ ORDER BY ?fileName'
     </div>
     <div style="display: flex;">
       <mp-copy-to-clipboard text='[[this]]'>
-        <div class="rs-copy-IRI">Copy IRI</div>
+        <div class="rs-copy-IRI">Copia IRI</div>
       </mp-copy-to-clipboard>
       <mp-sparql-download
         query='CONSTRUCT { ?s ?p ?o } WHERE { BIND(<[[this]]> AS ?root) { ?root ?p ?o . BIND(?root AS ?s) } UNION { ?s ?p ?root . BIND(?root AS ?o) } UNION { ?n ?p1 ?root . ?n ?p ?o . BIND(?n AS ?s) } UNION { ?root ?p1 ?n . ?n ?p ?o . BIND(?n AS ?s) } }'
         header='application/ld+json'
         filename='resource-graph.jsonld'>
-        <button class="btn btn-default">Download JSON-LD</button>
+        <button class="btn btn-default">Scarica JSON-LD</button>
       </mp-sparql-download>
-      <div class="statements">Statements</div>
+      <div class="statements">Asserzioni</div>
     </div>
   </div>
   [[/block]]

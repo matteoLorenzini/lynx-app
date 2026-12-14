@@ -1,7 +1,7 @@
 [[#if (urlParam "details")]]
 <div class="details-content">
   <bs-tabs class="details-tabs">
-    <bs-tab title='Person Description' event-key='person-description' mount-on-enter=true class="rawdata-tab">
+    <bs-tab title='Descrizione della persona' event-key='person-description' mount-on-enter=true class="rawdata-tab">
       <mp-field-visualization
         subject='[[this]]'
         fields='[[fieldDefinitions name="http://www.lynx-platform.com/field/person_name" unique_id="http://www.lynx-platform.com/field/person_unique_id" occupation="http://www.lynx-platform.com/field/person_occupation" birth_date="http://www.lynx-platform.com/field/person_birth_date" birth_place="http://www.lynx-platform.com/field/person_birth_place" biography="http://www.lynx-platform.com/field/person_biography" ]]'
@@ -25,19 +25,19 @@
           [[/block]]
           <div class="rs-resource-header-topButtons">
             <semantic-link-container uri='[[resolvePrefix "rsp:ThinkingFrames"]]' urlqueryparam-view='knowledge-map' urlqueryparam-resource='[[this]]'>
-              <button type="button" title="Author Resource in Knowledge Map">
+              <button type="button" title="Apri nella mappa della conoscenza">
                 <rs-icon icon-type="round" icon-name="account_tree"></rs-icon>
               </button>
             </semantic-link-container>
             <mp-event-trigger id='details-view-trigger' type='Component.TemplateUpdate' data='{"iri": "{{iri}}"}' targets='["details-view", "open-details-sidebar"]'>
-              <button type="button" title="Resource Details">
+              <button type="button" title="Dettagli della risorsa">
                 <rs-icon icon-type="rounded" icon-name="info" symbol="true"></rs-icon>
               </button>
             </mp-event-trigger>
             <!-- TODO: point to the Person authoring form when it exists (E18 form kept as placeholder) -->
             <mp-has-permission permission="api:ldp:*">
               <semantic-link-container uri='http://www.researchspace.org/resource/ResourceContentEditE18' urlqueryparam-resource='[[this]]'>
-                <button type="button" title="Author Resource in Form">
+                <button type="button" title="Modifica nel form">
                   <rs-icon icon-type="rounded" icon-name="edit_note" symbol="true"></rs-icon>
                 </button>
               </semantic-link-container>
@@ -113,9 +113,9 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
         </semantic-query>
 
             <div class="rs-resource-img__btngroup">
-              <mp-overlay-dialog title="Resource Media" type="modal" class="modal-xlSize">
+              <mp-overlay-dialog title="Media della risorsa" type="modal" class="modal-xlSize">
                 <mp-overlay-dialog-trigger>
-                  <button type="button" class="btn btn-icon" title="Explore Media">
+                  <button type="button" class="btn btn-icon" title="Esplora i media">
                     <rs-icon icon-type="rounded" icon-name="fullscreen" symbol="true"></rs-icon>
                   </button>
                 </mp-overlay-dialog-trigger>
@@ -124,7 +124,7 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
                 </mp-overlay-dialog-content>
               </mp-overlay-dialog>
               <semantic-link-container uri='[[resolvePrefix "rsp:ThinkingFrames"]]' urlqueryparam-view='iiif' urlqueryparam-resource='[[this]]'>
-                <button type="button" class="btn btn-icon" title="Explore Images in high resolution Viewer">
+                <button type="button" class="btn btn-icon" title="Esplora le immagini nel visualizzatore ad alta risoluzione">
                   <rs-icon icon-type="rounded" icon-name="image" symbol="true"></rs-icon>
                 </button>
               </semantic-link-container>
@@ -170,7 +170,7 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
                   </div>
                 </template>
                 <template id='mapNoLocation'>
-                  <div style="font-size:0.8rem;color:#666;">No geolocation available.</div>
+                  <div style="font-size:0.8rem;color:#666;">Nessuna geolocalizzazione disponibile.</div>
                 </template>
               </semantic-if>
             </div>
@@ -182,12 +182,12 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
       <bs-tab-container id="tab-container" class="rs-resource-tabs" default-active-key="identification">
         <div>
           <bs-nav bs-style="tabs">
-            <bs-nav-item event-key="identification">Identification</bs-nav-item>
-            <bs-nav-item event-key="biography">Biography</bs-nav-item>
-            <bs-nav-item event-key="education">Education</bs-nav-item>
-            <bs-nav-item event-key="career">Career</bs-nav-item>
-            <bs-nav-item event-key="research">Excavations & Publications</bs-nav-item>
-            <bs-nav-item event-key="timeline">Timeline</bs-nav-item>
+            <bs-nav-item event-key="identification">Identificazione</bs-nav-item>
+            <bs-nav-item event-key="biography">Biografia</bs-nav-item>
+            <bs-nav-item event-key="education">Formazione</bs-nav-item>
+            <bs-nav-item event-key="career">Carriera</bs-nav-item>
+            <bs-nav-item event-key="research">Scavi e pubblicazioni</bs-nav-item>
+            <bs-nav-item event-key="timeline">Cronologia</bs-nav-item>
             <bs-nav-item event-key="authority">Authority</bs-nav-item>
           </bs-nav>
           <bs-tab-content animation="true">
@@ -196,7 +196,7 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
                 <div>
                   <hr class="rs-resource-section--headerLine">
                   [[#block "instituteHeader"]]
-                  <span class="h1 rs-resource-section--header">Person Information</span>
+                  <span class="h1 rs-resource-section--header">Informazioni sulla persona</span>
                   [[/block]]
                 </div>
                 <div class="rs-resource-data-table">
@@ -251,12 +251,11 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
             </bs-tab-pane>
             <bs-tab-pane event-key="timeline">
               <div class="rs-resource-tab-container">
-                <!-- Dynamic timeline: everything the graph knows about the person, from every dataset, plus
-                     the dated statements of its Wikidata item (education, work, positions, awards, memberships).
-                     The same person with other local URIs (owl:sameAs of lynx reconcile) is followed too.
-                     Wikidata is read with SERVICE SILENT: if it does not answer, only the local events show. -->
-                <semantic-query query='
-PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+                <!-- Cronologia: tutto ciò che il grafo sa della persona (anche con altri URI locali, owl:sameAs di
+                     lynx reconcile) più gli eventi datati del suo elemento Wikidata, in una semantic-timeline.
+                     Date: aaaa-mm-gg, gg/mm/aaaa, un anno o un intervallo "1970–1989" (diventa un periodo).
+                     Wikidata è letto con SERVICE SILENT. Gli eventi senza data sono elencati sotto. -->
+                <semantic-timeline query='PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -264,7 +263,9 @@ PREFIX p: <http://www.wikidata.org/prop/>
 PREFIX ps: <http://www.wikidata.org/prop/statement/>
 PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
 
-SELECT DISTINCT ?year ?dateText ?kind ?label ?link ?external ?placeLabel ?source WHERE {
+SELECT DISTINCT ?start ?end ?type ?group ?dateText ?kind ?label ?link ?external ?placeLabel WHERE {
+  {
+    SELECT ?day ?lastDay ?group ?dateText ?kind ?label ?link ?external ?placeLabel WHERE {
   {
     <[[this]]> (owl:sameAs|^owl:sameAs)* ?person .
     FILTER(STRSTARTS(STR(?person), "http://www.lynx.com/resource/"))
@@ -291,8 +292,8 @@ SELECT DISTINCT ?year ?dateText ?kind ?label ?link ?external ?placeLabel ?source
     OPTIONAL { ?event crm:P7_took_place_at/rdfs:label ?placeLabel }
     BIND(STR(COALESCE(?ownLabel, ?kind)) AS ?label)
     BIND(COALESCE(STR(?spanLabel), IF(BOUND(?begin), SUBSTR(STR(?begin), 1, 10), "")) AS ?dateText)
-    BIND(COALESCE(YEAR(?begin), IF(REGEX(?dateText, "^-?[0-9]{3,4}"), xsd:integer(REPLACE(?dateText, "^(-?[0-9]{3,4}).*$", "$1")), ?none)) AS ?year)
-    BIND("Catalogo" AS ?source)
+    BIND(IF(BOUND(?begin) && REGEX(STR(?begin), "^[0-9]{4}-[0-9]{2}-[0-9]{2}"), SUBSTR(STR(?begin), 1, 10), ?none) AS ?day)
+    BIND("Catalogo" AS ?group)
   }
   UNION
   {
@@ -304,46 +305,133 @@ SELECT DISTINCT ?year ?dateText ?kind ?label ?link ?external ?placeLabel ?source
       UNION { ?wd p:P39 ?st . ?st ps:P39 ?value . BIND("Incarico" AS ?kind) }
       UNION { ?wd p:P166 ?st . ?st ps:P166 ?value . BIND("Premio" AS ?kind) }
       UNION { ?wd p:P463 ?st . ?st ps:P463 ?value . BIND("Membro di" AS ?kind) }
-      OPTIONAL { ?st pq:P580 ?start }
-      OPTIONAL { ?st pq:P582 ?end }
+      OPTIONAL { ?st pq:P580 ?from }
+      OPTIONAL { ?st pq:P582 ?until }
       OPTIONAL { ?st pq:P585 ?when }
       OPTIONAL { ?value rdfs:label ?labelIt . FILTER(LANG(?labelIt) = "it") }
       OPTIONAL { ?value rdfs:label ?labelEn . FILTER(LANG(?labelEn) = "en") }
     }
-    BIND(COALESCE(?start, ?when) AS ?from)
-    BIND(YEAR(?from) AS ?year)
-    BIND(IF(BOUND(?end), CONCAT(COALESCE(STR(?year), "?"), "–", STR(YEAR(?end))), COALESCE(STR(?year), "")) AS ?dateText)
+    BIND(COALESCE(?from, ?when) AS ?first)
+    BIND(SUBSTR(STR(?first), 1, 4) AS ?year)
+    BIND(IF(BOUND(?first), SUBSTR(STR(?first), 1, 10), ?none) AS ?day)
+    BIND(IF(BOUND(?until), SUBSTR(STR(?until), 1, 10), ?none) AS ?lastDay)
+    BIND(IF(BOUND(?until), CONCAT(COALESCE(STR(?year), "?"), "–", SUBSTR(STR(?until), 1, 4)), COALESCE(STR(?year), "")) AS ?dateText)
     BIND(STR(COALESCE(?labelIt, ?labelEn, ?value)) AS ?label)
     BIND(CONCAT("https://www.wikidata.org/wiki/", STRAFTER(STR(?value), "/entity/")) AS ?external)
-    BIND("Wikidata" AS ?source)
+    BIND("Wikidata" AS ?group)
   }
+    }
+  }
+  BIND(COALESCE(?day, "") AS ?iso)
+  BIND(IF(REGEX(?dateText, "^[0-9]{2}/[0-9]{2}/[0-9]{4}"), CONCAT(SUBSTR(?dateText, 7, 4), "-", SUBSTR(?dateText, 4, 2), "-", SUBSTR(?dateText, 1, 2)), "") AS ?dmy)
+  BIND(IF(REGEX(CONCAT(?iso, " ", ?dateText), "[0-9]{4}"), REPLACE(CONCAT(?iso, " ", ?dateText), "^[^0-9]*?([0-9]{4}).*$", "$1"), "") AS ?firstYear)
+  BIND(IF(?iso != "", ?iso, IF(?dmy != "", ?dmy, IF(?firstYear != "", CONCAT(?firstYear, "-01-01"), ""))) AS ?startText)
+  FILTER(?startText != "")
+  BIND(IF(REGEX(?dateText, "^[0-9]{4} ?[–-] ?[0-9]{4}"), CONCAT(REPLACE(?dateText, "^[0-9]{4} ?[–-] ?([0-9]{4}).*$", "$1"), "-12-31"), COALESCE(?lastDay, "")) AS ?endText)
+  BIND(STRDT(?startText, xsd:date) AS ?start)
+  BIND(IF(?endText > ?startText, STRDT(?endText, xsd:date), ?none) AS ?end)
+  BIND(IF(BOUND(?end), "range", "box") AS ?type)
 }
-ORDER BY (!BOUND(?year)) ?year ?kind ?label'
-                  template='{{> timelineList}}'
+ORDER BY ?start ?label
+'
+                  tuple-template='{{> timelineItem}}' tuple-template-height="44"
+                  groups='[{"id": "Catalogo", "content": "Catalogo"}, {"id": "Wikidata", "content": "Wikidata"}]'
+                  options='{"stack": true, "orientation": "top", "zoomMin": 31536000000}'
                   no-result-template='{{> noTimeline}}'>
-                  <template id="timelineList">
-                    <div style="border-left:2px solid #ccc; margin:8px 0 8px 8px; padding-left:16px;">
-                      {{#each bindings}}
-                        <div style="margin-bottom:14px;">
-                          <div style="font-size:0.8rem; color:#666;">
-                            {{#if dateText.value}}{{dateText.value}}{{else}}Senza data{{/if}}
-                            · {{kind.value}}
-                            {{#if placeLabel.value}} · {{placeLabel.value}}{{/if}}
-                            <span style="margin-left:6px; padding:0 6px; border-radius:8px; background:#eef2f7; font-size:0.7rem;">{{source.value}}</span>
-                          </div>
-                          <div>
-                            {{#if external.value}}
-                              <a href="{{external.value}}" target="_blank" rel="noopener">{{label.value}}</a>
-                            {{else}}
-                              <semantic-link iri="{{link.value}}">{{label.value}}</semantic-link>
-                            {{/if}}
-                          </div>
-                        </div>
-                      {{/each}}
+                  <template id="timelineItem">
+                    <div style="font-size: 12px; line-height: 1.3;">
+                      <b>{{#if external.value}}<a href="{{external.value}}" target="_blank" rel="noopener">{{label.value}}</a>{{else}}<semantic-link iri="{{link.value}}">{{label.value}}</semantic-link>{{/if}}</b>
+                      <div style="color: #555;">{{dateText.value}} · {{kind.value}}{{#if placeLabel.value}} · {{placeLabel.value}}{{/if}}</div>
                     </div>
                   </template>
                   <template id="noTimeline">
-                    <div style="font-size:0.9rem; color:#666; padding:12px 0;">Nessun evento datato per questa persona.</div>
+                    <div style="font-size: 0.9rem; color: #666; padding: 12px 0;">Nessun evento datato per questa persona.</div>
+                  </template>
+                </semantic-timeline>
+
+                <semantic-query query='PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+
+SELECT DISTINCT ?group ?dateText ?kind ?label ?link ?external ?placeLabel WHERE {
+  {
+    SELECT ?day ?lastDay ?group ?dateText ?kind ?label ?link ?external ?placeLabel WHERE {
+  {
+    <[[this]]> (owl:sameAs|^owl:sameAs)* ?person .
+    FILTER(STRSTARTS(STR(?person), "http://www.lynx.com/resource/"))
+    {
+      ?person crm:P98i_was_born ?event . BIND("Nascita" AS ?kind) BIND(?event AS ?link)
+    } UNION {
+      ?person crm:P100i_died_in ?event . BIND("Morte" AS ?kind) BIND(?event AS ?link)
+    } UNION {
+      { ?person crm:P11i_took_part_in ?event } UNION { ?person crm:P14i_performed ?event }
+      FILTER NOT EXISTS { ?made crm:P108i_was_produced_by ?event }
+      OPTIONAL { ?event crm:P2_has_type/rdfs:label ?typeLabel }
+      BIND(COALESCE(STR(?typeLabel), "Evento") AS ?kind) BIND(?event AS ?link)
+    } UNION {
+      ?event crm:P14_carried_out_by ?person .
+      ?link crm:P108i_was_produced_by ?event .
+      BIND("Opera" AS ?kind)
+    }
+    OPTIONAL { ?link rdfs:label ?ownLabel }
+    OPTIONAL { ?event crm:P4_has_time-span ?eventSpan }
+    OPTIONAL { ?event crm:P10_falls_within/crm:P4_has_time-span ?periodSpan }
+    BIND(COALESCE(?eventSpan, ?periodSpan) AS ?span)
+    OPTIONAL { ?span crm:P82a_begin_of_the_begin ?begin }
+    OPTIONAL { ?span rdfs:label ?spanLabel }
+    OPTIONAL { ?event crm:P7_took_place_at/rdfs:label ?placeLabel }
+    BIND(STR(COALESCE(?ownLabel, ?kind)) AS ?label)
+    BIND(COALESCE(STR(?spanLabel), IF(BOUND(?begin), SUBSTR(STR(?begin), 1, 10), "")) AS ?dateText)
+    BIND(IF(BOUND(?begin) && REGEX(STR(?begin), "^[0-9]{4}-[0-9]{2}-[0-9]{2}"), SUBSTR(STR(?begin), 1, 10), ?none) AS ?day)
+    BIND("Catalogo" AS ?group)
+  }
+  UNION
+  {
+    <[[this]]> owl:sameAs ?wd .
+    FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+    SERVICE SILENT <https://query.wikidata.org/sparql> {
+      { ?wd p:P69 ?st . ?st ps:P69 ?value . BIND("Formazione" AS ?kind) }
+      UNION { ?wd p:P108 ?st . ?st ps:P108 ?value . BIND("Lavoro" AS ?kind) }
+      UNION { ?wd p:P39 ?st . ?st ps:P39 ?value . BIND("Incarico" AS ?kind) }
+      UNION { ?wd p:P166 ?st . ?st ps:P166 ?value . BIND("Premio" AS ?kind) }
+      UNION { ?wd p:P463 ?st . ?st ps:P463 ?value . BIND("Membro di" AS ?kind) }
+      OPTIONAL { ?st pq:P580 ?from }
+      OPTIONAL { ?st pq:P582 ?until }
+      OPTIONAL { ?st pq:P585 ?when }
+      OPTIONAL { ?value rdfs:label ?labelIt . FILTER(LANG(?labelIt) = "it") }
+      OPTIONAL { ?value rdfs:label ?labelEn . FILTER(LANG(?labelEn) = "en") }
+    }
+    BIND(COALESCE(?from, ?when) AS ?first)
+    BIND(SUBSTR(STR(?first), 1, 4) AS ?year)
+    BIND(IF(BOUND(?first), SUBSTR(STR(?first), 1, 10), ?none) AS ?day)
+    BIND(IF(BOUND(?until), SUBSTR(STR(?until), 1, 10), ?none) AS ?lastDay)
+    BIND(IF(BOUND(?until), CONCAT(COALESCE(STR(?year), "?"), "–", SUBSTR(STR(?until), 1, 4)), COALESCE(STR(?year), "")) AS ?dateText)
+    BIND(STR(COALESCE(?labelIt, ?labelEn, ?value)) AS ?label)
+    BIND(CONCAT("https://www.wikidata.org/wiki/", STRAFTER(STR(?value), "/entity/")) AS ?external)
+    BIND("Wikidata" AS ?group)
+  }
+    }
+  }
+  BIND(COALESCE(?day, "") AS ?iso)
+  BIND(IF(REGEX(?dateText, "^[0-9]{2}/[0-9]{2}/[0-9]{4}"), CONCAT(SUBSTR(?dateText, 7, 4), "-", SUBSTR(?dateText, 4, 2), "-", SUBSTR(?dateText, 1, 2)), "") AS ?dmy)
+  BIND(IF(REGEX(CONCAT(?iso, " ", ?dateText), "[0-9]{4}"), REPLACE(CONCAT(?iso, " ", ?dateText), "^[^0-9]*?([0-9]{4}).*$", "$1"), "") AS ?firstYear)
+  BIND(IF(?iso != "", ?iso, IF(?dmy != "", ?dmy, IF(?firstYear != "", CONCAT(?firstYear, "-01-01"), ""))) AS ?startText)
+  FILTER(?startText = "")
+}
+ORDER BY ?kind ?label
+'
+                  template='{{> undatedList}}'>
+                  <template id="undatedList">
+                    <h4 style="margin: 18px 0 6px;">Eventi senza data</h4>
+                    <ul style="padding-left: 18px;">
+                      {{#each bindings}}
+                      <li>{{kind.value}}: {{#if external.value}}<a href="{{external.value}}" target="_blank" rel="noopener">{{label.value}}</a>{{else}}<semantic-link iri="{{link.value}}">{{label.value}}</semantic-link>{{/if}}{{#if placeLabel.value}} · {{placeLabel.value}}{{/if}}</li>
+                      {{/each}}
+                    </ul>
                   </template>
                 </semantic-query>
               </div>
@@ -368,15 +456,15 @@ ORDER BY (!BOUND(?year)) ?year ?kind ?label'
     </div>
     <div style="display: flex;">
       <mp-copy-to-clipboard text='[[this]]'>
-        <div class="rs-copy-IRI">Copy IRI</div>
+        <div class="rs-copy-IRI">Copia IRI</div>
       </mp-copy-to-clipboard>
       <mp-sparql-download
         query='CONSTRUCT { ?s ?p ?o } WHERE { BIND(<[[this]]> AS ?root) { ?root ?p ?o . BIND(?root AS ?s) } UNION { ?s ?p ?root . BIND(?root AS ?o) } UNION { ?n ?p1 ?root . ?n ?p ?o . BIND(?n AS ?s) } UNION { ?root ?p1 ?n . ?n ?p ?o . BIND(?n AS ?s) } }'
         header='application/ld+json'
         filename='resource-graph.jsonld'>
-        <button class="btn btn-default">Download JSON-LD</button>
+        <button class="btn btn-default">Scarica JSON-LD</button>
       </mp-sparql-download>
-      <div class="statements">Statements</div>
+      <div class="statements">Asserzioni</div>
     </div>
   </div>
   [[/block]]

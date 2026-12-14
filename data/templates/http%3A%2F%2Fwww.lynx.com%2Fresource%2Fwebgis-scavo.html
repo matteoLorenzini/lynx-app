@@ -41,6 +41,7 @@ SELECT (COUNT(DISTINCT ?excavation) AS ?excavations) (COUNT(DISTINCT ?unit) AS ?
 <semantic-search
   search-profile='{
     "categories": [
+      { "iri": "<http://www.w3.org/2001/XMLSchema#string>", "label": "Valore", "thumbnail": "../assets/images/icons/rs-icons/concept.svg" },
       {
         "iri": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
         "label": "Unità stratigrafica",
@@ -98,37 +99,37 @@ SELECT (COUNT(DISTINCT ?excavation) AS ?excavations) (COUNT(DISTINCT ?unit) AS ?
         "iri": "<http://www.lynx.com/resource/field/unit_type>",
         "label": "Tipo di unità",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/condition>",
         "label": "Stato di conservazione",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E3_Condition_State>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/consistency>",
         "label": "Consistenza",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
-        "hasRange": "<http://www.ics.forth.gr/isl/CRMsci/S9_Property_Type>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/color>",
         "label": "Colore",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
-        "hasRange": "<http://www.ics.forth.gr/isl/CRMsci/S9_Property_Type>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/component>",
         "label": "Componente",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/organic_component>",
         "label": "Componente organica",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E20_Biological_Object>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/excavation_place>",
@@ -140,31 +141,31 @@ SELECT (COUNT(DISTINCT ?excavation) AS ?excavations) (COUNT(DISTINCT ?unit) AS ?
         "iri": "<http://www.lynx.com/resource/field/sector>",
         "label": "Settore",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/trench>",
         "label": "Saggio",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/square>",
         "label": "Quadrato",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/formation_mode>",
         "label": "Modalità di formazione",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E83_Type_Creation>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri": "<http://www.lynx.com/resource/field/status>",
         "label": "Stato",
         "hasDomain": "<http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit>",
-        "hasRange": "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
+        "hasRange": "<http://www.w3.org/2001/XMLSchema#string>"
       }
     ]
   }'
@@ -174,52 +175,52 @@ SELECT (COUNT(DISTINCT ?excavation) AS ?excavations) (COUNT(DISTINCT ?unit) AS ?
       "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P1_is_identified_by ?__value__ . ?__value__ a crm:E42_Identifier ; crm:P2_has_type <http://www.lynx.com/resource/global-id> .}"
     }],
     "<http://www.lynx.com/resource/field/unit_type>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P2_has_type ?__value__ . ?__value__ a crm:E55_Type .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P2_has_type ?__term__ . ?__term__ a crm:E55_Type  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/condition>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P44_has_condition ?__value__ . ?__value__ a crm:E3_Condition_State .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P44_has_condition ?__term__ . ?__term__ a crm:E3_Condition_State  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/consistency>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P130_shows_features_of ?__value__ . ?__value__ a crmsci:S9_Property_Type ; crm:P2_has_type <http://www.lynx.com/resource/consistenza> .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P130_shows_features_of ?__term__ . ?__term__ a crmsci:S9_Property_Type ; crm:P2_has_type <http://www.lynx.com/resource/consistenza>  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/color>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P130_shows_features_of ?__value__ . ?__value__ a crmsci:S9_Property_Type ; crm:P2_has_type <http://www.lynx.com/resource/colore> .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P130_shows_features_of ?__term__ . ?__term__ a crmsci:S9_Property_Type ; crm:P2_has_type <http://www.lynx.com/resource/colore>  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/component>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP21_contains ?__value__ . ?__value__ a crm:E18_Physical_Thing .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP21_contains ?__term__ . ?__term__ a crm:E18_Physical_Thing  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/organic_component>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP21_contains ?__value__ . ?__value__ a crm:E20_Biological_Object .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP21_contains ?__term__ . ?__term__ a crm:E20_Biological_Object  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/excavation_place>": [{
       "kind": "resource",
       "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?site . ?site a crm:E27_Site ; crm:P89_falls_within ?__value__ . ?__value__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/cultural-heritage-place> .}"
     }],
     "<http://www.lynx.com/resource/field/sector>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?site . ?site a crm:E27_Site ; crm:P89_falls_within ?__value__ . ?__value__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/settore> .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?site . ?site a crm:E27_Site ; crm:P89_falls_within ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/settore>  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/trench>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?site . ?site a crm:E27_Site ; crm:P89_falls_within ?__value__ . ?__value__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/saggio> .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?site . ?site a crm:E27_Site ; crm:P89_falls_within ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/saggio>  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/square>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?site . ?site a crm:E27_Site ; crm:P89_falls_within ?__value__ . ?__value__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/quadrato> .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?site . ?site a crm:E27_Site ; crm:P89_falls_within ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/quadrato>  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/formation_mode>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P136i_supported_type_creation ?__value__ . ?__value__ a crm:E83_Type_Creation .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P136i_supported_type_creation ?__term__ . ?__term__ a crm:E83_Type_Creation  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/status>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P2_has_type ?__value__ . ?__value__ crm:P2_has_type <http://www.lynx.com/resource/status> .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crm:P2_has_type ?__term__ . ?__term__ crm:P2_has_type <http://www.lynx.com/resource/status>  . ?__term__ rdfs:label ?__literal__ .}"
     }]
   }'
   >

@@ -1,32 +1,33 @@
 <semantic-search
   search-profile='{
     "categories": [
+      { "iri": "<http://www.w3.org/2001/XMLSchema#string>", "label": "Valore", "thumbnail": "../assets/images/icons/rs-icons/concept.svg" },
       {
         "iri":"<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>",
-        "label":"Object",
+        "label":"Oggetto",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
       },
       {
         "iri":"<http://www.cidoc-crm.org/cidoc-crm/E57_Material>",
-        "label":"Material",
+        "label":"Materiale",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
         "iri":"<http://www.cidoc-crm.org/cidoc-crm/E55_Type>",
-        "label":"Status",
+        "label":"Stato",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
         "iri":"<http://www.cidoc-crm.org/cidoc-crm/E3_Condition_State>",
-        "label":"Condition State",
+        "label":"Stato di conservazione",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {        "iri":"<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
-        "label":"Place",
+        "label":"Luogo",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
       },
       {        "iri": "<http://www.w3.org/2001/XMLSchema#decimal>",
-        "label": "Measurement",
+        "label": "Misura",
         "thumbnail": "../assets/images/icons/rs-icons/height.svg"
       }
     ],
@@ -34,55 +35,55 @@
     "relations": [
       {
         "iri":"<http://www.lynx.com/resource/field/material>",
-        "label":"Material",
+        "label":"Materiale",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>",
-        "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E57_Material>"
+        "hasRange":"<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/status>",
-        "label":"Status",
+        "label":"Stato",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>",
-        "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
+        "hasRange":"<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/condition_state>",
-        "label":"Condition State",
+        "label":"Stato di conservazione",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>",
-        "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E3_Condition_State>"
+        "hasRange":"<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/provenance>",
-        "label":"Provenance",
+        "label":"Provenienza",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>",
-        "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
+        "hasRange":"<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/place_of_discovery>",
-        "label":"Place of Discovery",
+        "label":"Luogo di rinvenimento",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>",
-        "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
+        "hasRange":"<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/site_of_discovery>",
-        "label":"Site of Discovery",
+        "label":"Sito di rinvenimento",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>",
-        "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
+        "hasRange":"<http://www.w3.org/2001/XMLSchema#string>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/depth>",
-        "label":"Depth (cm)",
+        "label":"Profondità (cm)",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>",
         "hasRange":"<http://www.w3.org/2001/XMLSchema#decimal>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/height>",
-        "label":"Height (cm)",
+        "label":"Altezza (cm)",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>",
         "hasRange":"<http://www.w3.org/2001/XMLSchema#decimal>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/lenght>",
-        "label":"Length (cm)",
+        "label":"Lunghezza (cm)",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E18_Physical_Thing>",
         "hasRange":"<http://www.w3.org/2001/XMLSchema#decimal>"
       }
@@ -91,28 +92,28 @@
 
   relations='{
     "<http://www.lynx.com/resource/field/material>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crm:E18_Physical_Thing ; crm:P45_consists_of ?__value__ . ?__value__ a crm:E57_Material .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crm:E18_Physical_Thing ; crm:P45_consists_of ?__term__ . ?__term__ a crm:E57_Material  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/status>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crm:E18_Physical_Thing ; crm:P2_has_type ?__value__ . ?__value__ crm:P2_has_type <http://www.lynx.com/resource/status> .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crm:E18_Physical_Thing ; crm:P2_has_type ?__term__ . ?__term__ crm:P2_has_type <http://www.lynx.com/resource/status>  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/condition_state>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crm:E18_Physical_Thing ; crm:P44_has_condition ?__value__ . ?__value__ a crm:E3_Condition_State .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crm:E18_Physical_Thing ; crm:P44_has_condition ?__term__ . ?__term__ a crm:E3_Condition_State  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/provenance>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crm:E18_Physical_Thing ; crm:P53_has_former_or_current_location ?__value__ . ?__value__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/provenance> .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crm:E18_Physical_Thing ; crm:P53_has_former_or_current_location ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/provenance>  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/place_of_discovery>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crm:E18_Physical_Thing ; crm:P53_has_former_or_current_location ?__value__ . ?__value__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/place-of-discovery> .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crm:E18_Physical_Thing ; crm:P53_has_former_or_current_location ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/place-of-discovery>  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/site_of_discovery>": [{
-      "kind": "resource",
-      "queryPattern": "{$subject a crm:E18_Physical_Thing ; crm:P53_has_former_or_current_location ?__value__ . ?__value__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/site-of-discovery> .}"
+      "kind": "literal",
+      "queryPattern": "{$subject a crm:E18_Physical_Thing ; crm:P53_has_former_or_current_location ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/site-of-discovery>  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/depth>": [{
       "kind": "numeric-range",
@@ -190,13 +191,13 @@
       <div data-flex-self="md-full">
         <semantic-search-result id='result-count'>
           <mp-sparql-result-counts id='query-count' query="SELECT DISTINCT * {}" template='{{#if hasLimit}} <bs-alert bs-style="warning">
-            Showing {{numberOfResults}} of {{totalNumberOfResults}} matches. <strong>Please, refine your search.</strong> </bs-alert>
-            {{else}}<span> found {{numberOfResults}} matches </span>{{/if}}'>
+            Mostrati {{numberOfResults}} di {{totalNumberOfResults}} risultati. <strong>Restringi la ricerca.</strong> </bs-alert>
+            {{else}}<span> {{numberOfResults}} risultati </span>{{/if}}'>
           </mp-sparql-result-counts>
         </semantic-search-result>
         
         <bs-tabs unmount-on-exit=true id='search-results' animation=false>
-          <bs-tab event-key="2" title="Grid">
+          <bs-tab event-key="2" title="Griglia">
             <semantic-search-result id='grid-result'>
               <div class="card-container">
                 <semantic-table
@@ -264,7 +265,7 @@
                   '
                   tuple-template="{{> cardTemplate}}"
                   number-of-displayed-rows="12"
-                  no-result-template='<bs-panel class="info">No matches found</bs-panel>'
+                  no-result-template='<bs-panel class="info">Nessun risultato</bs-panel>'
                   options='{"showFilter":false,"pageSizeSelection":[6,12,24,48]}'>
                   <template id="cardTemplate">
                     <bs-col key="{{subject.value}}" sm="4" style="margin-bottom: 20px;">
@@ -308,23 +309,23 @@
                           
                           {{#if label_type.value}}
                           <p style="margin: 5px 0;">
-                            <strong>Type:</strong> 
+                            <strong>Tipo:</strong> 
                             <span class="label label-info" style="font-size: 11px;">{{label_type.value}}</span>
                           </p>
                           {{/if}}
                           
                           <p style="margin: 5px 0; color: #666; flex: 1; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; font-size: 12px; line-height: 1.4;">
-                            <strong>Description:</strong><br/>
+                            <strong>Descrizione:</strong><br/>
                             {{#if note.value}}
                               {{note.value}}
                             {{else}}
-                              <em>No description available</em>
+                              <em>Nessuna descrizione disponibile</em>
                             {{/if}}
                           </p>
                           
                           <div style="margin-top: auto; padding-top: 10px;">
                             <semantic-link iri="{{subject.value}}" class="btn btn-primary btn-sm btn-block">
-                              View Details
+                              Vedi la scheda
                             </semantic-link>
                           </div>
                         </div>
@@ -336,7 +337,7 @@
             </semantic-search-result>
           </bs-tab>
           
-          <bs-tab event-key="3" title="Table">
+          <bs-tab event-key="3" title="Tabella">
             <semantic-search-result id='table-result-wrapper'>
               <semantic-table id='table-result' query="
               PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -380,18 +381,18 @@
                 "cellTemplate": "<semantic-link iri=\"{{subject.value}}\">{{value.value}}</semantic-link>" 
               },
               {
-                "displayName": "Type", 
+                "displayName": "Tipo", 
                 "cellTemplate": "<div>{{label_type.value}}</div>" 
               },
               {
-                "displayName": "Description", 
+                "displayName": "Descrizione", 
                 "cellTemplate": "<div>{{note.value}}</div>" 
               }]' options='{"showFilter":true, "resultsPerPage":10}'>
               </semantic-table>
             </semantic-search-result>
           </bs-tab>
           
-          <bs-tab event-key="4" title="Map">
+          <bs-tab event-key="4" title="Mappa">
             <semantic-search-result id='map-result-wrapper'>
               <div style='height: 30vw;'>
                 <semantic-map id='map-result' query='
@@ -423,14 +424,17 @@
         <semantic-search-result id='csv-download-wrapper'>
           <mp-sparql-download id='csv-download' query="SELECT * WHERE { }" header="text/csv"
           filename="csv-result.csv">
-          <button class="btn btn-default">Download CSV</button>
+          <button class="btn btn-default">Scarica CSV</button>
         </mp-sparql-download>
       </semantic-search-result>
       <semantic-search-result id='json-download-wrapper'>
         <mp-sparql-download id='json-download' query="SELECT * WHERE { }" header="application/sparql-results+json"
         filename="json-result.json">
-        <button class="btn btn-default">Download JSON</button>
+        <button class="btn btn-default">Scarica JSON</button>
       </mp-sparql-download>
     </semantic-search-result>
   </bs-panel>
 </div>
+  </semantic-search-result-holder>
+  </div>
+</semantic-search>

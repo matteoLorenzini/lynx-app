@@ -3,32 +3,32 @@
     "categories": [
       {
         "iri":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
-        "label":"Person",
+        "label":"Persona",
         "thumbnail": "../assets/images/icons/rs-icons/person.svg"
       },
       {
         "iri":"<http://www.cidoc-crm.org/cidoc-crm/E53_Place>",
-        "label":"Place",
+        "label":"Luogo",
         "thumbnail": "../assets/images/icons/rs-icons/place.svg"
       },
       {
         "iri":"<http://www.cidoc-crm.org/cidoc-crm/E55_Type>",
-        "label":"Type",
+        "label":"Tipo",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
         "iri":"<http://www.cidoc-crm.org/cidoc-crm/E74_Group>",
-        "label":"Institution",
+        "label":"Istituzione",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
         "iri":"<http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object>",
-        "label":"Publication",
+        "label":"Pubblicazione",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
         "iri": "<http://www.w3.org/2001/XMLSchema#decimal>",
-        "label": "Year",
+        "label": "Anno",
         "thumbnail": "../assets/images/icons/rs-icons/concept.svg"
       },
       {
@@ -41,67 +41,67 @@
     "relations": [
       {
         "iri":"<http://www.lynx.com/resource/field/person_occupation>",
-        "label":"Occupation",
+        "label":"Professione",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
         "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/person_birth_place>",
-        "label":"Place of Birth",
+        "label":"Luogo di nascita",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
         "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/person_birth_year>",
-        "label":"Year of Birth",
+        "label":"Anno di nascita",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
         "hasRange":"<http://www.w3.org/2001/XMLSchema#decimal>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/person_event_type>",
-        "label":"Took Part In (Event Type)",
+        "label":"Ha partecipato a (tipo di evento)",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
         "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/person_role>",
-        "label":"Position Held (Role)",
+        "label":"Ruolo ricoperto",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
         "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E55_Type>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/person_activity_place>",
-        "label":"Place of Activity",
+        "label":"Luogo di attività",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
         "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E53_Place>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/person_institution>",
-        "label":"Institution",
+        "label":"Istituzione",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
         "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E74_Group>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/person_teacher>",
-        "label":"Teacher",
+        "label":"Maestro",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
         "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/person_mentor>",
-        "label":"Mentor",
+        "label":"Mentore",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
         "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/person_publication>",
-        "label":"Publication",
+        "label":"Pubblicazione",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
         "hasRange":"<http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object>"
       },
       {
         "iri":"<http://www.lynx.com/resource/field/person_active_year>",
-        "label":"Active in Year",
+        "label":"Attivo nell’anno",
         "hasDomain":"<http://www.cidoc-crm.org/cidoc-crm/E21_Person>",
         "hasRange":"<http://www.w3.org/2001/XMLSchema#decimal>"
       },
@@ -222,13 +222,13 @@
       <div data-flex-self="md-full">
         <semantic-search-result id='result-count'>
           <mp-sparql-result-counts id='query-count' query="SELECT DISTINCT * {}" template='{{#if hasLimit}} <bs-alert bs-style="warning">
-            Showing {{numberOfResults}} of {{totalNumberOfResults}} matches. <strong>Please, refine your search.</strong> </bs-alert>
-            {{else}}<span> found {{numberOfResults}} matches </span>{{/if}}'>
+            Mostrati {{numberOfResults}} di {{totalNumberOfResults}} risultati. <strong>Restringi la ricerca.</strong> </bs-alert>
+            {{else}}<span> {{numberOfResults}} risultati </span>{{/if}}'>
           </mp-sparql-result-counts>
         </semantic-search-result>
 
         <bs-tabs unmount-on-exit=true id='search-results' animation=false>
-          <bs-tab event-key="2" title="Grid">
+          <bs-tab event-key="2" title="Griglia">
             <semantic-search-result id='grid-result'>
               <div class="card-container">
                 <semantic-table
@@ -313,7 +313,7 @@
                   '
                   tuple-template="{{> cardTemplate}}"
                   number-of-displayed-rows="12"
-                  no-result-template='<bs-panel class="info">No matches found</bs-panel>'
+                  no-result-template='<bs-panel class="info">Nessun risultato</bs-panel>'
                   options='{"showFilter":false,"pageSizeSelection":[6,12,24,48]}'>
                   <template id="cardTemplate">
                     <bs-col sm="4" style="margin-bottom: 20px;">
@@ -358,29 +358,29 @@
 
                           {{#if occupation.value}}
                           <p style="margin: 5px 0;">
-                            <strong>Occupation:</strong>
+                            <strong>Professione:</strong>
                             <span class="label label-info" style="font-size: 11px;">{{occupation.value}}</span>
                           </p>
                           {{/if}}
 
                           {{#if birthDate.value}}
                           <p style="margin: 5px 0; font-size: 12px;">
-                            <strong>Born:</strong> {{birthDate.value}}{{#if birthPlace.value}}, {{birthPlace.value}}{{/if}}
+                            <strong>Nascita:</strong> {{birthDate.value}}{{#if birthPlace.value}}, {{birthPlace.value}}{{/if}}
                           </p>
                           {{/if}}
 
                           <p style="margin: 5px 0; color: #666; flex: 1; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; font-size: 12px; line-height: 1.4;">
-                            <strong>Biography:</strong><br/>
+                            <strong>Biografia:</strong><br/>
                             {{#if bio.value}}
                               {{bio.value}}
                             {{else}}
-                              <em>No biography available</em>
+                              <em>Nessuna biografia disponibile</em>
                             {{/if}}
                           </p>
 
                           <div style="margin-top: auto; padding-top: 10px;">
                             <semantic-link iri="{{subject.value}}" class="btn btn-primary btn-sm btn-block">
-                              View Details
+                              Vedi la scheda
                             </semantic-link>
                           </div>
                         </div>
@@ -392,7 +392,7 @@
             </semantic-search-result>
           </bs-tab>
 
-          <bs-tab event-key="3" title="Table">
+          <bs-tab event-key="3" title="Tabella">
             <semantic-search-result id='table-result-wrapper'>
               <semantic-table id='table-result' query="
               PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -446,22 +446,22 @@
                 "cellTemplate": "<semantic-link iri=\"{{subject.value}}\">{{value.value}}</semantic-link>"
               },
               {
-                "displayName": "Occupation",
+                "displayName": "Professione",
                 "cellTemplate": "<div>{{occupation.value}}</div>"
               },
               {
-                "displayName": "Date of Birth",
+                "displayName": "Data di nascita",
                 "cellTemplate": "<div>{{birthDate.value}}</div>"
               },
               {
-                "displayName": "Place of Birth",
+                "displayName": "Luogo di nascita",
                 "cellTemplate": "<div>{{birthPlace.value}}</div>"
               }]' options='{"showFilter":true, "resultsPerPage":10}'>
               </semantic-table>
             </semantic-search-result>
           </bs-tab>
 
-          <bs-tab event-key="4" title="Map">
+          <bs-tab event-key="4" title="Mappa">
             <semantic-search-result id='map-result-wrapper'>
               <div style='height: 30vw;'>
                 <semantic-map id='map-result' query='
@@ -498,14 +498,17 @@
         <semantic-search-result id='csv-download-wrapper'>
           <mp-sparql-download id='csv-download' query="SELECT * WHERE { }" header="text/csv"
           filename="csv-result.csv">
-          <button class="btn btn-default">Download CSV</button>
+          <button class="btn btn-default">Scarica CSV</button>
         </mp-sparql-download>
       </semantic-search-result>
       <semantic-search-result id='json-download-wrapper'>
         <mp-sparql-download id='json-download' query="SELECT * WHERE { }" header="application/sparql-results+json"
         filename="json-result.json">
-        <button class="btn btn-default">Download JSON</button>
+        <button class="btn btn-default">Scarica JSON</button>
       </mp-sparql-download>
     </semantic-search-result>
   </bs-panel>
 </div>
+  </semantic-search-result-holder>
+  </div>
+</semantic-search>

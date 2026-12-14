@@ -130,6 +130,9 @@
 
     <semantic-search-result-holder>
       <div data-flex-self="md-full">
+        <div style="text-align: right; margin: 0 0 6px;">
+          <semantic-link iri="http://www.researchspace.org/resource/ThinkingFrames" urlqueryparam-view="knowledge-map" urlqueryparam-resource="http://www.lynx.com/resource/knowledge-set/opere-d-arte" class="btn btn-default btn-sm" title="Apre tutte le opere d'arte in una mappa della conoscenza (Thinking Frames). I set si creano con la query knowledge-sets.rq">Mappa della conoscenza</semantic-link>
+        </div>
         <semantic-search-result id='result-count'>
           <mp-sparql-result-counts id='query-count' query="SELECT DISTINCT * {}" template='{{#if hasLimit}} <bs-alert bs-style="warning">Mostrati {{numberOfResults}} di {{totalNumberOfResults}} risultati. <strong>Restringi la ricerca.</strong></bs-alert>{{else}}<span> {{numberOfResults}} risultati </span>{{/if}}'>
           </mp-sparql-result-counts>

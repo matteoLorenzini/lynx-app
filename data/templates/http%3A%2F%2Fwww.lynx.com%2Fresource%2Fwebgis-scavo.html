@@ -204,15 +204,15 @@ SELECT (COUNT(DISTINCT ?excavation) AS ?excavations) (COUNT(DISTINCT ?unit) AS ?
     }],
     "<http://www.lynx.com/resource/field/sector>": [{
       "kind": "literal",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?site . ?site a crm:E27_Site ; crm:P89_falls_within ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/settore>  . ?__term__ rdfs:label ?__literal__ .}"
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/settore>  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/trench>": [{
       "kind": "literal",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?site . ?site a crm:E27_Site ; crm:P89_falls_within ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/saggio>  . ?__term__ rdfs:label ?__literal__ .}"
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/saggio>  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/square>": [{
       "kind": "literal",
-      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?site . ?site a crm:E27_Site ; crm:P89_falls_within ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/quadrato>  . ?__term__ rdfs:label ?__literal__ .}"
+      "queryPattern": "{$subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ; crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation . ?excavation crm:P7_took_place_at ?__term__ . ?__term__ a crm:E53_Place ; crm:P2_has_type <http://www.lynx.com/resource/quadrato>  . ?__term__ rdfs:label ?__literal__ .}"
     }],
     "<http://www.lynx.com/resource/field/formation_mode>": [{
       "kind": "literal",
@@ -362,6 +362,7 @@ PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?site (SAMPLE(?name) AS ?label) (COUNT(DISTINCT ?unit) AS ?units) WHERE {
   ?excavation a crmarchaeo:A1_Excavation_Processing_Unit ; crm:P7_took_place_at ?site .
+  ?site a crm:E27_Site .
   OPTIONAL { ?unit crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation }
   OPTIONAL { ?site rdfs:label ?name }
 }

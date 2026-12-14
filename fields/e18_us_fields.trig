@@ -172,9 +172,7 @@
   $subject a crmarchaeo:A2_Stratigraphic_Volume_Unit;
     crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation.
     ?excavation a crmarchaeo:A1_Excavation_Processing_Unit;
-                crm:P7_took_place_at ?site.
-    ?site a crm:E27_Site;
-          crm:P89_falls_within ?place.
+                crm:P7_took_place_at ?place.
     ?place a crm:E53_Place;
            crm:P2_has_type <http://www.lynx.com/resource/area-struttura>;
            rdfs:label ?value
@@ -3360,9 +3358,7 @@ $subject a crm:E18_Physical_Thing;
   $subject a crmarchaeo:A2_Stratigraphic_Volume_Unit;
     crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation.
     ?excavation a crmarchaeo:A1_Excavation_Processing_Unit;
-                crm:P7_took_place_at ?site.
-    ?site a crm:E27_Site;
-          crm:P89_falls_within ?place.
+                crm:P7_took_place_at ?place.
     ?place a crm:E53_Place;
            crm:P2_has_type <http://www.lynx.com/resource/settore>;
            rdfs:label ?value
@@ -3479,9 +3475,7 @@ $subject a crm:E18_Physical_Thing;
   $subject a crmarchaeo:A2_Stratigraphic_Volume_Unit;
     crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation.
     ?excavation a crmarchaeo:A1_Excavation_Processing_Unit;
-                crm:P7_took_place_at ?site.
-    ?site a crm:E27_Site;
-          crm:P89_falls_within ?place.
+                crm:P7_took_place_at ?place.
     ?place a crm:E53_Place;
            crm:P2_has_type <http://www.lynx.com/resource/ambiente-unita-funzionale>;
            rdfs:label ?value
@@ -3620,9 +3614,7 @@ $subject a crm:E18_Physical_Thing;
   $subject a crmarchaeo:A2_Stratigraphic_Volume_Unit;
     crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation.
     ?excavation a crmarchaeo:A1_Excavation_Processing_Unit;
-                crm:P7_took_place_at ?site.
-    ?site a crm:E27_Site;
-          crm:P89_falls_within ?place.
+                crm:P7_took_place_at ?place.
     ?place a crm:E53_Place;
            crm:P2_has_type <http://www.lynx.com/resource/posizione>;
            rdfs:label ?value
@@ -4048,9 +4040,7 @@ $subject a crm:E18_Physical_Thing;
   $subject a crmarchaeo:A2_Stratigraphic_Volume_Unit;
     crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation.
     ?excavation a crmarchaeo:A1_Excavation_Processing_Unit;
-                crm:P7_took_place_at ?site.
-    ?site a crm:E27_Site;
-          crm:P89_falls_within ?place.
+                crm:P7_took_place_at ?place.
     ?place a crm:E53_Place;
            crm:P2_has_type <http://www.lynx.com/resource/saggio>;
            rdfs:label ?value
@@ -4315,9 +4305,7 @@ $subject a crm:E18_Physical_Thing;
   $subject a crmarchaeo:A2_Stratigraphic_Volume_Unit;
     crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation.
     ?excavation a crmarchaeo:A1_Excavation_Processing_Unit;
-                crm:P7_took_place_at ?site.
-    ?site a crm:E27_Site;
-          crm:P89_falls_within ?place.
+                crm:P7_took_place_at ?place.
     ?place a crm:E53_Place;
            crm:P2_has_type <http://www.lynx.com/resource/quadrato>;
            rdfs:label ?value

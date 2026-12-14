@@ -36,6 +36,8 @@ SELECT ?site ?name ?units WHERE { <[[urlParam "matrix"]]> lynx:matrix-in ?site ;
         Clicca una US per aprirne la scheda; trascina per spostarti, rotella o controlli per lo zoom.
       </p>
       <semantic-link iri="http://www.lynx.com/resource/webgis-scavo" urlqueryparam-site="{{site.value}}" class="btn btn-default btn-sm">WebGIS dello scavo</semantic-link>
+      <semantic-link iri="http://www.researchspace.org/resource/ThinkingFrames" urlqueryparam-view="knowledge-map" urlqueryparam-resource="[[urlParam "matrix"]]/set" class="btn btn-default btn-sm" title="Le US del saggio in una mappa della conoscenza (Thinking Frames)">Mappa della conoscenza del saggio</semantic-link>
+      <semantic-link iri="http://www.researchspace.org/resource/ThinkingFrames" urlqueryparam-view="semantic-narrative" class="btn btn-default btn-sm" title="Una nuova narrazione semantica in Thinking Frames: trascina dentro US, foto e la mappa del saggio">Nuova narrazione</semantic-link>
       {{/with}}
     </template>
   </semantic-query>
@@ -364,6 +366,7 @@ SELECT ?site ?matrix ?name ?units WHERE {
           <div style="font-size: 1.4rem; font-weight: 600;">{{name.value}}</div>
           <div style="color: #555; margin: 2px 0 8px;"><semantic-link iri="{{site.value}}"></semantic-link> · {{units.value}} US</div>
           <semantic-link iri="http://www.lynx.com/resource/matrix-scavo" urlqueryparam-matrix="{{matrix.value}}" class="btn btn-primary btn-sm">Apri il Matrix</semantic-link>
+          <semantic-link iri="http://www.researchspace.org/resource/ThinkingFrames" urlqueryparam-view="knowledge-map" urlqueryparam-resource="{{matrix.value}}/set" class="btn btn-default btn-sm">Mappa della conoscenza</semantic-link>
         </div>
         {{/each}}
       </div>

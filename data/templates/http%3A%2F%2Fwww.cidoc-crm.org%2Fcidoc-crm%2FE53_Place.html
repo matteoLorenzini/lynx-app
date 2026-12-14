@@ -105,6 +105,7 @@ SELECT (COUNT(DISTINCT ?unit) AS ?units) WHERE {
               <bs-nav bs-style="tabs">
                 <bs-nav-item event-key="persons">Persone collegate</bs-nav-item>
                 <bs-nav-item event-key="records">Ricerche collegate</bs-nav-item>
+                <bs-nav-item event-key="media">Foto e documenti</bs-nav-item>
                 <bs-nav-item event-key="wikidata">Wikidata</bs-nav-item>
                 <bs-nav-item event-key="authority">Authority</bs-nav-item>
               </bs-nav>
@@ -233,6 +234,65 @@ ORDER BY ?order'
                       </template>
                     </semantic-query>
 
+                  </div>
+                </bs-tab-pane>
+
+                <bs-tab-pane event-key="media">
+                  <div class="rs-resource-tab-container">
+                    <!-- documentazione di scavo (lynx documentation): foto servite da digilib (IIIF), documenti da /images/documenti -->
+                    <hr class="rs-resource-section--headerLine">
+                    <span class="h1 rs-resource-section--header">Fotografie</span>
+                    <semantic-query query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX pico: <http://data.cochrane.org/ontologies/pico/>
+PREFIX rs: <http://www.researchspace.org/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?file (ENCODE_FOR_URI(STR(?file)) AS ?path) (SAMPLE(?label_) AS ?label) (SAMPLE(?type_) AS ?type) WHERE {
+  <[[this]]> crm:P138i_has_representation ?image .
+  ?image pico:preview/rs:PX_has_file_name ?file .
+  OPTIONAL { ?image rdfs:label ?label_ }
+  OPTIONAL { ?image crm:P2_has_type/rdfs:label ?type_ }
+}
+GROUP BY ?file
+ORDER BY ?type ?file' template='{{> photos}}' no-result-template='<p>Nessuna fotografia.</p>'>
+                      <template id="photos">
+                        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                          {{#each bindings}}
+                            <figure style="margin:0; width:220px; text-align:center;">
+                              <a href="/proxy/IIIF/2/{{path.value}}/full/full/0/default.jpg" target="_blank" rel="noopener">
+                                <img src="/proxy/IIIF/2/{{path.value}}/full/!220,160/0/default.jpg" alt="{{label.value}}" loading="lazy"
+                                     style="max-width:220px; max-height:160px; display:block; margin:0 auto;" />
+                              </a>
+                              <figcaption style="font-size:0.75rem;">{{label.value}}</figcaption>
+                            </figure>
+                          {{/each}}
+                        </div>
+                      </template>
+                    </semantic-query>
+
+                    <hr class="rs-resource-section--headerLine">
+                    <span class="h1 rs-resource-section--header">Documenti</span>
+                    <semantic-table query='
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rs: <http://www.researchspace.org/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?file (SAMPLE(?type_) AS ?type) (SAMPLE(?label_) AS ?label) WHERE {
+  <[[this]]> crm:P70i_is_documented_in ?document .
+  ?document rs:PX_has_file_name ?file .
+  OPTIONAL { ?document rdfs:label ?label_ }
+  OPTIONAL { ?document crm:P2_has_type/rdfs:label ?type_ }
+}
+GROUP BY ?file
+ORDER BY ?type ?file'
+                      column-configuration='[
+                        {"displayName": "Tipo", "variableName": "type"},
+                        {"displayName": "Documento", "cellTemplate": "<a href=\"/images/documenti/{{file.value}}\" target=\"_blank\" rel=\"noopener\">{{label.value}}</a>"}
+                      ]'
+                      number-of-displayed-rows=20
+                      no-result-template='<p>Nessun documento.</p>'>
+                    </semantic-table>
                   </div>
                 </bs-tab-pane>
 

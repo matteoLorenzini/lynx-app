@@ -1,42 +1,49 @@
-<!-- Matrix stratigrafico (Harris) di uno scavo, pagina dedicata come il WebGIS.
-       /resource/lynx:matrix-scavo?site=<IRI del sito>   il Matrix dell'intero scavo
-       /resource/lynx:matrix-scavo?us=<IRI della US>      la sequenza di una US (le US sopra e sotto), evidenziata
-     Il Matrix è calcolato da `lynx matrix` (source-data-transformer) e caricato nel grafo
-     http://www.lynx.com/graph/matrix: per ogni US lynx:matrix-site, -label, -status, -x, -y (posizione),
-     -short (numero), -shape (cerchio/quadrato), lynx:matrix-related (US sopra o sotto),
-     lynx:matrix-conflict (relazioni in conflitto); per il disegno i punti di giunzione (status
-     giunzione) uniti da lynx:matrix-segment e le fasce di fase (status fase-pari/dispari, -width,
-     -height). Qui solo lettura e disegno (layout preset: le posizioni vengono dal calcolo). -->
+<!-- Matrix stratigrafico (Harris), pagina dedicata come il WebGIS. Un Matrix per saggio.
+       /resource/lynx:matrix-scavo?site=<sito>               i Matrix dei saggi dello scavo
+       /resource/lynx:matrix-scavo?matrix=<matrix>[&us=<US>]  il Matrix di un saggio (con la US evidenziata)
+       /resource/lynx:matrix-scavo?us=<US>                    la sequenza della US: le US fino a 3 relazioni sopra e sotto
+     Calcolato da `lynx matrix` (source-data-transformer), grafo http://www.lynx.com/graph/matrix:
+     <site>/matrix/<saggio> lynx:matrix-in <sito>, -name, -units; per ogni US lynx:matrix-of <matrix>, -label,
+     -short, -shape, -status, -x, -y, -above (relazioni disegnate); punti di giunzione e fasce di fase.
+     La sequenza di una US ha posizioni proprie: record <US>/matrix/pos/n (lynx:matrix-view <US>/matrix,
+     -node, -x, -y) e linee <US>/matrix/edge/n (-from, -to, -edge). Qui solo lettura e disegno. -->
 
-[[#if (urlParam "us")]]
+[[#if (urlParam "matrix")]]
 
 <div style="padding: 12px 20px 4px;">
   <semantic-query query='
 PREFIX lynx: <http://www.lynx.com/resource/>
-SELECT ?label ?site WHERE { <[[urlParam "us"]]> lynx:matrix-label ?label ; lynx:matrix-site ?site } LIMIT 1'
-    template='{{> unitHead}}'
-    no-result-template='{{> unitMissing}}'>
-    <template id="unitHead">
+SELECT ?site ?name ?units WHERE { <[[urlParam "matrix"]]> lynx:matrix-in ?site ; lynx:matrix-name ?name ; lynx:matrix-units ?units } LIMIT 1'
+    template='{{> matrixHead}}'
+    no-result-template='<p style="color: #666;">Matrix non trovato (lynx matrix, poi matrix.rdf nel grafo http://www.lynx.com/graph/matrix).</p>'>
+    <template id="matrixHead">
       {{#with bindings.[0]}}
       <ol class="breadcrumb" style="margin: 0 0 6px;">
         <li><mp-link title="Home" url="/">Home</mp-link></li>
         <li><semantic-link iri="{{site.value}}"></semantic-link></li>
         <li><semantic-link iri="http://www.lynx.com/resource/matrix-scavo" urlqueryparam-site="{{site.value}}">Matrix stratigrafico</semantic-link></li>
-        <li class="active">{{label.value}}</li>
+        <li class="active">{{name.value}}</li>
       </ol>
-      <h2 style="margin: 6px 0 4px;">Matrix stratigrafico · {{label.value}}</h2>
+      <h2 style="margin: 6px 0 4px;">Matrix stratigrafico · <semantic-link iri="{{site.value}}"></semantic-link> · {{name.value}}</h2>
       <p style="max-width: 980px; color: #444; margin: 0 0 8px;">
-        La posizione della US nel Matrix dello scavo: la US è in blu, le US che le stanno sopra (più recenti)
-        e sotto (più antiche) sono evidenziate, le altre attenuate.
+        Matrix di Harris di <strong>{{units.value}}</strong> unità stratigrafiche del saggio: in alto le più recenti; da ogni US
+        la linea scende alla barra da cui partono le US più antiche su cui si trova. Solo le relazioni dirette
+        (quelle implicite in altre catene sono omesse); le relazioni con US di altri saggi non sono disegnate.
+        Clicca una US per aprirne la scheda; trascina per spostarti, rotella o controlli per lo zoom.
       </p>
-      <semantic-link iri="[[urlParam "us"]]" class="btn btn-default btn-sm">Scheda della US</semantic-link>
-      <semantic-link iri="http://www.lynx.com/resource/matrix-scavo" urlqueryparam-site="{{site.value}}" class="btn btn-primary btn-sm">Matrix dell’intero scavo</semantic-link>
+      <semantic-link iri="http://www.lynx.com/resource/webgis-scavo" urlqueryparam-site="{{site.value}}" class="btn btn-default btn-sm">WebGIS dello scavo</semantic-link>
       {{/with}}
     </template>
-    <template id="unitMissing">
-      <h2 style="margin: 6px 0 4px;">Matrix stratigrafico</h2>
-      <p style="color: #666;">Questa US non ha relazioni di sequenza nel Matrix (o il Matrix non è ancora stato caricato).</p>
-      <semantic-link iri="[[urlParam "us"]]" class="btn btn-default btn-sm">Scheda della US</semantic-link>
+  </semantic-query>
+  <semantic-query query='
+PREFIX lynx: <http://www.lynx.com/resource/>
+SELECT ?other ?name WHERE { <[[urlParam "matrix"]]> lynx:matrix-in ?site . ?other lynx:matrix-in ?site ; lynx:matrix-name ?name . FILTER(?other != <[[urlParam "matrix"]]>) } ORDER BY ?name'
+    template='{{> others}}' no-result-template='<span></span>'>
+    <template id="others">
+      <span style="margin-left: 8px; color: #555;">Altri saggi:</span>
+      {{#each bindings}}
+      <semantic-link iri="http://www.lynx.com/resource/matrix-scavo" urlqueryparam-matrix="{{other.value}}" class="btn btn-default btn-sm">{{name.value}}</semantic-link>
+      {{/each}}
     </template>
   </semantic-query>
 </div>
@@ -54,14 +61,15 @@ SELECT ?label ?site WHERE { <[[urlParam "us"]]> lynx:matrix-label ?label ; lynx:
     query='
 PREFIX lynx: <http://www.lynx.com/resource/>
 CONSTRUCT { ?u ?p ?o . ?u lynx:matrix-view ?view } WHERE {
-  <[[urlParam "us"]]> lynx:matrix-site ?site .
-  ?u lynx:matrix-site ?site .
+  ?u lynx:matrix-of <[[urlParam "matrix"]]> .
   { VALUES ?p { lynx:matrix-segment lynx:matrix-conflict lynx:matrix-label lynx:matrix-short lynx:matrix-shape lynx:matrix-status lynx:matrix-x lynx:matrix-y lynx:matrix-width lynx:matrix-height }
     ?u ?p ?o . }
+  [[#if (urlParam "us")]]
   UNION
   { ?u lynx:matrix-shape ?shape .
     BIND(IF(?u = <[[urlParam "us"]]>, "corrente",
          IF(EXISTS { <[[urlParam "us"]]> lynx:matrix-related ?u }, "collegata", "altra")) AS ?view) }
+  [[/if]]
 }'
     graph-style='[
   {
@@ -179,13 +187,7 @@ CONSTRUCT { ?u ?p ?o . ?u lynx:matrix-view ?view } WHERE {
   {
     "selector": "node[property(<http://www.lynx.com/resource/matrix-view>) = literal(\"altra\")]",
     "style": {
-      "opacity": 0.25
-    }
-  },
-  {
-    "selector": "node[property(<http://www.lynx.com/resource/matrix-view>) = literal(\"collegata\")]",
-    "style": {
-      "border-width": 2.5
+      "opacity": 0.2
     }
   },
   {
@@ -194,46 +196,70 @@ CONSTRUCT { ?u ?p ?o . ?u lynx:matrix-view ?view } WHERE {
       "background-color": "#1a4e8a",
       "color": "#ffffff",
       "border-color": "#1a4e8a",
-      "border-width": 2.5
+      "border-width": 3,
+      "width": 56,
+      "height": 56,
+      "font-size": "13px",
+      "font-weight": "bold"
     }
   }
 ]'
-    no-result-template='<p style="color: #666;">Questa US non è nel Matrix (o il Matrix non è ancora stato caricato).</p>'>
+    no-result-template='<p style="color: #666;">Il Matrix di questo saggio non è ancora stato caricato.</p>'>
     <semantic-graph-layout-preset position-x="<http://www.lynx.com/resource/matrix-x>" position-y="<http://www.lynx.com/resource/matrix-y>" padding=30></semantic-graph-layout-preset>
     <semantic-graph-extension-panzoom></semantic-graph-extension-panzoom>
   </semantic-graph>
 </div>
 
-[[else]][[#if (urlParam "site")]]
+[[else]][[#if (urlParam "us")]]
 
-<ol class="breadcrumb" style="margin: 12px 20px 0;">
-  <li><mp-link title="Home" url="/">Home</mp-link></li>
-  <li><semantic-link iri="http://www.lynx.com/resource/structured-search-place">Luoghi</semantic-link></li>
-  <li><semantic-link iri='[[urlParam "site"]]'></semantic-link></li>
-  <li class="active">Matrix stratigrafico</li>
-</ol>
-
-<div style="padding: 8px 20px 4px;">
-  <h2 style="margin: 6px 0 4px;">Matrix stratigrafico · <semantic-link iri='[[urlParam "site"]]'></semantic-link></h2>
+<div style="padding: 12px 20px 4px;">
   <semantic-query query='
 PREFIX lynx: <http://www.lynx.com/resource/>
-SELECT (COUNT(DISTINCT ?u) AS ?units) WHERE {
-  ?u lynx:matrix-site <[[urlParam "site"]]> ; lynx:matrix-shape ?shape .
-}'
-    template='{{> siteIntro}}'>
-    <template id="siteIntro">
+SELECT ?label ?site ?matrix ?name WHERE {
+  <[[urlParam "us"]]> lynx:matrix-label ?label ; lynx:matrix-of ?matrix .
+  ?matrix lynx:matrix-in ?site ; lynx:matrix-name ?name .
+} LIMIT 1'
+    template='{{> unitHead}}'
+    no-result-template='{{> unitMissing}}'>
+    <template id="unitHead">
       {{#with bindings.[0]}}
+      <ol class="breadcrumb" style="margin: 0 0 6px;">
+        <li><mp-link title="Home" url="/">Home</mp-link></li>
+        <li><semantic-link iri="{{site.value}}"></semantic-link></li>
+        <li><semantic-link iri="http://www.lynx.com/resource/matrix-scavo" urlqueryparam-matrix="{{matrix.value}}">Matrix {{name.value}}</semantic-link></li>
+        <li class="active">{{label.value}}</li>
+      </ol>
+      <h2 style="margin: 6px 0 4px;">{{label.value}} nel Matrix · {{name.value}}</h2>
       <p style="max-width: 980px; color: #444; margin: 0 0 8px;">
-        Matrix di Harris di <strong>{{units.value}}</strong> unità stratigrafiche, dalle relazioni
-        <em>posteriore a</em> / <em>anteriore a</em> delle schede: in alto le US più recenti; da ogni US la linea scende
-        alla barra da cui partono le US più antiche su cui si trova. Sono disegnate solo le relazioni dirette
-        (quelle implicite in altre catene sono omesse).
-        Clicca una US per aprirne la scheda; trascina per spostarti, usa la rotella o i controlli per lo zoom.
+        La sequenza della US: in blu la US, sopra le US più recenti che le stanno sopra, sotto le più antiche,
+        fino a tre relazioni di distanza. Per vederla nell’intero saggio usa «Posizione nel Matrix».
       </p>
+      <semantic-link iri="[[urlParam "us"]]" class="btn btn-default btn-sm">Scheda della US</semantic-link>
+      <semantic-link iri="http://www.lynx.com/resource/matrix-scavo" urlqueryparam-matrix="{{matrix.value}}" urlqueryparam-us="[[urlParam "us"]]" class="btn btn-primary btn-sm">Posizione nel Matrix di {{name.value}}</semantic-link>
       {{/with}}
     </template>
+    <template id="unitMissing">
+      <h2 style="margin: 6px 0 4px;">Matrix stratigrafico</h2>
+      <p style="color: #666;">Questa US non ha relazioni di sequenza nel Matrix (o il Matrix non è ancora stato caricato).</p>
+      <semantic-link iri="[[urlParam "us"]]" class="btn btn-default btn-sm">Scheda della US</semantic-link>
+    </template>
   </semantic-query>
-  <semantic-link iri="http://www.lynx.com/resource/webgis-scavo" urlqueryparam-site='[[urlParam "site"]]' class="btn btn-default btn-sm">WebGIS dello scavo</semantic-link>
+
+  <semantic-query query='
+PREFIX lynx: <http://www.lynx.com/resource/>
+SELECT ?side (GROUP_CONCAT(DISTINCT ?short; separator=", ") AS ?units) WHERE {
+  { ?u lynx:matrix-above <[[urlParam "us"]]> . BIND("Sopra (più recenti)" AS ?side) BIND(1 AS ?order) }
+  UNION
+  { <[[urlParam "us"]]> lynx:matrix-above ?u . BIND("Sotto (più antiche)" AS ?side) BIND(2 AS ?order) }
+  ?u lynx:matrix-short ?short .
+} GROUP BY ?side ?order ORDER BY ?order'
+    template='{{> direct}}' no-result-template='<span></span>'>
+    <template id="direct">
+      <p style="margin: 10px 0 0; color: #333;">
+        {{#each bindings}}<strong>{{side.value}}:</strong> US {{units.value}}{{#unless @last}} &nbsp;·&nbsp; {{/unless}}{{/each}}
+      </p>
+    </template>
+  </semantic-query>
 </div>
 
 <div style="padding: 8px 20px 24px;">
@@ -244,14 +270,16 @@ SELECT (COUNT(DISTINCT ?u) AS ?units) WHERE {
     <span><span style="display: inline-block; width: 28px; border-top: 2px dashed #b3261e; vertical-align: middle;"></span> relazione in conflitto con il resto della sequenza (da verificare)</span>
     <span><span style="display: inline-block; width: 28px; height: 14px; background: #e6e6e6; vertical-align: middle;"></span> fase (dal campo Fase delle schede)</span>
   </div>
-  <semantic-graph height=800 user-zooming-enabled=true
+  <semantic-graph height=600 user-zooming-enabled=true
     hide-predicates='["<http://www.lynx.com/resource/matrix-label>", "<http://www.lynx.com/resource/matrix-short>", "<http://www.lynx.com/resource/matrix-shape>", "<http://www.lynx.com/resource/matrix-status>", "<http://www.lynx.com/resource/matrix-x>", "<http://www.lynx.com/resource/matrix-y>", "<http://www.lynx.com/resource/matrix-width>", "<http://www.lynx.com/resource/matrix-height>", "<http://www.lynx.com/resource/matrix-view>"]'
     query='
 PREFIX lynx: <http://www.lynx.com/resource/>
-CONSTRUCT { ?u ?p ?o } WHERE {
-  ?u lynx:matrix-site <[[urlParam "site"]]> .
-  VALUES ?p { lynx:matrix-segment lynx:matrix-conflict lynx:matrix-label lynx:matrix-short lynx:matrix-shape lynx:matrix-status lynx:matrix-x lynx:matrix-y lynx:matrix-width lynx:matrix-height }
-  ?u ?p ?o .
+CONSTRUCT { ?n lynx:matrix-x ?x . ?n lynx:matrix-y ?y . ?n ?p ?o . ?n lynx:matrix-view ?view . ?a ?edge ?b } WHERE {
+  { ?r lynx:matrix-view <[[urlParam "us"]]/matrix> ; lynx:matrix-node ?n ; lynx:matrix-x ?x ; lynx:matrix-y ?y .
+    OPTIONAL { VALUES ?p { lynx:matrix-label lynx:matrix-short lynx:matrix-shape lynx:matrix-status lynx:matrix-width lynx:matrix-height } ?n ?p ?o }
+    BIND(IF(?n = <[[urlParam "us"]]>, "corrente", "sequenza") AS ?view) }
+  UNION
+  { ?e lynx:matrix-view <[[urlParam "us"]]/matrix> ; lynx:matrix-from ?a ; lynx:matrix-to ?b ; lynx:matrix-edge ?edge . }
 }'
     graph-style='[
   {
@@ -365,9 +393,28 @@ CONSTRUCT { ?u ?p ?o } WHERE {
       "target-arrow-shape": "triangle",
       "target-arrow-color": "#b3261e"
     }
+  },
+  {
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-view>) = literal(\"altra\")]",
+    "style": {
+      "opacity": 0.2
+    }
+  },
+  {
+    "selector": "node[property(<http://www.lynx.com/resource/matrix-view>) = literal(\"corrente\")]",
+    "style": {
+      "background-color": "#1a4e8a",
+      "color": "#ffffff",
+      "border-color": "#1a4e8a",
+      "border-width": 3,
+      "width": 56,
+      "height": 56,
+      "font-size": "13px",
+      "font-weight": "bold"
+    }
   }
 ]'
-    no-result-template='<p style="color: #666;">Il Matrix di questo scavo non è ancora stato caricato (lynx matrix, poi matrix.rdf nel grafo http://www.lynx.com/graph/matrix).</p>'>
+    no-result-template='<p style="color: #666;">Questa US non è nel Matrix (o il Matrix non è ancora stato caricato: lynx matrix, poi matrix.rdf).</p>'>
     <semantic-graph-layout-preset position-x="<http://www.lynx.com/resource/matrix-x>" position-y="<http://www.lynx.com/resource/matrix-y>" padding=30></semantic-graph-layout-preset>
     <semantic-graph-extension-panzoom></semantic-graph-extension-panzoom>
   </semantic-graph>
@@ -377,24 +424,30 @@ CONSTRUCT { ?u ?p ?o } WHERE {
 
 <ol class="breadcrumb" style="margin: 12px 20px 0;">
   <li><mp-link title="Home" url="/">Home</mp-link></li>
+  [[#if (urlParam "site")]]<li><semantic-link iri='[[urlParam "site"]]'></semantic-link></li>[[/if]]
   <li class="active">Matrix stratigrafico</li>
 </ol>
 <div style="padding: 8px 20px 24px;">
-  <h2 style="margin: 6px 0 10px;">Matrix stratigrafico</h2>
+  <h2 style="margin: 6px 0 10px;">Matrix stratigrafico[[#if (urlParam "site")]] · <semantic-link iri='[[urlParam "site"]]'></semantic-link>[[/if]]</h2>
+  <p style="max-width: 980px; color: #444;">Un Matrix di Harris per saggio, dalle relazioni <em>posteriore a</em> / <em>anteriore a</em> delle schede US.</p>
   <semantic-query query='
 PREFIX lynx: <http://www.lynx.com/resource/>
-SELECT ?site (COUNT(DISTINCT ?u) AS ?units) WHERE { ?u lynx:matrix-site ?site ; lynx:matrix-shape ?shape } GROUP BY ?site ORDER BY ?site'
-    template='{{> sites}}'
+SELECT ?site ?matrix ?name ?units WHERE {
+  ?matrix lynx:matrix-in ?site ; lynx:matrix-name ?name ; lynx:matrix-units ?units .
+  [[#if (urlParam "site")]]FILTER(?site = <[[urlParam "site"]]>)[[/if]]
+} ORDER BY ?site ?name'
+    template='{{> matrices}}'
     no-result-template='<p style="color: #666;">Nessun Matrix caricato (lynx matrix, poi matrix.rdf nel grafo http://www.lynx.com/graph/matrix).</p>'>
-    <template id="sites">
-      <ul>
+    <template id="matrices">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; max-width: 1000px;">
         {{#each bindings}}
-        <li style="margin: 4px 0;">
-          <semantic-link iri="{{site.value}}"></semantic-link> · {{units.value}} US
-          · <semantic-link iri="http://www.lynx.com/resource/matrix-scavo" urlqueryparam-site="{{site.value}}">apri il Matrix</semantic-link>
-        </li>
+        <div style="border: 1px solid #cfcfcf; border-radius: 6px; background: #fff; padding: 14px;">
+          <div style="font-size: 1.4rem; font-weight: 600;">{{name.value}}</div>
+          <div style="color: #555; margin: 2px 0 8px;"><semantic-link iri="{{site.value}}"></semantic-link> · {{units.value}} US</div>
+          <semantic-link iri="http://www.lynx.com/resource/matrix-scavo" urlqueryparam-matrix="{{matrix.value}}" class="btn btn-primary btn-sm">Apri il Matrix</semantic-link>
+        </div>
         {{/each}}
-      </ul>
+      </div>
     </template>
   </semantic-query>
 </div>

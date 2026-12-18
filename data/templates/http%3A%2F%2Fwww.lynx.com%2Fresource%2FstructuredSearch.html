@@ -404,18 +404,29 @@
                 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
                 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
                 
-                SELECT DISTINCT ?wkt ?label ?subject WHERE {
+                # un segnaposto per luogo di rinvenimento: quanti reperti dei risultati e di che tipo
+                SELECT ?site ?wkt (COUNT(DISTINCT ?subject) AS ?n)
+                       (GROUP_CONCAT(DISTINCT ?typeName; separator=" · ") AS ?types) WHERE {
                   ?subject a crm:E18_Physical_Thing ;
                            crm:P53_has_former_or_current_location ?site .
                   ?site a crm:E53_Place ;
                         crm:P2_has_type <http://www.lynx.com/resource/site-of-discovery> ;
                         crm:P168_place_is_defined_by ?wkt .
-                  OPTIONAL { ?site crm:P1_is_identified_by/(rdfs:label|skos:prefLabel) ?name }
-                  BIND(COALESCE(?name, STR(?site)) AS ?label)
+                  OPTIONAL {
+                    ?subject crm:P2_has_type ?type .
+                    ?type crm:P2_has_type <http://www.lynx.com/resource/classification> ;
+                          rdfs:label ?typeName .
+                  }
                 }
+                GROUP BY ?site ?wkt
                 ' tuple-template='{{> template }}'>
                 <template id='template'>
-                  <semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link>
+                  <div style="min-width: 240px; max-width: 320px;">
+                    <div style="font-weight: 600; font-size: 1.05em;"><semantic-link iri="{{site.value}}"></semantic-link></div>
+                    <div style="margin: 4px 0;">Reperti dei risultati trovati qui: <strong>{{n.value}}</strong></div>
+                    {{#if types.value}}<div style="font-size: 0.85em; color: #555; margin-bottom: 6px;">{{types.value}}</div>{{/if}}
+                    <semantic-link iri="{{site.value}}" class="btn btn-default btn-xs">Vedi il luogo</semantic-link>
+                  </div>
                 </template>
               </semantic-map>
             </div>

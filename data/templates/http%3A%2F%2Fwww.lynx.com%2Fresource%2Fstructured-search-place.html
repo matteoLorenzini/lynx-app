@@ -121,13 +121,12 @@
                 <semantic-map id='map-result' query='
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
-SELECT ?subject ?label ?wkt WHERE {
+SELECT ?subject ?wkt WHERE {
   {
-    SELECT ?subject (SAMPLE(?ownLabel) AS ?label) (SAMPLE(?point) AS ?wkt) WHERE {
+    SELECT ?subject (SAMPLE(?point) AS ?wkt) WHERE {
       ?subject a crm:E53_Place ;
                crm:P168_place_is_defined_by ?coordinates .
       FILTER(REGEX(STR(?subject), "^http://www[.]lynx[.]com/resource/(place|site)/"))
-      OPTIONAL { ?subject rdfs:label ?ownLabel }
       BIND(STR(?coordinates) AS ?text)
       BIND(IF(REGEX(?text, "^ *POINT", "i"), ?text,
               REPLACE(?text, "^ *(-?[0-9.]+) *[,;] *(-?[0-9.]+) *$", "Point($2 $1)")) AS ?point)
@@ -137,7 +136,7 @@ SELECT ?subject ?label ?wkt WHERE {
 }
                 ' tuple-template='{{> mapTemplate}}'>
                   <template id='mapTemplate'>
-                    <semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link>
+                    <semantic-link iri="{{subject.value}}"></semantic-link>
                   </template>
                 </semantic-map>
               </div>

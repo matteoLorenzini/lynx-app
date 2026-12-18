@@ -93,16 +93,14 @@
                   PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
                   PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-                  SELECT DISTINCT ?wkt ?label ?site WHERE {
+                  SELECT DISTINCT ?wkt ?site WHERE {
                     <[[this]]> crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation .
                     ?excavation crm:P7_took_place_at ?site .
                     ?site crm:P168_place_is_defined_by ?wkt .
-                    OPTIONAL { ?site crm:P1_is_identified_by/(rdfs:label|skos:prefLabel) ?name }
-                    BIND(COALESCE(?name, STR(?site)) AS ?label)
                   }'
                 tuple-template='{{> siteMarker}}'>
                 <template id='siteMarker'>
-                  <semantic-link iri="{{site.value}}">{{label.value}}</semantic-link>
+                  <semantic-link iri="{{site.value}}"></semantic-link>
                 </template>
               </semantic-map>
             </div>

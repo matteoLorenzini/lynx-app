@@ -174,20 +174,18 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
                         PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
                         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-                        SELECT ?wkt ?site ?label WHERE {
+                        SELECT DISTINCT ?wkt ?site WHERE {
                           BIND(<[[this]]> AS ?subject)
                           ?subject a crm:E18_Physical_Thing ;
                                    crm:P53_has_former_or_current_location ?site.
                           ?site a crm:E53_Place;
                                 crm:P2_has_type <http://www.lynx.com/resource/site-of-discovery>;
                                 crm:P168_place_is_defined_by ?wkt.
-                          OPTIONAL { ?site crm:P1_is_identified_by/(rdfs:label|skos:prefLabel) ?name }
-                          BIND(COALESCE(?name, STR(?site)) AS ?label)
                         }
                       '
                       tuple-template='{{> mapTupleTemplate }}'>
                       <template id='mapTupleTemplate'>
-                        <semantic-link iri="{{site.value}}">{{label.value}}</semantic-link>
+                        <semantic-link iri="{{site.value}}"></semantic-link>
                       </template>
                     </semantic-map>
                   </div>

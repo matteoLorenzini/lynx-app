@@ -472,24 +472,22 @@
                 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
                 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-                SELECT ?subject ?wkt (MIN(?label) AS ?label) WHERE {
+                # una riga per persona e luogo: il popup di un luogo elenca le persone e cosa vi è avvenuto
+                SELECT ?subject ?wkt (SAMPLE(?place) AS ?where)
+                       (GROUP_CONCAT(DISTINCT ?what; separator=", ") AS ?events) WHERE {
                   ?subject a crm:E21_Person .
-                  { ?subject crm:P98i_was_born/crm:P7_took_place_at ?place . }
-                  UNION { ?subject crm:P100i_died_in/crm:P7_took_place_at ?place . }
-                  UNION { ?subject crm:P11i_took_part_in/crm:P7_took_place_at ?place . }
-                  UNION { ?subject crm:P14i_performed/crm:P7_took_place_at ?place . }
+                  { ?subject crm:P98i_was_born/crm:P7_took_place_at ?place . BIND("nascita" AS ?what) }
+                  UNION { ?subject crm:P100i_died_in/crm:P7_took_place_at ?place . BIND("morte" AS ?what) }
+                  UNION { ?subject crm:P11i_took_part_in/crm:P7_took_place_at ?place . BIND("attività" AS ?what) }
+                  UNION { ?subject crm:P14i_performed/crm:P7_took_place_at ?place . BIND("attività" AS ?what) }
                   ?place a crm:E53_Place ;
                          crm:P168_place_is_defined_by ?wkt .
-                  OPTIONAL { ?subject crm:P1_is_identified_by/skos:prefLabel ?personName }
-                  OPTIONAL { ?place crm:P1_is_identified_by/skos:prefLabel ?placeIt . FILTER(LANGMATCHES(LANG(?placeIt), "it")) }
-                  OPTIONAL { ?place crm:P1_is_identified_by/skos:prefLabel ?placeName }
-                  OPTIONAL { ?place rdfs:label ?placeRdfsName }
-                  BIND(CONCAT(COALESCE(?personName, STR(?subject)), " — ", COALESCE(?placeIt, ?placeName, ?placeRdfsName, STR(?place))) AS ?label)
                 }
                 GROUP BY ?subject ?wkt
                 ' tuple-template='{{> template }}'>
                 <template id='template'>
-                  <semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link>
+                  <div><semantic-link iri="{{subject.value}}"></semantic-link>
+                    <span style="color: #666; font-size: 0.9em;">— <mp-label iri="{{where.value}}"></mp-label> ({{events.value}})</span></div>
                 </template>
               </semantic-map>
             </div>

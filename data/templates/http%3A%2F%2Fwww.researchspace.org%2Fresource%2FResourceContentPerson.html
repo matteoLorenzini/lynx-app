@@ -151,20 +151,19 @@ ORDER BY ?subject LIMIT 1' template='{{> headerPreview}}'>
                         PREFIX crm:  <http://www.cidoc-crm.org/cidoc-crm/>
                         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-                        SELECT DISTINCT ?wkt ?place ?label WHERE {
+                        SELECT DISTINCT ?wkt ?place WHERE {
                           BIND(<[[this]]> AS ?subject)
                           { ?subject crm:P98i_was_born/crm:P7_took_place_at ?place . }
+                          UNION { ?subject crm:P100i_died_in/crm:P7_took_place_at ?place . }
                           UNION { ?subject crm:P11i_took_part_in/crm:P7_took_place_at ?place . }
                           UNION { ?subject crm:P14i_performed/crm:P7_took_place_at ?place . }
                           ?place a crm:E53_Place ;
                                  crm:P168_place_is_defined_by ?wkt .
-                          OPTIONAL { ?place rdfs:label ?name }
-                          BIND(COALESCE(?name, STR(?place)) AS ?label)
                         }
                       '
                       tuple-template='{{> mapTupleTemplate }}'>
                       <template id='mapTupleTemplate'>
-                        <semantic-link iri="{{place.value}}">{{label.value}}</semantic-link>
+                        <semantic-link iri="{{place.value}}"></semantic-link>
                       </template>
                     </semantic-map>
                   </div>

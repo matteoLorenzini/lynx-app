@@ -121,6 +121,7 @@
   .ol-scale-line { left: 12px; bottom: 12px; }
   #coords { position: absolute; left: calc(var(--rail) + 12px); bottom: 36px; background: rgba(255,255,255,.88); border-radius: 4px; padding: 3px 8px;
             font: 12px ui-monospace, Menlo, monospace; z-index: 3; }
+  #coords:empty { display: none; }
   body.info-open .ol-zoom, body.info-open .ol-zoom-extent, body.info-open .ol-full-screen, body.info-open .ol-attribution { right: calc(var(--info) + 24px); }
   #side.open ~ #coords { left: calc(var(--rail) + var(--side) + 12px); }
   #tip { position: absolute; pointer-events: none; background: rgba(35,38,43,.92); color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 12px; z-index: 8; display: none; white-space: nowrap; }

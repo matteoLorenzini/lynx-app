@@ -479,19 +479,30 @@ SELECT DISTINCT ?value WHERE {
                 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
                 PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
 
-                SELECT DISTINCT ?wkt ?label ?subject WHERE {
+                # un segnaposto per sito: quante US dei risultati e in quali saggi
+                SELECT ?site ?wkt (COUNT(DISTINCT ?subject) AS ?n)
+                       (GROUP_CONCAT(DISTINCT ?trenchName; separator=" · ") AS ?trenches) WHERE {
                   ?subject a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
-                           crm:P1_is_identified_by/crm:P2_has_type? <http://www.lynx.com/resource/us-number> ;
-                           rdfs:label ?usLabel ;
                            crmarchaeo:AP5i_was_partially_or_totally_removed_by ?excavation .
                   ?excavation crm:P7_took_place_at ?site .
                   ?site a crm:E27_Site ;
                         crm:P168_place_is_defined_by ?wkt .
-                  BIND(CONCAT("US ", STR(?usLabel)) AS ?label)
+                  OPTIONAL {
+                    ?excavation crm:P7_took_place_at ?trench .
+                    ?trench crm:P2_has_type <http://www.lynx.com/resource/saggio> ;
+                            rdfs:label ?trenchName .
+                  }
                 }
+                GROUP BY ?site ?wkt
                 ' tuple-template='{{> template }}'>
                 <template id='template'>
-                  <semantic-link iri="{{subject.value}}">{{label.value}}</semantic-link>
+                  <div style="min-width: 240px; max-width: 320px;">
+                    <div style="font-weight: 600; font-size: 1.05em;"><semantic-link iri="{{site.value}}"></semantic-link></div>
+                    <div style="margin: 4px 0;">US dei risultati in questo sito: <strong>{{n.value}}</strong></div>
+                    {{#if trenches.value}}<div style="font-size: 0.85em; color: #555; margin-bottom: 6px;">Saggi: {{trenches.value}}</div>{{/if}}
+                    <semantic-link iri="{{site.value}}" class="btn btn-default btn-xs">Vedi il sito</semantic-link>
+                    <semantic-link iri="http://www.lynx.com/resource/matrix-scavo" urlqueryparam-site="{{site.value}}" class="btn btn-default btn-xs" style="margin-left: 4px;">Matrix dei saggi</semantic-link>
+                  </div>
                 </template>
               </semantic-map>
             </div>

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebGIS dello scavo</title>
+<!--
+  WebGIS dello scavo (lynx-app). Aperto da ResearchSpace: /assets/webgis/index.html?site=<IRI del sito>[&us=<IRI US>]
+  - dati delle US: endpoint SPARQL di ResearchSpace (/sparql), stesso sito;
+  - strati: /assets/gis/<sito>/layers.json e i file accanto, fatti da `lynx gis` (source-data-transformer)
+    e copiati sul server con il comando che stampa `lynx pubblica`. Senza strati restano il punto del sito
+    e l'elenco delle US.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.2.1/ol.css">
+<script src="https://cdn.jsdelivr.net/npm/proj4@2.12.1/dist/proj4.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/ol@10.2.1/dist/ol.js"></script>
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --ink: #23262b; --muted: #6b7078; --line: #e1ded7;
+    --accent: #8c3b2e; --accent-soft: #f3e4df; --pos: #c9772f; --neg: #3c6e9e; --sel: #e0b100;
+    --rail: 56px; --side: 340px; --info: 380px; --top: 56px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font: 14px/1.4 "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  button, input, select { font: inherit; }
+  a { color: var(--accent); }
+
+  #top { position: absolute; inset: 0 0 auto 0; height: var(--top); display: flex; align-items: center; gap: 12px;
+         padding: 0 14px 0 calc(var(--rail) + 14px); background: var(--panel); border-bottom: 1px solid var(--line); z-index: 5; }
+  #title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 30vw; }
+  #title small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  #search { position: relative; }
+  #search input { width: 190px; padding: 7px 10px 7px 30px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); }
+  #search::before { content: "⌕"; position: absolute; left: 11px; top: 5px; color: var(--muted); font-size: 16px; }
+  #chips { display: flex; gap: 8px; overflow-x: auto; flex: 1; scrollbar-width: thin; padding: 4px 0; }
+  .chip { position: relative; }
+  .chip > button { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 18px;
+                   background: var(--panel); cursor: pointer; white-space: nowrap; border-bottom: 3px solid var(--chip, var(--line)); }
+  .chip > button.on { background: var(--accent-soft); border-color: var(--accent); }
+  .chip > button .n { color: var(--muted); font-size: 12px; }
+  .menu { position: fixed; min-width: 200px; max-height: 60vh; overflow: auto; background: var(--panel); border: 1px solid var(--line);
+          border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.12); padding: 6px; z-index: 30; display: none; }
+  .menu.open { display: block; }
+  .menu label { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+  .menu label:hover { background: var(--bg); }
+  .menu .n { margin-left: auto; color: var(--muted); font-size: 12px; }
+  #reset { border: 0; background: none; color: var(--accent); cursor: pointer; white-space: nowrap; display: none; }
+  #count { color: var(--muted); white-space: nowrap; font-size: 13px; }
+
+  #rail { position: absolute; left: 0; top: 0; bottom: 0; width: var(--rail); background: var(--panel); border-right: 1px solid var(--line);
+          display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0; z-index: 6; }
+  #rail .logo { width: 36px; height: 36px; border-radius: 8px; background: var(--accent); color: #fff; display: grid; place-items: center;
+                font-weight: 700; margin-bottom: 8px; text-decoration: none; }
+  #rail button { width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: var(--accent);
+                 cursor: pointer; display: grid; place-items: center; }
+  #rail button:hover { background: var(--accent-soft); }
+  #rail button.on { background: var(--accent); color: #fff; }
+  #rail .sp { flex: 1; }
+
+  #side { position: absolute; top: var(--top); bottom: 0; left: var(--rail); width: var(--side); background: var(--panel);
+          border-right: 1px solid var(--line); z-index: 4; display: none; flex-direction: column; }
+  #side.open { display: flex; }
+  #side header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  #side header button { border: 0; background: none; cursor: pointer; font-size: 18px; color: var(--muted); }
+  #side .body { overflow: auto; flex: 1; padding: 10px 14px 20px; }
+  .group { margin: 4px 0 14px; }
+  .group h4 { margin: 10px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .layer { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .layer input[type=range] { grid-column: 2 / 4; width: 100%; }
+  .layer .swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; vertical-align: -2px; margin-right: 6px; border: 1px solid rgba(0,0,0,.2); }
+  .layer button { border: 0; background: none; cursor: pointer; color: var(--muted); }
+  .radio { display: flex; flex-wrap: wrap; gap: 6px; }
+  .radio label { padding: 4px 10px; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
+  .radio input { display: none; }
+  .radio input:checked + span { color: var(--accent); font-weight: 600; }
+  .note { color: var(--muted); font-size: 12.5px; }
+  .warn { background: #fff7e6; border: 1px solid #f1d49b; padding: 8px 10px; border-radius: 6px; font-size: 13px; margin: 6px 0 12px; }
+
+  .uslist { list-style: none; margin: 0; padding: 0; }
+  .uslist li { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; padding: 7px 6px; border-radius: 6px; cursor: pointer; }
+  .uslist li:hover, .uslist li.sel { background: var(--accent-soft); }
+  .uslist .sym { width: 18px; height: 18px; border: 2px solid var(--pos); border-radius: 50%; }
+  .uslist .sym.neg { border-color: var(--neg); border-radius: 2px; }
+  .uslist .meta { color: var(--muted); font-size: 12px; }
+  .uslist .geo { font-size: 11px; color: var(--muted); }
+  .uslist .geo.yes { color: #2f7d4f; }
+
+  .legend-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  .legend-sym { width: 22px; height: 16px; border-radius: 3px; border: 2px solid; }
+
+  #map { position: absolute; top: var(--top); left: var(--rail); right: 0; bottom: 0; }
+  #side.open ~ #map { left: calc(var(--rail) + var(--side)); }
+
+  #info { position: absolute; top: calc(var(--top) + 12px); right: 12px; bottom: 12px; width: var(--info); max-width: calc(100% - 24px);
+          background: var(--panel); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.18); z-index: 7; display: none; flex-direction: column; overflow: hidden; }
+  #info.open { display: flex; }
+  #info .head { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); position: relative; }
+  #info .head h3 { margin: 0 0 4px; font-size: 18px; }
+  #info .head .close { position: absolute; right: 10px; top: 8px; border: 0; background: none; font-size: 20px; cursor: pointer; color: var(--muted); }
+  #info .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+  .tag.pos { border-color: var(--pos); color: var(--pos); }
+  .tag.neg { border-color: var(--neg); color: var(--neg); }
+  #info .body { overflow: auto; padding: 12px 16px 16px; flex: 1; }
+  #info img { width: 100%; border-radius: 6px; background: var(--bg); min-height: 60px; }
+  #info dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin: 10px 0; }
+  #info dt { color: var(--muted); }
+  #info dd { margin: 0; }
+  #info .text { margin: 8px 0; }
+  #info .text b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px; border-top: 1px solid var(--line); }
+  .btn { display: inline-block; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+         text-decoration: none; cursor: pointer; font-size: 13px; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .rel a { cursor: pointer; margin-right: 6px; }
+
+  .ol-zoom { top: auto; bottom: 46px; left: auto; right: 12px; }
+  .ol-zoom-extent { top: auto; bottom: 110px; left: auto; right: 12px; }
+  .ol-full-screen { top: auto; bottom: 146px; right: 12px; }
+  .ol-control button { background: var(--panel); color: var(--ink); border: 1px solid var(--line); width: 32px; height: 32px; font-size: 16px; }
+  .ol-scale-line { left: 12px; bottom: 12px; }
+  #coords { position: absolute; left: calc(var(--rail) + 12px); bottom: 36px; background: rgba(255,255,255,.88); border-radius: 4px; padding: 3px 8px;
+            font: 12px ui-monospace, Menlo, monospace; z-index: 3; }
+  body.info-open .ol-zoom, body.info-open .ol-zoom-extent, body.info-open .ol-full-screen, body.info-open .ol-attribution { right: calc(var(--info) + 24px); }
+  #side.open ~ #coords { left: calc(var(--rail) + var(--side) + 12px); }
+  #tip { position: absolute; pointer-events: none; background: rgba(35,38,43,.92); color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 12px; z-index: 8; display: none; white-space: nowrap; }
+  #measureTip { background: var(--accent); color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+  #loading { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); z-index: 50; color: var(--muted); }
+  @media (max-width: 760px) { :root { --side: 100vw; --info: 100vw; } #title { display: none; } #search input { width: 120px; } }
+</style>
+</head>
+<body>
+<div id="loading">Caricamento del WebGIS…</div>
+
+<nav id="rail">
+  <a class="logo" id="home" title="Pagina del sito in ResearchSpace" target="_top">L</a>
+  <button data-panel="layers" title="Strati"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 17.5 10 5 10-5"/></svg></button>
+  <button data-panel="list" title="Elenco delle US"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg></button>
+  <button data-panel="legend" title="Legenda"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="3" y="14" width="6" height="5" rx="1"/><path d="M13 6.5h8M13 16.5h8"/></svg></button>
+  <button data-panel="tools" title="Strumenti: misure, coordinate, esportazione"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21H3v-4z"/><path d="m14 6 4 4M10 10l2 2M7 13l2 2"/></svg></button>
+  <div class="sp"></div>
+  <button data-panel="about" title="Informazioni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+</nav>
+
+<header id="top">
+  <div id="title">WebGIS dello scavo<small id="subtitle"></small></div>
+  <div id="search"><input id="q" type="search" placeholder="Cerca US (es. 1043)" list="usnums" autocomplete="off"><datalist id="usnums"></datalist></div>
+  <div id="chips"></div>
+  <button id="reset">Azzera filtri</button>
+  <span id="count"></span>
+</header>
+
+<aside id="side">
+  <header><span id="sideTitle"></span><button id="sideClose" title="Chiudi">×</button></header>
+  <div class="body" id="sideBody"></div>
+</aside>
+
+<div id="map"></div>
+<div id="coords"></div>
+<div id="tip"></div>
+
+<section id="info">
+  <div class="head"><button class="close" id="infoClose" title="Chiudi">×</button><h3 id="infoTitle"></h3><div class="tags" id="infoTags"></div></div>
+  <div class="body" id="infoBody"></div>
+  <div class="links" id="infoLinks"></div>
+</section>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------------------------------------------------
+const params = new URLSearchParams(location.search);
+const SITE = params.get("site") || "http://www.lynx.com/resource/site/2";
+const LYNX = "http://www.lynx.com/resource/";
+const SITE_SLUG = SITE.replace(LYNX, "").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const GIS_BASE = (params.get("gis") || "/assets/gis/" + SITE_SLUG).replace(/\/$/, "") + "/";
+const RS = (iri) => "/resource/?uri=" + encodeURIComponent(iri);
+const PREFIX = `PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
+PREFIX crmdig: <http://www.ics.forth.gr/isl/CRMdig/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rs: <http://www.researchspace.org/ontology/>
+PREFIX lynx: <http://www.lynx.com/resource/>
+`;
+const COLORS = ["#8c3b2e", "#3c6e9e", "#4f8a3a", "#b07d2b", "#7a4f9a", "#2f8a86", "#b5485d", "#5d6b2f"];
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = (id) => document.getElementById(id);
+
+async function sparql(query) {
+  const response = await fetch("/sparql", {
+    method: "POST", credentials: "same-origin",
+    headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/sparql-results+json" },
+    body: "query=" + encodeURIComponent(PREFIX + query),
+  });
+  if (!response.ok) throw new Error("SPARQL " + response.status);
+  return (await response.json()).results.bindings.map((b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value])));
+}
+
+// --- state ---------------------------------------------------------------------------------------------
+const state = {
+  units: new Map(),          // iri -> unit
+  byNumber: new Map(),       // "1043" -> unit
+  filters: { saggio: new Set(), area: new Set(), tipo: new Set(), scheda: new Set() },
+  text: "",
+  colorBy: "tipo",
+  selected: null,
+  manifest: null,
+  layers: [],                // {entry, layer}
+  siteName: "",
+  sitePoint: null,
+};
+const FACETS = [
+  { key: "saggio", label: "Saggio", color: "#8c3b2e" },
+  { key: "area", label: "Area / struttura", color: "#4f8a3a" },
+  { key: "tipo", label: "Tipo di US", color: "#3c6e9e" },
+  { key: "scheda", label: "Scheda", color: "#b07d2b" },
+];
+
+// --- data ----------------------------------------------------------------------------------------------
+async function loadUnits() {
+  const rows = await sparql(`
+SELECT ?us (SAMPLE(?n) AS ?num) (SAMPLE(?sg) AS ?saggio) (SAMPLE(?ar) AS ?area) (SAMPLE(?st) AS ?settore)
+       (SAMPLE(?qd) AS ?quadrato) (SAMPLE(?sh) AS ?shape) (SAMPLE(?stat) AS ?status) (SAMPLE(?mx) AS ?matrix) WHERE {
+  ?us a crmarchaeo:A2_Stratigraphic_Volume_Unit ;
+      crmarchaeo:AP5i_was_partially_or_totally_removed_by ?ex .
+  ?ex crm:P7_took_place_at <${SITE}> .
+  OPTIONAL { ?us rdfs:label ?n }
+  OPTIONAL { ?ex crm:P7_took_place_at ?p1 . ?p1 crm:P2_has_type lynx:saggio ; rdfs:label ?sg }
+  OPTIONAL { ?ex crm:P7_took_place_at ?p2 . ?p2 crm:P2_has_type lynx:area-struttura ; rdfs:label ?ar }
+  OPTIONAL { ?ex crm:P7_took_place_at ?p3 . ?p3 crm:P2_has_type lynx:settore ; rdfs:label ?st }
+  OPTIONAL { ?ex crm:P7_took_place_at ?p4 . ?p4 crm:P2_has_type lynx:quadrato ; rdfs:label ?qd }
+  OPTIONAL { ?us lynx:matrix-shape ?sh }
+  OPTIONAL { ?us lynx:matrix-status ?stat }
+  OPTIONAL { ?us lynx:matrix-of ?mx }
+} GROUP BY ?us`);
+  for (const r of rows) {
+    const num = (r.num || r.us.split("/").pop()).trim();
+    const unit = {
+      iri: r.us, num, saggio: r.saggio || "senza saggio", area: r.area || "", settore: r.settore || "", quadrato: r.quadrato || "",
+      tipo: r.shape === "quadrato" ? "negativa" : "positiva",
+      scheda: r.status === "senza scheda" ? "senza scheda" : "con scheda", matrix: r.matrix || "", features: [],
+    };
+    state.units.set(unit.iri, unit);
+    state.byNumber.set(num, unit);
+  }
+  const site = await sparql(`
+SELECT ?name ?wkt WHERE {
+  OPTIONAL { <${SITE}> crm:P1_is_identified_by ?a . ?a crm:P2_has_type <http://www.researchspace.org/resource/system/vocab/resource_type/primary_appellation> ; crm:P190_has_symbolic_content ?name }
+  OPTIONAL { <${SITE}> crm:P168_place_is_defined_by ?wkt }
+} LIMIT 1`);
+  state.siteName = site[0]?.name || SITE.split("/").pop();
+  const wkt = site[0]?.wkt || "";
+  const m = wkt.match(/POINT\s*\(\s*(-?[\d.]+)\s+(-?[\d.]+)/i);
+  if (m) state.sitePoint = [parseFloat(m[1]), parseFloat(m[2])];
+}
+
+async function loadManifest() {
+  try {
+    const response = await fetch(GIS_BASE + "layers.json", { cache: "no-cache" });
+    if (!response.ok) return null;
+    const manifest = await response.json();
+    if (manifest.crs && manifest.proj4 && !ol.proj.get(manifest.crs)) {
+      proj4.defs(manifest.crs, manifest.proj4);
+      ol.proj.proj4.register(proj4);
+    }
+    return manifest;
+  } catch (e) {
+    return null;
+  }
+}
+
+// --- map -----------------------------------------------------------------------------------------------
+const view = new ol.View({ center: ol.proj.fromLonLat([13.04, 41.265]), zoom: 16, maxZoom: 24 });
+const basemaps = {
+  osm: new ol.layer.Tile({ source: new ol.source.OSM(), visible: true }),
+  sat: new ol.layer.Tile({
+    visible: false,
+    source: new ol.source.XYZ({
+      url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      maxZoom: 20, attributions: "Immagini © Esri, Maxar, Earthstar Geographics",
+    }),
+  }),
+};
+const siteLayer = new ol.layer.Vector({ source: new ol.source.Vector(), zIndex: 50 });
+const measureLayer = new ol.layer.Vector({
+  source: new ol.source.Vector(), zIndex: 100,
+  style: new ol.style.Style({ stroke: new ol.style.Stroke({ color: "#8c3b2e", width: 2, lineDash: [6, 4] }),
+                              fill: new ol.style.Fill({ color: "rgba(140,59,46,.12)" }) }),
+});
+const map = new ol.Map({
+  target: "map", view,
+  layers: [basemaps.osm, basemaps.sat, siteLayer, measureLayer],
+  controls: ol.control.defaults.defaults({ attributionOptions: { collapsible: true } }).extend([
+    new ol.control.ScaleLine({ units: "metric" }),
+    new ol.control.FullScreen({ source: document.body }),
+    new ol.control.ZoomToExtent({ label: "⌂", tipLabel: "Tutto lo scavo", extent: undefined }),
+  ]),
+});
+const zoomExtentControl = map.getControls().getArray().find((c) => c instanceof ol.control.ZoomToExtent);
+
+function colorFor(value, list) {
+  const index = Math.max(0, list.indexOf(value));
+  return COLORS[index % COLORS.length];
+}
+function hexA(hex, alpha) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${alpha})`;
+}
+const saggi = () => [...new Set([...state.units.values()].map((u) => u.saggio))].sort();
+
+function unitColor(unit) {
+  if (!unit) return "#777777";
+  if (state.colorBy === "saggio") return colorFor(unit.saggio, saggi());
+  return unit.tipo === "negativa" ? "#3c6e9e" : "#c9772f";
+}
+const styleCache = new Map();
+function featureStyle(feature, resolution) {
+  const kind = feature.get("_kind");
+  const unit = feature.get("_unit");
+  const visible = unit ? matches(unit) : true;
+  const selected = unit && state.selected === unit;
+  const showLabel = resolution < 0.12;
+  if (kind === "saggi") {
+    return new ol.style.Style({
+      stroke: new ol.style.Stroke({ color: "#23262b", width: 2, lineDash: [8, 5] }),
+      fill: new ol.style.Fill({ color: "rgba(255,255,255,0.04)" }),
+      text: resolution < 1.2 ? new ol.style.Text({
+        text: String(feature.get("_saggio") || ""), font: "600 13px sans-serif", overflow: true,
+        fill: new ol.style.Fill({ color: "#23262b" }), stroke: new ol.style.Stroke({ color: "#fff", width: 3 }) }) : undefined,
+    });
+  }
+  if (kind === "us" || kind === "punti") {
+    const base = unitColor(unit);
+    const labelled = showLabel && !(kind === "punti" && unit && unit.features.some((f) => f.get("_kind") === "us"));
+    const alpha = visible ? 1 : 0.12;
+    const key = [kind, base, visible, selected, labelled && visible, feature.get("_us")].join("|");
+    if (styleCache.has(key)) return styleCache.get(key);
+    const stroke = new ol.style.Stroke({ color: selected ? "#e0b100" : hexA(base, alpha), width: selected ? 4 : 1.5,
+                                         lineDash: unit && unit.tipo === "negativa" ? [5, 3] : undefined });
+    const fill = new ol.style.Fill({ color: hexA(base, visible ? (selected ? 0.55 : 0.32) : 0.04) });
+    const text = labelled && visible ? new ol.style.Text({
+      text: feature.get("_us") ? String(feature.get("_us")) : "", font: "600 12px sans-serif", overflow: true,
+      fill: new ol.style.Fill({ color: "#23262b" }), stroke: new ol.style.Stroke({ color: "#fff", width: 3 }),
+      offsetY: kind === "punti" ? -12 : 0 }) : undefined;
+    const style = kind === "punti"
+      ? new ol.style.Style({ image: new ol.style.Circle({ radius: selected ? 8 : 5, fill, stroke }), text })
+      : new ol.style.Style({ stroke, fill, text });
+    styleCache.set(key, style);
+    return style;
+  }
+  return new ol.style.Style({
+    stroke: new ol.style.Stroke({ color: "#5d6b2f", width: 1.5 }),
+    fill: new ol.style.Fill({ color: "rgba(93,107,47,.15)" }),
+    image: new ol.style.Circle({ radius: 4, fill: new ol.style.Fill({ color: "#5d6b2f" }) }),
+  });
+}
+
+function addLayers(manifest) {
+  const projection = manifest.crs;
+  const loading = [];
+  for (const entry of manifest.layers) {
+    let layer;
+    if (entry.type === "vector") {
+      const source = new ol.source.Vector();
+      const format = new ol.format.GeoJSON({ dataProjection: projection, featureProjection: "EPSG:3857" });
+      loading.push(fetch(GIS_BASE + entry.url).then((r) => r.ok ? r.json() : Promise.reject(new Error(entry.url + " " + r.status)))
+        .then((json) => {
+          const features = format.readFeatures(json);
+          for (const feature of features) {
+            feature.set("_kind", entry.kind);
+            feature.set("_layer", entry.name);
+            const number = feature.get("_us");
+            const unit = number ? state.byNumber.get(String(number)) : null;
+            if (unit) { feature.set("_unit", unit); unit.features.push(feature); }
+          }
+          source.addFeatures(features);
+        })
+        .catch((error) => { entry.error = error.message; }));
+      layer = new ol.layer.Vector({ source, style: featureStyle, declutter: false,
+                                    zIndex: { raster: 1, altro: 10, saggi: 20, us: 30, punti: 40 }[entry.kind] || 10 });
+    } else if (entry.type === "image") {
+      layer = new ol.layer.Image({
+        source: new ol.source.ImageStatic({ url: GIS_BASE + entry.url, imageExtent: entry.extent, projection }),
+        zIndex: 1,
+      });
+    } else if (entry.type === "geotiff") {
+      layer = new ol.layer.WebGLTile({
+        source: new ol.source.GeoTIFF({ sources: [{ url: GIS_BASE + entry.url }], convertToRGB: "auto", normalize: true }),
+        zIndex: 1,
+      });
+    }
+    if (!layer) continue;
+    layer.setVisible(entry.visible !== false);
+    map.addLayer(layer);
+    state.layers.push({ entry, layer });
+  }
+  return Promise.all(loading);
+}
+
+function drawSite() {
+  if (!state.sitePoint) return;
+  const feature = new ol.Feature(new ol.geom.Point(ol.proj.fromLonLat(state.sitePoint)));
+  feature.set("_kind", "site");
+  feature.setStyle((f, resolution) => new ol.style.Style({
+    image: new ol.style.Circle({ radius: 9, fill: new ol.style.Fill({ color: "#8c3b2e" }), stroke: new ol.style.Stroke({ color: "#fff", width: 3 }) }),
+    text: new ol.style.Text({ text: state.siteName, offsetY: -20, font: "600 13px sans-serif",
+                              fill: new ol.style.Fill({ color: "#23262b" }), stroke: new ol.style.Stroke({ color: "#fff", width: 4 }) }),
+  }));
+  siteLayer.getSource().addFeature(feature);
+}
+
+function dataExtent() {
+  let extent = ol.extent.createEmpty();
+  for (const { layer, entry } of state.layers) {
+    if (entry.type === "vector") ol.extent.extend(extent, layer.getSource().getExtent());
+  }
+  if (ol.extent.isEmpty(extent) && state.manifest?.extent) {
+    extent = ol.proj.transformExtent(state.manifest.extent, state.manifest.crs, "EPSG:3857");
+  }
+  if (ol.extent.isEmpty(extent) && state.sitePoint) {
+    const p = ol.proj.fromLonLat(state.sitePoint);
+    extent = ol.extent.buffer([p[0], p[1], p[0], p[1]], 250);
+  }
+  return extent;
+}
+let fitted = false;
+function fitAll(force = true, duration = 300) {
+  const extent = dataExtent();
+  if (ol.extent.isEmpty(extent)) return;
+  zoomExtentControl.extent = extent;
+  if (force || !fitted) { view.fit(extent, { padding: [40, 40, 40, 40], maxZoom: 21, duration: force ? duration : 0 }); fitted = true; }
+}
+
+// --- filters -------------------------------------------------------------------------------------------
+function matches(unit, except) {
+  for (const { key } of FACETS) {
+    if (key === except) continue;
+    const chosen = state.filters[key];
+    if (chosen.size && !chosen.has(unit[key] || "—")) return false;
+  }
+  if (state.text && !unit.num.toLowerCase().includes(state.text)) return false;
+  return true;
+}
+const filtered = () => [...state.units.values()].filter((u) => matches(u)).sort((a, b) =>
+  a.saggio.localeCompare(b.saggio) || a.num.localeCompare(b.num, "it", { numeric: true }));
+
+let openFacet = null;             // {key, left, top}: the filter menu being used stays open while it changes
+function renderChips() {
+  const box = $("chips");
+  box.innerHTML = "";
+  document.querySelectorAll("body > .menu").forEach((m) => m.remove());
+  for (const facet of FACETS) {
+    const values = new Map();
+    for (const unit of state.units.values()) {
+      const value = unit[facet.key] || "—";
+      if (facet.key === "area" && !unit.area) continue;
+      values.set(value, (values.get(value) || 0) + (matches(unit, facet.key) ? 1 : 0));
+    }
+    if (values.size < 2 && !state.filters[facet.key].size) continue;
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.style.setProperty("--chip", facet.color);
+    const chosen = state.filters[facet.key];
+    chip.innerHTML = `<button class="${chosen.size ? "on" : ""}">${esc(facet.label)}${chosen.size ? ` <span class="n">(${chosen.size})</span>` : ""} ▾</button>`;
+    const menu = document.createElement("div");
+    menu.className = "menu";
+    menu.dataset.facet = facet.key;
+    menu.innerHTML = [...values.entries()].sort((a, b) => a[0].localeCompare(b[0], "it", { numeric: true })).map(([value, n]) =>
+      `<label><input type="checkbox" value="${esc(value)}" ${chosen.has(value) ? "checked" : ""}> ${esc(value)} <span class="n">${n}</span></label>`).join("");
+    menu.addEventListener("change", (event) => {
+      const value = event.target.value;
+      event.target.checked ? chosen.add(value) : chosen.delete(value);
+      openFacet = { key: facet.key, left: menu.style.left, top: menu.style.top };
+      refresh();
+    });
+    chip.querySelector("button").addEventListener("click", (event) => {
+      event.stopPropagation();
+      const open = menu.classList.contains("open");
+      document.querySelectorAll(".menu.open").forEach((m) => m.classList.remove("open"));
+      if (!open) {
+        const r = event.currentTarget.getBoundingClientRect();
+        menu.style.left = r.left + "px";
+        menu.style.top = r.bottom + 6 + "px";
+        menu.classList.add("open");
+      }
+    });
+    document.body.appendChild(menu);
+    if (openFacet && openFacet.key === facet.key) {
+      menu.style.left = openFacet.left;
+      menu.style.top = openFacet.top;
+      menu.classList.add("open");
+    }
+    box.appendChild(chip);
+  }
+}
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".menu")) {
+    document.querySelectorAll(".menu.open").forEach((m) => m.classList.remove("open"));
+    openFacet = null;
+  }
+});
+
+function refresh() {
+  renderChips();
+  const list = filtered();
+  const withGeometry = list.filter((u) => u.features.length).length;
+  const total = state.units.size;
+  $("count").textContent = `${list.length} di ${total} US` + (state.manifest ? ` · ${withGeometry} sulla mappa` : "");
+  $("reset").style.display = Object.values(state.filters).some((s) => s.size) || state.text ? "inline" : "none";
+  styleCache.clear();
+  for (const { layer, entry } of state.layers) if (entry.type === "vector") layer.changed();
+  renderSide();
+}
+$("reset").addEventListener("click", () => {
+  Object.values(state.filters).forEach((s) => s.clear());
+  state.text = "";
+  openFacet = null;
+  $("q").value = "";
+  refresh();
+});
+$("q").addEventListener("input", (event) => {
+  state.text = event.target.value.trim().toLowerCase();
+  const exact = state.byNumber.get(event.target.value.trim());
+  refresh();
+  if (exact && event.inputType === "insertReplacementText") select(exact, true);
+});
+$("q").addEventListener("keydown", (event) => {
+  if (event.key !== "Enter") return;
+  const unit = state.byNumber.get(event.target.value.trim()) || filtered()[0];
+  if (unit) select(unit, true);
+});
+
+// --- side panels ---------------------------------------------------------------------------------------
+let panel = null;
+document.querySelectorAll("#rail button").forEach((button) => button.addEventListener("click", () => {
+  panel = panel === button.dataset.panel ? null : button.dataset.panel;
+  renderSide();
+}));
+$("sideClose").addEventListener("click", () => { panel = null; renderSide(); });
+
+function renderSide() {
+  document.querySelectorAll("#rail button").forEach((b) => b.classList.toggle("on", b.dataset.panel === panel));
+  $("side").classList.toggle("open", !!panel);
+  setTimeout(() => map.updateSize(), 0);
+  if (!panel) return;
+  const body = $("sideBody");
+  if (panel === "layers") {
+    $("sideTitle").textContent = "Strati";
+    let html = `<div class="group"><h4>Mappa di base</h4><div class="radio">
+      <label><input type="radio" name="base" value="osm" ${basemaps.osm.getVisible() ? "checked" : ""}><span>Stradale</span></label>
+      <label><input type="radio" name="base" value="sat" ${basemaps.sat.getVisible() ? "checked" : ""}><span>Satellite</span></label>
+      <label><input type="radio" name="base" value="none" ${!basemaps.osm.getVisible() && !basemaps.sat.getVisible() ? "checked" : ""}><span>Nessuna</span></label></div></div>`;
+    html += `<div class="group"><h4>Strati dello scavo</h4>`;
+    if (!state.layers.length) {
+      html += `<div class="warn">Nessuno strato GIS per questo sito. Gli shapefile (saggi, US, punti) e le ortofoto si
+        aggiungono con <code>lynx gis</code> (after.gis nel dataset) e si copiano sul server con il comando di
+        <code>lynx pubblica</code>. Intanto: punto del sito ed elenco delle US.</div>`;
+    }
+    for (const [i, { entry, layer }] of [...state.layers.entries()].reverse()) {
+      const color = { saggi: "#23262b", us: "#c9772f", punti: "#3c6e9e", raster: "#999", altro: "#5d6b2f" }[entry.kind];
+      html += `<div class="layer"><input type="checkbox" data-layer="${i}" ${layer.getVisible() ? "checked" : ""}>
+        <span><span class="swatch" style="background:${color}"></span>${esc(entry.name)}
+        ${entry.count != null ? `<span class="note">· ${entry.count}</span>` : ""}
+        ${entry.error ? `<br><span class="note" style="color:#b5485d">non caricato: ${esc(entry.error)}</span>` : ""}</span>
+        <button data-zoom="${i}" title="Zoom sullo strato">⤢</button>
+        <input type="range" min="0" max="100" value="${Math.round(layer.getOpacity() * 100)}" data-opacity="${i}" title="Trasparenza"></div>`;
+    }
+    html += `</div><div class="group"><h4>Colora le US per</h4><div class="radio">
+      <label><input type="radio" name="colorBy" value="tipo" ${state.colorBy === "tipo" ? "checked" : ""}><span>Tipo (positiva / negativa)</span></label>
+      <label><input type="radio" name="colorBy" value="saggio" ${state.colorBy === "saggio" ? "checked" : ""}><span>Saggio</span></label></div></div>`;
+    body.innerHTML = html;
+    body.querySelectorAll("input[name=base]").forEach((input) => input.addEventListener("change", () => {
+      basemaps.osm.setVisible(input.value === "osm");
+      basemaps.sat.setVisible(input.value === "sat");
+    }));
+    body.querySelectorAll("input[name=colorBy]").forEach((input) => input.addEventListener("change", () => {
+      state.colorBy = input.value; refresh();
+    }));
+    body.querySelectorAll("[data-layer]").forEach((input) => input.addEventListener("change", () =>
+      state.layers[input.dataset.layer].layer.setVisible(input.checked)));
+    body.querySelectorAll("[data-opacity]").forEach((input) => input.addEventListener("input", () =>
+      state.layers[input.dataset.opacity].layer.setOpacity(input.value / 100)));
+    body.querySelectorAll("[data-zoom]").forEach((button) => button.addEventListener("click", () => {
+      const { layer, entry } = state.layers[button.dataset.zoom];
+      const extent = entry.type === "vector" ? layer.getSource().getExtent()
+        : entry.extent ? ol.proj.transformExtent(entry.extent, state.manifest.crs, "EPSG:3857") : null;
+      if (extent && !ol.extent.isEmpty(extent)) view.fit(extent, { padding: [40, 40, 40, 40], duration: 300 });
+    }));
+  } else if (panel === "list") {
+    const list = filtered();
+    $("sideTitle").textContent = `Unità stratigrafiche (${list.length})`;
+    const groups = new Map();
+    for (const unit of list) {
+      if (!groups.has(unit.saggio)) groups.set(unit.saggio, []);
+      groups.get(unit.saggio).push(unit);
+    }
+    let html = "";
+    for (const [saggio, units] of groups) {
+      html += `<div class="group"><h4>${esc(saggio)} · ${units.length}</h4><ul class="uslist">` + units.map((u) =>
+        `<li data-us="${esc(u.iri)}" class="${state.selected === u ? "sel" : ""}"><span class="sym ${u.tipo === "negativa" ? "neg" : ""}"></span>
+          <span><b>US ${esc(u.num)}</b><br><span class="meta">${esc([u.area, u.settore && "settore " + u.settore, u.quadrato && "q. " + u.quadrato].filter(Boolean).join(" · ") || u.tipo)}</span></span>
+          <span class="geo ${u.features.length ? "yes" : ""}" title="${u.features.length ? "Ha una geometria" : "Senza geometria"}">${u.features.length ? "◆ mappa" : "—"}</span></li>`).join("") + "</ul></div>";
+    }
+    body.innerHTML = html || `<p class="note">Nessuna US con questi filtri.</p>`;
+    body.querySelectorAll("li[data-us]").forEach((li) => li.addEventListener("click", () => select(state.units.get(li.dataset.us), true)));
+  } else if (panel === "legend") {
+    $("sideTitle").textContent = "Legenda";
+    let html = `<div class="group"><h4>Unità stratigrafiche</h4>`;
+    if (state.colorBy === "tipo") {
+      html += `<div class="legend-row"><span class="legend-sym" style="border-color:#c9772f;background:${hexA("#c9772f", .32)}"></span>US positiva (strato, riempimento, struttura)</div>
+               <div class="legend-row"><span class="legend-sym" style="border-color:#3c6e9e;border-style:dashed;background:${hexA("#3c6e9e", .32)}"></span>US negativa (taglio)</div>`;
+    } else {
+      html += saggi().map((s) => `<div class="legend-row"><span class="legend-sym" style="border-color:${colorFor(s, saggi())};background:${hexA(colorFor(s, saggi()), .32)}"></span>${esc(s)}</div>`).join("");
+    }
+    html += `<div class="legend-row"><span class="legend-sym" style="border-color:#e0b100;border-width:3px"></span>US selezionata</div>
+             <div class="legend-row"><span class="legend-sym" style="border-color:#ccc;background:rgba(0,0,0,.03)"></span>Fuori dai filtri</div></div>
+             <div class="group"><h4>Scavo</h4>
+             <div class="legend-row"><span class="legend-sym" style="border-color:#23262b;border-style:dashed"></span>Limite del saggio</div>
+             <div class="legend-row"><span class="legend-sym" style="border-radius:50%;border-color:#fff;background:#8c3b2e;width:16px;height:16px"></span>Sito</div></div>
+             <p class="note">Il numero della US compare zoomando. Il tratteggio indica le US negative.</p>`;
+    body.innerHTML = html;
+  } else if (panel === "tools") {
+    $("sideTitle").textContent = "Strumenti";
+    body.innerHTML = `<div class="group"><h4>Misura</h4>
+        <button class="btn" data-measure="LineString">Distanza</button> <button class="btn" data-measure="Polygon">Area</button>
+        <button class="btn" data-measure="clear">Cancella misure</button>
+        <p class="note">Clic per aggiungere punti, doppio clic per finire. Le misure sono calcolate sull'ellissoide.</p></div>
+      <div class="group"><h4>Coordinate</h4><p class="note">In basso a sinistra: ${state.manifest ? esc(state.manifest.crs) + " (E, N) e " : ""}WGS84 (lat, lon) del puntatore.
+        Clic destro sulla mappa per copiarle.</p></div>
+      <div class="group"><h4>Esporta</h4><button class="btn" id="exportGeo">GeoJSON delle US filtrate</button>
+        <button class="btn" id="exportCsv">CSV delle US filtrate</button>
+        <p class="note">Il GeoJSON contiene le US con geometria, in WGS84; il CSV tutte le US filtrate.</p></div>`;
+    body.querySelectorAll("[data-measure]").forEach((b) => b.addEventListener("click", () => measure(b.dataset.measure)));
+    $("exportGeo").addEventListener("click", exportGeoJSON);
+    $("exportCsv").addEventListener("click", exportCSV);
+  } else if (panel === "about") {
+    $("sideTitle").textContent = "Informazioni";
+    body.innerHTML = `<p><b>${esc(state.siteName)}</b></p>
+      <p class="note">Dati delle US: ResearchSpace (schede US, Matrix). Strati: ${state.manifest ? `${state.layers.length} da <code>${esc(GIS_BASE)}layers.json</code>, sistema ${esc(state.manifest.crs)}` : "nessuno"}.</p>
+      <p><a class="btn" target="_top" href="${RS(SITE)}">Pagina del sito</a>
+         <a class="btn" target="_top" href="/resource/lynx:matrix-scavo?site=${encodeURIComponent(SITE)}">Matrix dei saggi</a></p>`;
+  }
+}
+
+// --- selection and info card ---------------------------------------------------------------------------
+async function select(unit, zoom) {
+  if (!unit) return;
+  state.selected = unit;
+  styleCache.clear();
+  for (const { layer, entry } of state.layers) if (entry.type === "vector") layer.changed();
+  if (panel === "list") renderSide();
+  if (zoom && unit.features.length) {
+    const extent = ol.extent.createEmpty();
+    unit.features.forEach((f) => ol.extent.extend(extent, f.getGeometry().getExtent()));
+    view.fit(ol.extent.buffer(extent, 4), { maxZoom: 22, duration: 300, padding: [60, 420, 60, 60] });
+  }
+  const url = new URL(location.href);
+  url.searchParams.set("us", unit.iri);
+  history.replaceState(null, "", url);
+  $("info").classList.add("open");
+  document.body.classList.add("info-open");
+  $("infoTitle").textContent = "US " + unit.num;
+  $("infoTags").innerHTML = [`<span class="tag ${unit.tipo === "negativa" ? "neg" : "pos"}">${unit.tipo}</span>`,
+    `<span class="tag">${esc(unit.saggio)}</span>`, unit.scheda === "senza scheda" ? `<span class="tag">senza scheda</span>` : "",
+    unit.features.length ? "" : `<span class="tag" title="Nessuna geometria negli strati">senza geometria</span>`].join("");
+  const matrixLink = unit.matrix ? `/resource/lynx:matrix-scavo?matrix=${encodeURIComponent(unit.matrix)}&us=${encodeURIComponent(unit.iri)}` :
+    `/resource/lynx:matrix-scavo?us=${encodeURIComponent(unit.iri)}`;
+  $("infoLinks").innerHTML = `<a class="btn primary" target="_top" href="${RS(unit.iri)}">Scheda US</a>
+    <a class="btn" target="_top" href="${matrixLink}">Nel Matrix</a>
+    <a class="btn" target="_top" href="/resource/Default:ThinkingFrames?view=knowledge-map&resource=${encodeURIComponent(unit.iri + "/knowledge-set")}">Mappa della conoscenza</a>
+    ${unit.features.length ? `<button class="btn" id="zoomUs">Zoom</button>` : ""}`;
+  $("zoomUs")?.addEventListener("click", () => select(unit, true));
+  $("infoBody").innerHTML = `<dl>${[["Area / struttura", unit.area], ["Settore", unit.settore], ["Quadrato", unit.quadrato]]
+    .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl><p class="note">Caricamento…</p>`;
+  const iri = unit.iri;
+  const [texts, extra] = await Promise.all([
+    sparql(`SELECT ?kind ?text WHERE {
+      <${iri}> crm:P67i_is_referred_to_by ?d .
+      { ?d rdfs:label ?text } UNION { ?d crm:P190_has_symbolic_content ?text }
+      OPTIONAL { ?d crm:P2_has_type ?t OPTIONAL { ?t rdfs:label ?kindLabel } }
+      BIND(COALESCE(?kindLabel, REPLACE(STR(?t), "^.*/", ""), "Descrizione") AS ?kind)
+    }`),
+    sparql(`SELECT ?file
+      (GROUP_CONCAT(DISTINCT ?above; separator="|") AS ?aboves) (GROUP_CONCAT(DISTINCT ?below; separator="|") AS ?belows)
+      (GROUP_CONCAT(DISTINCT ?comp; separator=", ") AS ?components) WHERE {
+      OPTIONAL { <${iri}> rs:PX_has_main_representation/crmdig:L60i_is_documented_by/crmdig:L11_had_output/rs:PX_has_file_name ?file }
+      OPTIONAL { ?a lynx:matrix-above <${iri}> . BIND(STR(?a) AS ?above) }
+      OPTIONAL { <${iri}> lynx:matrix-above ?b . BIND(STR(?b) AS ?below) }
+      OPTIONAL { <${iri}> crmarchaeo:AP21_contains ?c . ?c rdfs:label ?comp }
+    } GROUP BY ?file LIMIT 1`),
+  ]).catch(() => [[], []]);
+  if (state.selected !== unit) return;
+  const e = extra[0] || {};
+  const relation = (list) => (list || "").split("|").filter(Boolean).map((i) => state.units.get(i))
+    .filter(Boolean).sort((a, b) => a.num.localeCompare(b.num, "it", { numeric: true }))
+    .map((u) => `<a data-us="${esc(u.iri)}">US ${esc(u.num)}</a>`).join("") || `<span class="note">—</span>`;
+  const seen = new Set();
+  const textHtml = texts.filter((t) => t.text && !seen.has(t.text) && seen.add(t.text)).map((t) =>
+    `<div class="text"><b>${esc(t.kind.replace(/-/g, " "))}</b>${esc(t.text)}</div>`).join("");
+  $("infoBody").innerHTML =
+    (e.file ? `<a target="_top" href="${RS(iri)}"><img alt="US ${esc(unit.num)}" src="/proxy/IIIF/2/${encodeURIComponent(e.file)}/full/!760,500/0/default.jpg"></a>` : "") +
+    `<dl>${[["Saggio", unit.saggio], ["Area / struttura", unit.area], ["Settore", unit.settore], ["Quadrato", unit.quadrato], ["Componenti", e.components]]
+      .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}
+      <dt>Sopra (più recenti)</dt><dd class="rel">${relation(e.aboves)}</dd>
+      <dt>Sotto (più antiche)</dt><dd class="rel">${relation(e.belows)}</dd></dl>` +
+    (textHtml || `<p class="note">Nessuna descrizione.</p>`);
+  $("infoBody").querySelectorAll("a[data-us]").forEach((a) => a.addEventListener("click", () => select(state.units.get(a.dataset.us), true)));
+}
+$("infoClose").addEventListener("click", () => {
+  $("info").classList.remove("open");
+  document.body.classList.remove("info-open");
+  state.selected = null;
+  styleCache.clear();
+  for (const { layer, entry } of state.layers) if (entry.type === "vector") layer.changed();
+  const url = new URL(location.href);
+  url.searchParams.delete("us");
+  history.replaceState(null, "", url);
+  if (panel === "list") renderSide();
+});
+
+// --- map interaction -----------------------------------------------------------------------------------
+let measuring = null;
+map.on("singleclick", (event) => {
+  if (measuring) return;
+  const hits = map.getFeaturesAtPixel(event.pixel, { hitTolerance: 4 })
+    .filter((f) => f.get("_unit") || f.get("_kind") === "site");
+  const unit = hits.map((f) => f.get("_unit")).filter((u) => u && matches(u))[0] || hits.map((f) => f.get("_unit")).find(Boolean);
+  if (unit) return select(unit, false);
+  if (hits.some((f) => f.get("_kind") === "site")) { panel = "list"; renderSide(); }
+});
+map.on("pointermove", (event) => {
+  if (event.dragging) return;
+  const lonlat = ol.proj.toLonLat(event.coordinate);
+  let text = `${lonlat[1].toFixed(6)}, ${lonlat[0].toFixed(6)}`;
+  if (state.manifest && ol.proj.get(state.manifest.crs)) {
+    const p = ol.proj.transform(event.coordinate, "EPSG:3857", state.manifest.crs);
+    text = `E ${p[0].toFixed(2)}  N ${p[1].toFixed(2)}  ·  ` + text;
+  }
+  $("coords").textContent = text;
+  if (measuring) return;
+  const feature = map.forEachFeatureAtPixel(event.pixel, (f) => f, { hitTolerance: 4 });
+  const tip = $("tip");
+  const label = feature ? (feature.get("_unit") ? `US ${feature.get("_unit").num} · ${feature.get("_unit").saggio}`
+    : feature.get("_kind") === "saggi" ? feature.get("_saggio") : feature.get("_kind") === "site" ? state.siteName
+    : feature.get("_us") ? `US ${feature.get("_us")} (non nelle schede)` : feature.get("_layer")) : null;
+  map.getTargetElement().style.cursor = feature ? "pointer" : "";
+  if (label) {
+    tip.textContent = label;
+    tip.style.display = "block";
+    tip.style.left = event.originalEvent.clientX + 14 + "px";
+    tip.style.top = event.originalEvent.clientY + 10 + "px";
+  } else tip.style.display = "none";
+});
+map.getViewport().addEventListener("contextmenu", (event) => {
+  event.preventDefault();
+  const text = $("coords").textContent;
+  navigator.clipboard?.writeText(text);
+  $("coords").textContent = text + "  (copiate)";
+});
+
+function measure(kind) {
+  if (measuring) { map.removeInteraction(measuring); measuring = null; }
+  map.getOverlays().getArray().slice().forEach((o) => { if (o.get("measure")) map.removeOverlay(o); });
+  if (kind === "clear") { measureLayer.getSource().clear(); return; }
+  measuring = new ol.interaction.Draw({ source: measureLayer.getSource(), type: kind });
+  map.addInteraction(measuring);
+  const element = document.createElement("div");
+  element.id = "measureTip";
+  const overlay = new ol.Overlay({ element, offset: [0, -14], positioning: "bottom-center" });
+  overlay.set("measure", true);
+  map.addOverlay(overlay);
+  measuring.on("drawstart", (event) => {
+    event.feature.getGeometry().on("change", (e) => {
+      const geometry = e.target;
+      const text = kind === "Polygon"
+        ? (ol.sphere.getArea(geometry) >= 10000 ? (ol.sphere.getArea(geometry) / 10000).toFixed(3) + " ha" : ol.sphere.getArea(geometry).toFixed(2) + " m²")
+        : (ol.sphere.getLength(geometry) >= 1000 ? (ol.sphere.getLength(geometry) / 1000).toFixed(3) + " km" : ol.sphere.getLength(geometry).toFixed(2) + " m");
+      element.textContent = text;
+      overlay.setPosition(kind === "Polygon" ? geometry.getInteriorPoint().getCoordinates() : geometry.getLastCoordinate());
+    });
+  });
+  measuring.on("drawend", () => {
+    const fixed = element.cloneNode(true);
+    fixed.removeAttribute("id");
+    fixed.style.cssText = "background:#fff;color:#8c3b2e;border:1px solid #8c3b2e;padding:2px 6px;border-radius:4px;font-size:12px";
+    const keep = new ol.Overlay({ element: fixed, offset: [0, -14], positioning: "bottom-center", position: overlay.getPosition() });
+    keep.set("measure", true);
+    map.addOverlay(keep);
+    element.textContent = "";
+  });
+}
+
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportGeoJSON() {
+  const format = new ol.format.GeoJSON();
+  const features = filtered().flatMap((u) => u.features.map((f) => {
+    const copy = new ol.Feature(f.getGeometry().clone());
+    copy.setProperties({ us: u.num, iri: u.iri, saggio: u.saggio, tipo: u.tipo, area: u.area, settore: u.settore, quadrato: u.quadrato });
+    return copy;
+  }));
+  download(`us-${SITE_SLUG}.geojson`, format.writeFeatures(features, { featureProjection: "EPSG:3857", dataProjection: "EPSG:4326" }), "application/geo+json");
+}
+function exportCSV() {
+  const rows = [["us", "saggio", "tipo", "area", "settore", "quadrato", "scheda", "geometria", "iri"]].concat(
+    filtered().map((u) => [u.num, u.saggio, u.tipo, u.area, u.settore, u.quadrato, u.scheda, u.features.length ? "sì" : "no", u.iri]));
+  download(`us-${SITE_SLUG}.csv`, rows.map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n"), "text/csv");
+}
+
+// --- start ---------------------------------------------------------------------------------------------
+(async function start() {
+  try {
+    const [, manifest] = await Promise.all([loadUnits(), loadManifest()]);
+    state.manifest = manifest;
+    $("subtitle").textContent = state.siteName;
+    document.title = `WebGIS dello scavo · ${state.siteName}`;
+    $("home").href = RS(SITE);
+    $("usnums").innerHTML = [...state.byNumber.keys()].sort((a, b) => a.localeCompare(b, "it", { numeric: true }))
+      .map((n) => `<option value="${esc(n)}">`).join("");
+    drawSite();
+    if (manifest) await addLayers(manifest);
+    if (!manifest || !manifest.layers.some((l) => l.type === "vector")) panel = "list";
+    fitAll(true, 0);
+    refresh();
+    const wanted = params.get("us");
+    if (wanted && state.units.get(wanted)) select(state.units.get(wanted), true);
+  } catch (error) {
+    $("loading").textContent = "Errore nel caricamento: " + error.message + " (sei collegato a ResearchSpace?)";
+    return;
+  }
+  $("loading").remove();
+})();
+</script>
+</body>
+</html>

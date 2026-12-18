@@ -13,11 +13,27 @@ lynx-app/
     services/                 # Ephedra service config .ttl files
   data/
     templates/                # *.html templates, hot-reloaded (no restart needed)
-  assets/                      # static assets, hot-reloaded (no restart needed)
+  assets/                      # static assets, hot-reloaded (no restart needed), served at /assets/
+    webgis/index.html          # WebGIS dello scavo (OpenLayers), shown in the page lynx:webgis-scavo
   images/                      # app images (server?)
   lib/                          # custom *.jar artefacts (custom services, JDBC drivers, etc.)
   fields/                      # field definitions exported from ResearchSpace (not deployed)
 ```
+
+## WebGIS dello scavo
+
+`assets/webgis/index.html` is a single page (OpenLayers and proj4 from jsDelivr) shown in the template
+`lynx:webgis-scavo?site=<site IRI>` and also usable alone at `/assets/webgis/index.html?site=<site IRI>[&us=<US IRI>]`.
+
+- the US, their trench, area, type (positive/negative from the Matrix), descriptions, photo and the US above and
+  below come from the SPARQL endpoint of ResearchSpace (same server, same login);
+- the layers (trenches, US polygons, points, orthophotos) come from `/assets/gis/<site>/layers.json`, made by
+  `lynx gis` in source-data-transformer and copied to `runtime-data/assets/gis/` with the command printed by
+  `lynx pubblica` (they are not in this repository). Without layers the page shows the site and the list of the US.
+
+Tools: layer list with transparency, street/satellite base maps, filters (trench, area, type), search by US number,
+info card with links to the record, the Matrix and the knowledge map, colour by type or trench, legend, distance and
+area measures, coordinates in the reference system of the layers and WGS84, export of the filtered US (GeoJSON, CSV).
 
 ## Field definitions
 

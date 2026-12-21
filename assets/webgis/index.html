@@ -205,6 +205,7 @@ const state = {
   filters: { saggio: new Set(), area: new Set(), tipo: new Set(), scheda: new Set() },
   text: "",
   colorBy: "tipo",
+  fill: 0.32,                // opacity of the US fill: 0 = outlines only, to read the orthophotos below
   selected: null,
   manifest: null,
   layers: [],                // {entry, layer}
@@ -336,11 +337,11 @@ function featureStyle(feature, resolution) {
     const base = unitColor(unit);
     const labelled = showLabel && !(kind === "punti" && unit && unit.features.some((f) => f.get("_kind") === "us"));
     const alpha = visible ? 1 : 0.12;
-    const key = [kind, base, visible, selected, labelled && visible, feature.get("_us")].join("|");
+    const key = [kind, base, visible, selected, labelled && visible, feature.get("_us"), state.fill].join("|");
     if (styleCache.has(key)) return styleCache.get(key);
     const stroke = new ol.style.Stroke({ color: selected ? "#e0b100" : hexA(base, alpha), width: selected ? 4 : 1.5,
                                          lineDash: unit && unit.tipo === "negativa" ? [5, 3] : undefined });
-    const fill = new ol.style.Fill({ color: hexA(base, visible ? (selected ? 0.55 : 0.32) : 0.04) });
+    const fill = new ol.style.Fill({ color: hexA(base, visible ? (selected ? Math.max(state.fill, 0.15) + 0.2 : state.fill) : state.fill * 0.12) });
     const text = labelled && visible ? new ol.style.Text({
       text: feature.get("_us") ? String(feature.get("_us")) : "", font: "600 12px sans-serif", overflow: true,
       fill: new ol.style.Fill({ color: "#23262b" }), stroke: new ol.style.Stroke({ color: "#fff", width: 3 }),
@@ -599,7 +600,10 @@ function renderSide() {
     }
     html += `</div><div class="group"><h4>Colora le US per</h4><div class="radio">
       <label><input type="radio" name="colorBy" value="tipo" ${state.colorBy === "tipo" ? "checked" : ""}><span>Tipo (positiva / negativa)</span></label>
-      <label><input type="radio" name="colorBy" value="saggio" ${state.colorBy === "saggio" ? "checked" : ""}><span>Saggio</span></label></div></div>`;
+      <label><input type="radio" name="colorBy" value="saggio" ${state.colorBy === "saggio" ? "checked" : ""}><span>Saggio</span></label></div>
+      <h4>Riempimento delle US</h4>
+      <input type="range" min="0" max="80" value="${Math.round(state.fill * 100)}" id="fillRange" style="width:100%">
+      <p class="note">A 0 restano solo i contorni: utile sopra le ortofoto (si azzera da solo quando ne accendi una).</p></div>`;
     body.innerHTML = html;
     body.querySelectorAll("input[name=base]").forEach((input) => input.addEventListener("change", () => {
       basemaps.osm.setVisible(input.value === "osm");
@@ -608,8 +612,19 @@ function renderSide() {
     body.querySelectorAll("input[name=colorBy]").forEach((input) => input.addEventListener("change", () => {
       state.colorBy = input.value; refresh();
     }));
-    body.querySelectorAll("[data-layer]").forEach((input) => input.addEventListener("change", () =>
-      state.layers[input.dataset.layer].layer.setVisible(input.checked)));
+    body.querySelectorAll("[data-layer]").forEach((input) => input.addEventListener("change", () => {
+      const { layer, entry } = state.layers[input.dataset.layer];
+      layer.setVisible(input.checked);
+      if (input.checked && entry.kind === "raster" && state.fill > 0) {      // a raster on: US as outlines
+        state.fill = 0;
+        refresh();
+      }
+    }));
+    $("fillRange").addEventListener("input", (event) => {     // restyle only: the panel stays, the slider keeps moving
+      state.fill = event.target.value / 100;
+      styleCache.clear();
+      for (const { layer, entry } of state.layers) if (entry.type === "vector") layer.changed();
+    });
     body.querySelectorAll("[data-opacity]").forEach((input) => input.addEventListener("input", () =>
       state.layers[input.dataset.opacity].layer.setOpacity(input.value / 100)));
     body.querySelectorAll("[data-zoom]").forEach((button) => button.addEventListener("click", () => {

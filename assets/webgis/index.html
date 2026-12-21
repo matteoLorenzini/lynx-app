@@ -710,6 +710,7 @@ async function select(unit, zoom) {
   const relation = (list) => (list || "").split("|").filter(Boolean).map((i) => state.units.get(i))
     .filter(Boolean).sort((a, b) => a.num.localeCompare(b.num, "it", { numeric: true }))
     .map((u) => `<a data-us="${esc(u.iri)}">US ${esc(u.num)}</a>`).join("") || `<span class="note">—</span>`;
+  const gisHtml = gisAttributes(unit);
   const seen = new Set();
   const textHtml = texts.filter((t) => t.text && !seen.has(t.text) && seen.add(t.text)).map((t) =>
     `<div class="text"><b>${esc(t.kind.replace(/-/g, " "))}</b>${esc(t.text)}</div>`).join("");
@@ -719,9 +720,27 @@ async function select(unit, zoom) {
       .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}
       <dt>Sopra (più recenti)</dt><dd class="rel">${relation(e.aboves)}</dd>
       <dt>Sotto (più antiche)</dt><dd class="rel">${relation(e.belows)}</dd></dl>` +
-    (textHtml || `<p class="note">Nessuna descrizione.</p>`);
+    (textHtml || `<p class="note">Nessuna descrizione.</p>`) + gisHtml;
   $("infoBody").querySelectorAll("a[data-us]").forEach((a) => a.addEventListener("click", () => select(state.units.get(a.dataset.us), true)));
 }
+// attributes of the GIS shapes of a US (date of the survey, elevations, orthophoto ...), one block per shape
+function gisValue(value) {
+  if (typeof value === "number" && !Number.isInteger(value)) return value.toFixed(3);
+  return String(value);
+}
+function gisAttributes(unit) {
+  if (!unit.features.length) return "";
+  const blocks = unit.features.map((feature) => {
+    const entry = state.layers.find(({ layer }) => layer.getSource().hasFeature?.(feature))?.entry;
+    const skip = new Set([entry?.field, "geometry"]);
+    const rows = Object.entries(feature.getProperties())
+      .filter(([key, value]) => !key.startsWith("_") && !skip.has(key) && value !== null && value !== "" && typeof value !== "object")
+      .map(([key, value]) => `<dt>${esc(key.replace(/_/g, " "))}</dt><dd>${esc(gisValue(value))}</dd>`).join("");
+    return `<div class="text"><b>${esc(feature.get("_layer") || "Rilievo")}</b>${rows ? `<dl>${rows}</dl>` : ""}</div>`;
+  });
+  return `<div class="group"><h4 style="margin-top:14px">Dati GIS (${unit.features.length})</h4>${blocks.join("")}</div>`;
+}
+
 $("infoClose").addEventListener("click", () => {
   $("info").classList.remove("open");
   document.body.classList.remove("info-open");
@@ -756,7 +775,8 @@ map.on("pointermove", (event) => {
   if (measuring) return;
   const feature = map.forEachFeatureAtPixel(event.pixel, (f) => f, { hitTolerance: 4 });
   const tip = $("tip");
-  const label = feature ? (feature.get("_unit") ? `US ${feature.get("_unit").num} · ${feature.get("_unit").saggio}`
+  const quota = feature && Object.entries(feature.getProperties()).find(([k, v]) => /quota/i.test(k) && typeof v === "number");
+  const label = feature ? (feature.get("_unit") ? `US ${feature.get("_unit").num} · ${feature.get("_unit").saggio}` + (quota ? ` · ${quota[0].replace(/_/g, " ")} ${quota[1].toFixed(3)} m` : "")
     : feature.get("_kind") === "saggi" ? feature.get("_saggio") : feature.get("_kind") === "site" ? state.siteName
     : feature.get("_us") ? `US ${feature.get("_us")} (non nelle schede)` : feature.get("_layer")) : null;
   map.getTargetElement().style.cursor = feature ? "pointer" : "";

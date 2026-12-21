@@ -260,10 +260,9 @@ async function loadManifest() {
     const response = await fetch(GIS_BASE + "layers.json", { cache: "no-cache" });
     if (!response.ok) return null;
     const manifest = await response.json();
-    if (manifest.crs && manifest.proj4 && !ol.proj.get(manifest.crs)) {
-      proj4.defs(manifest.crs, manifest.proj4);
-      ol.proj.proj4.register(proj4);
-    }
+    const defs = Object.assign({}, manifest.proj4_defs || {}, manifest.crs && manifest.proj4 ? { [manifest.crs]: manifest.proj4 } : {});
+    for (const [code, def] of Object.entries(defs)) if (!proj4.defs(code)) proj4.defs(code, def);
+    ol.proj.proj4.register(proj4);
     return manifest;
   } catch (e) {
     return null;
@@ -357,9 +356,9 @@ function featureStyle(feature, resolution) {
 }
 
 function addLayers(manifest) {
-  const projection = manifest.crs;
   const loading = [];
   for (const entry of manifest.layers) {
+    const projection = entry.crs || manifest.crs;      // a GeoPackage layer can be in its own reference system
     let layer;
     if (entry.type === "vector") {
       const source = new ol.source.Vector();
@@ -382,6 +381,17 @@ function addLayers(manifest) {
     } else if (entry.type === "image") {
       layer = new ol.layer.Image({
         source: new ol.source.ImageStatic({ url: GIS_BASE + entry.url, imageExtent: entry.extent, projection }),
+        zIndex: 1,
+      });
+    } else if (entry.type === "tiles") {           // tiles of a raster GeoPackage, exported by lynx gis
+      const [minX, , , maxY] = entry.extent;
+      layer = new ol.layer.Tile({
+        source: new ol.source.XYZ({
+          url: GIS_BASE + entry.url, projection,
+          tileGrid: new ol.tilegrid.TileGrid({ extent: entry.extent, origin: entry.origin || [minX, maxY],
+                                               resolutions: entry.resolutions, tileSize: entry.tile_size || 256 }),
+        }),
+        extent: ol.proj.transformExtent(entry.extent, projection, "EPSG:3857"),
         zIndex: 1,
       });
     } else if (entry.type === "geotiff") {
@@ -414,6 +424,11 @@ function dataExtent() {
   let extent = ol.extent.createEmpty();
   for (const { layer, entry } of state.layers) {
     if (entry.type === "vector") ol.extent.extend(extent, layer.getSource().getExtent());
+  }
+  if (ol.extent.isEmpty(extent)) {
+    for (const { entry } of state.layers) {
+      if (entry.extent) ol.extent.extend(extent, ol.proj.transformExtent(entry.extent, entry.crs || state.manifest.crs, "EPSG:3857"));
+    }
   }
   if (ol.extent.isEmpty(extent) && state.manifest?.extent) {
     extent = ol.proj.transformExtent(state.manifest.extent, state.manifest.crs, "EPSG:3857");
@@ -584,7 +599,7 @@ function renderSide() {
     body.querySelectorAll("[data-zoom]").forEach((button) => button.addEventListener("click", () => {
       const { layer, entry } = state.layers[button.dataset.zoom];
       const extent = entry.type === "vector" ? layer.getSource().getExtent()
-        : entry.extent ? ol.proj.transformExtent(entry.extent, state.manifest.crs, "EPSG:3857") : null;
+        : entry.extent ? ol.proj.transformExtent(entry.extent, entry.crs || state.manifest.crs, "EPSG:3857") : null;
       if (extent && !ol.extent.isEmpty(extent)) view.fit(extent, { padding: [40, 40, 40, 40], duration: 300 });
     }));
   } else if (panel === "list") {

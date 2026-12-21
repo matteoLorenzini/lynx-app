@@ -27,7 +27,7 @@ lynx-app/
 
 - the US, their trench, area, type (positive/negative from the Matrix), descriptions, photo and the US above and
   below come from the SPARQL endpoint of ResearchSpace (same server, same login);
-- the layers (trenches, US polygons, points, orthophotos) come from `/assets/gis/<site>/layers.json`, made by
+- the layers (trenches, US polygons, points, orthophotos; from shapefiles or GeoPackages) come from `/assets/gis/<site>/layers.json`, made by
   `lynx gis` in source-data-transformer and copied to `runtime-data/assets/gis/` with the command printed by
   `lynx pubblica` (they are not in this repository). Without layers the page shows the site and the list of the US.
 

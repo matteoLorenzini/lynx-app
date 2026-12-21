@@ -13,6 +13,7 @@
 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.2.1/ol.css">
 <script src="https://cdn.jsdelivr.net/npm/proj4@2.12.1/dist/proj4.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>  <!-- needed by ol.source.GeoTIFF -->
 <script src="https://cdn.jsdelivr.net/npm/ol@10.2.1/dist/ol.js"></script>
 <style>
   :root {
@@ -396,7 +397,9 @@ function addLayers(manifest) {
       });
     } else if (entry.type === "geotiff") {
       layer = new ol.layer.WebGLTile({
-        source: new ol.source.GeoTIFF({ sources: [{ url: GIS_BASE + entry.url }], convertToRGB: "auto", normalize: true }),
+        // nodata 0: the area around the image (and black borders) stays transparent once reprojected
+        source: new ol.source.GeoTIFF({ sources: [{ url: GIS_BASE + entry.url, nodata: entry.nodata ?? 0 }],
+                                        convertToRGB: "auto", normalize: true }),
         zIndex: 1,
       });
     }

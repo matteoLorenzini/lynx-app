@@ -273,12 +273,14 @@ async function loadManifest() {
 // --- map -----------------------------------------------------------------------------------------------
 const view = new ol.View({ center: ol.proj.fromLonLat([13.04, 41.265]), zoom: 16, maxZoom: 24 });
 const basemaps = {
-  osm: new ol.layer.Tile({ source: new ol.source.OSM(), visible: true }),
+  osm: new ol.layer.Tile({ source: new ol.source.OSM({ maxZoom: 19 }), visible: true }),
   sat: new ol.layer.Tile({
     visible: false,
     source: new ol.source.XYZ({
       url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      maxZoom: 20, attributions: "Immagini © Esri, Maxar, Earthstar Geographics",
+      // oltre il livello 19 Esri non ha immagini su questa zona e manda «Map data not yet available»:
+      // dal 19 in su OpenLayers ingrandisce le tile del 19
+      maxZoom: 19, attributions: "Immagini © Esri, Maxar, Earthstar Geographics",
     }),
   }),
 };

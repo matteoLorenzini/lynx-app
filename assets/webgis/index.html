@@ -402,7 +402,15 @@ function addLayers(manifest) {
       // The server ignores HTTP Range requests, so geotiff.js reads the whole file (allowFullFile):
       // the source is made only when the layer is first switched on, hidden layers download nothing.
       // nodata 0: the area around the reprojected image (and black borders) stays transparent.
-      layer = new ol.layer.WebGLTile({ zIndex: 1 });
+      // transparent_white (0-255, from lynx gis): pixels with red, green and blue all at that value or more are
+      // hidden too, e.g. the white background of a drone mosaic or of a scanned drawing.
+      let style;
+      if (entry.transparent_white != null) {
+        const w = entry.transparent_white / 255;
+        style = { color: ["case", ["all", [">=", ["band", 1], w], [">=", ["band", 2], w], [">=", ["band", 3], w]],
+                          [0, 0, 0, 0], ["array", ["band", 1], ["band", 2], ["band", 3], ["band", 4]]] };
+      }
+      layer = new ol.layer.WebGLTile({ zIndex: 1, style });
       const load = () => {
         if (layer.getSource()) return;
         const source = new ol.source.GeoTIFF({
